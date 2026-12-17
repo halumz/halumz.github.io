@@ -1,14 +1,17 @@
 import { Reveal } from 'react-awesome-reveal';
 import DownloadIcon from '../assets/img/download.svg?react';
-import createCV from '../utils/createCV';
 
 const iconSize = 30;
 
 const DownloadPdf = () => {
-  const onClick = (event: React.MouseEvent) => {
+  const onClick = async (event: React.MouseEvent) => {
     event.preventDefault();
-    const pdf = createCV();
-    pdf.save('mashuk_sadman.pdf');
+    // jsPDF is only needed here, so keep it out of the initial bundle
+    const cvModule = await import('../utils/createCV').catch(() => {
+      // the chunk is gone after a redeploy: reload to get the current build
+      window.location.reload();
+    });
+    cvModule?.default().save('mashuk_sadman.pdf');
   };
 
   return (
