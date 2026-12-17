@@ -1,4 +1,4 @@
-import jsPDF, { TextOptionsLight } from 'jspdf';
+import { jsPDF, TextOptionsLight } from 'jspdf';
 import { myself, sections } from '../configs';
 import {
   EducationItem,
@@ -68,13 +68,15 @@ const addText = (
     underline = false,
   } = options || {};
   const textOptions = createTextOptions(cv);
+  // set the font first: measuring in the previous (e.g. bold heading)
+  // font overestimates the lines and leaves blank space
+  cv.setFontSize(fontSize);
+  cv.setFont(fontFamily, fontStyle);
   const dimension = cv.getTextDimensions(text || '', {
     ...textOptions,
     fontSize,
   });
 
-  cv.setFontSize(fontSize);
-  cv.setFont(fontFamily, fontStyle);
   if (url) {
     cv.textWithLink(text || '', XAxis, y, { url });
   } else {
@@ -126,18 +128,20 @@ const setConfigParagraph = (
   });
 };
 
+// fixed gap after a bold label, so no viewer's font metrics can close it
+const labelGap = 2;
+
 const setConfigSkill = (cv: jsPDF, data: SkillItem[]) => {
   data.forEach(({ title, skillSet }) => {
-    const titleText = `${title}: `;
+    const titleText = `${title}:`;
     addText(cv, titleText, {
       fontStyle: FontStyles.bold,
       sameLine: true,
     });
     addText(cv, skillSet.join(', '), {
-      XAxis: pageInitXOffset + cv.getTextWidth(titleText),
+      XAxis: pageInitXOffset + cv.getTextWidth(titleText) + labelGap,
     });
   });
-  addEmptySpace(cv);
 };
 
 const addStack = (cv: jsPDF, stack?: string[]) => {
@@ -217,6 +221,7 @@ const setConfigExternalLinks = (cv: jsPDF, data: ExternalLinkItem[]) => {
 
 const createCV = (): jsPDF => {
   const cv = new jsPDF('p', 'mm', [297, 210]);
+  y = pageInitYOffset;
   cv.setFont(fontFamily);
   createMySelf(cv);
 
