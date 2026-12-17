@@ -38,13 +38,13 @@ function App() {
     <div className="flex w-full flex-col items-center justify-center bg-primary pb-5 text-colorText">
       <div
         ref={headerRef}
-        className="fixed left-0 top-0 z-10 flex w-screen flex-col items-center gap-1 pb-2"
+        className="fixed top-0 left-0 z-10 flex w-screen flex-col items-center gap-1 pb-2"
       >
         <Header />
       </div>
       <div
         style={{ paddingTop: headerHeight + 10 }}
-        className="flex w-full max-w-(--breakpoint-md) flex-col items-center justify-center gap-5  px-3 pt-5"
+        className="flex w-full max-w-(--breakpoint-md) flex-col items-center justify-center gap-5 px-3 pt-5"
       >
         {configuration
           .filter(({ hideInApp }) => hideInApp !== true)

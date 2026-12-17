@@ -12,11 +12,11 @@ const DownloadPdf = () => {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-20">
+    <div className="fixed right-5 bottom-5 z-20">
       <Reveal from={{ y: '100%' }} duration={1000}>
         <button
           onClick={onClick}
-          className="rounded-full bg-colorText p-3 hover:opacity-60 lg:bottom-10 lg:right-10"
+          className="rounded-full bg-colorText p-3 hover:opacity-60 lg:right-10 lg:bottom-10"
           title="Download PDF"
         >
           <DownloadIcon

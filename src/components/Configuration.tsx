@@ -23,11 +23,7 @@ const Configuration = ({
       } ${showBox && 'py-2'}`}
     >
       {config.map((singleConfig, index) => (
-        <Reveal
-          key={index}
-          from={{ opacity: 0, y: '100%' }}
-          duration={300}
-        >
+        <Reveal key={index} from={{ opacity: 0, y: '100%' }} duration={300}>
           <CardHolder
             showBox={showBox}
             isLink={value === 'portfolio' || value === 'workExperience'}
