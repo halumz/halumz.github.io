@@ -7,8 +7,22 @@ const skills: SkillItem[] = [
       'React.js',
       'Redux',
       'JavaScript [ES7]',
+      'TypeScript',
+      'Next.js',
+      'NestJS',
       'Spring Boot',
       'Scrapy',
+    ],
+  },
+  {
+    title: 'AI Tools',
+    skillSet: [
+      'Claude',
+      'agentic workflows',
+      'architecture',
+      'personalized agents',
+      'Copilot',
+      'Cursor',
     ],
   },
   {

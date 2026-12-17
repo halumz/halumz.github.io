@@ -3,7 +3,8 @@ import { ParagraphItem } from '../models/Section';
 const personalInformation: ParagraphItem[] = [
   {
     details:
-      'Experienced JavaScript specialist and hardworking software engineer with a strong background in algorithmic and problem-solving evidenced by over 650 problems solved on the UVA platform. Proficient in crafting efficient and engaging front-end interfaces and a track record of impactful contributions to React.js projects. Eager to bring dedication and technical expertise to new software engineering challenges.',
+      'Highly motivated and result-driven software engineer with over 14 years of experience building modern frontend applications with React.js and developing native Android solutions. Deeply passionate about modern AI engineering, specializing in designing agentic workflows, integrating LLM-driven automation, and building personalized AI agents. Proven track record in complex problem-solving—rooted in a strong foundation in mathematics, algorithms, dynamic programming, and data structures, with over 650 UVA online judge problems solved.',
   },
 ];
+
 export default personalInformation;
