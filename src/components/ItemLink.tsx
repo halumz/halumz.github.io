@@ -18,13 +18,14 @@ const ItemLink = ({ href, children }: ItemLinkProps) => (
   </a>
 );
 
-// title row with the ↗ hint on the right
+// title row with the ↗ hint on the right: always shown on touch
+// devices, only on hover or keyboard focus where the device can hover
 const ItemTitle = ({ children }: { children: ReactNode }) => (
   <p className="flex items-start justify-between gap-3">
     <span>{children}</span>
     <span
       aria-hidden
-      className="opacity-40 transition-opacity group-hover:opacity-100"
+      className="opacity-40 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:hover)]:opacity-0"
     >
       ↗
     </span>
