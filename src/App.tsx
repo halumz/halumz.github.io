@@ -12,27 +12,21 @@ function App() {
   const [headerHeight, setHeaderHeight] = useState(0);
   const [theme, setTheme] = useState(getLocalStorage('theme', 'light'));
 
-  const setThemeInBody = (currentTheme: string) => {
-    if (currentTheme === 'light') {
-      document.body.classList.add('light');
-      document.body.classList.remove('dark');
-    } else {
-      document.body.classList.add('dark');
-      document.body.classList.remove('light');
-    }
-  };
-
   const updateTheme = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
-    setThemeInBody(newTheme);
     saveLocalStorage('theme', newTheme);
     setTheme(newTheme);
   };
 
   useEffect(() => {
     setHeaderHeight(headerRef.current?.clientHeight || 0);
-    setThemeInBody(theme);
   }, []);
+
+  // keep the <body> theme class in sync with state
+  useEffect(() => {
+    document.body.classList.toggle('light', theme === 'light');
+    document.body.classList.toggle('dark', theme !== 'light');
+  }, [theme]);
 
   return (
     <div className="flex w-full flex-col items-center justify-center bg-primary pb-5 text-colorText">
