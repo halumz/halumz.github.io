@@ -21,5 +21,5 @@ export default tseslint.config(
     },
   },
   // must stay last: runs Prettier as a lint rule and disables conflicting style rules
-  prettierRecommended
+  prettierRecommended,
 );

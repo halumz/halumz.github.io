@@ -50,7 +50,7 @@ const createTextOptions = (cv: jsPDF): TextOptionsLight => {
 const addText = (
   cv: jsPDF,
   text: string | undefined,
-  options?: AddTextOptions
+  options?: AddTextOptions,
 ) => {
   const {
     fontStyle = FontStyles.normal,
@@ -112,7 +112,7 @@ const createMySelf = (cv: jsPDF) => {
 const setConfigParagraph = (
   cv: jsPDF,
   data: ConfigModel[],
-  showArrow?: boolean
+  showArrow?: boolean,
 ) => {
   data.forEach((item) => {
     if (!item.details) {
@@ -229,7 +229,7 @@ const createCV = (): jsPDF => {
       if (addNewPageInPdf && y > pageInitYOffset) {
         addNewPage(cv);
       }
-    }
+    },
   );
   return cv;
 };
