@@ -7,7 +7,7 @@ const ExternalLink = ({ icon: Icon, link, title }: ExternalLinkItem) => (
     rel="noopener noreferrer"
     title={title}
     aria-label={title}
-    className="py-10"
+    className="block rounded-full"
   >
     {typeof Icon === 'string' ? (
       <img

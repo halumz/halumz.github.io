@@ -5,7 +5,6 @@
   --color-primary: #e1e1e1;
   --color-secondary: #f0f0f0;
   --color-colorText: #1d1d1d;
-  --color-bgHolder: #f5f5f5;
 }
 
 @layer base {
@@ -38,7 +37,6 @@ body::-webkit-scrollbar {
   --color-primary: #212121;
   --color-secondary: #151515;
   --color-colorText: #fff;
-  --color-bgHolder: #424242;
 }
 
 /* tooltip from the title attribute */
@@ -64,6 +62,13 @@ button[title]:hover::after,
 button[title]:focus-visible::after {
   bottom: 120%;
   left: -100% !important;
+}
+
+/* for buttons at the top edge: show the tooltip below */
+button.tooltip-below:hover::after,
+button.tooltip-below:focus-visible::after {
+  top: 120%;
+  bottom: auto;
 }
 
 /* add basic transition for theme change */

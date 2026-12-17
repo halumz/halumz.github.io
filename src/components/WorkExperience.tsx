@@ -1,5 +1,5 @@
 import { WorkItem } from '../models/Section';
-import CardHolder from './CardHolder';
+import { ItemLink, ItemTitle } from './ItemLink';
 
 const WorkExperience = ({
   link,
@@ -8,15 +8,13 @@ const WorkExperience = ({
   workRole,
   period,
 }: WorkItem) => (
-  <CardHolder>
-    <a target="_blank" rel="noopener noreferrer" href={link}>
-      <p>
-        <strong>{`${workRole} | ${organization}`}</strong>
-      </p>
-      <p>{period}</p>
-      <p className="text-justify">{details}</p>
-    </a>
-  </CardHolder>
+  <ItemLink href={link}>
+    <ItemTitle>
+      <strong>{workRole}</strong> · {organization}
+    </ItemTitle>
+    <p className="text-sm text-colorText/70">{period}</p>
+    <p className="mt-1 leading-relaxed">{details}</p>
+  </ItemLink>
 );
 
 export default WorkExperience;

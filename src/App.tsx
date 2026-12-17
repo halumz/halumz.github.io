@@ -10,6 +10,7 @@ import { sections } from './configs';
 function App() {
   const headerRef = useRef<HTMLDivElement>(null);
   const [headerHeight, setHeaderHeight] = useState(0);
+  const [compactHeader, setCompactHeader] = useState(false);
   // a saved choice wins; first-time visitors get their OS theme
   const [theme, setTheme] = useState(() =>
     getLocalStorage(
@@ -26,8 +27,15 @@ function App() {
     setTheme(newTheme);
   };
 
+  // measured at full size, so content always clears the expanded header
   useEffect(() => {
     setHeaderHeight(headerRef.current?.clientHeight || 0);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setCompactHeader(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   // keep the <body> theme class in sync with state
@@ -38,11 +46,9 @@ function App() {
 
   return (
     <div className="flex w-full flex-col items-center justify-center bg-primary pb-5 text-colorText">
-      <div
-        ref={headerRef}
-        className="fixed top-0 left-0 z-10 flex w-screen flex-col items-center gap-1 pb-2"
-      >
-        <Header />
+      <div ref={headerRef} className="fixed top-0 left-0 z-10 w-screen">
+        <Header compact={compactHeader} />
+        <ThemeSwitcher theme={theme} updateTheme={updateTheme} />
       </div>
       <div
         style={{ paddingTop: headerHeight + 10 }}
@@ -55,11 +61,6 @@ function App() {
           ))}
       </div>
       <DownloadPdf />
-      <ThemeSwitcher
-        theme={theme}
-        updateTheme={updateTheme}
-        headerHeight={headerHeight}
-      />
     </div>
   );
 }

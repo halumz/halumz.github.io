@@ -5,14 +5,10 @@ interface ParagraphProps extends ParagraphItem {
 }
 
 const Paragraph = ({ details, bullet }: ParagraphProps) => (
-  <div className="flex text-justify">
-    {bullet && (
-      <p className="pr-2">
-        <strong>•</strong>
-      </p>
-    )}
-    <p>{details}</p>
-  </div>
+  <p className="flex gap-2 leading-relaxed">
+    {bullet && <span aria-hidden>•</span>}
+    <span>{details}</span>
+  </p>
 );
 
 export default Paragraph;

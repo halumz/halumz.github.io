@@ -1,19 +1,14 @@
 import { EducationItem } from '../models/Section';
-import CardHolder from './CardHolder';
 
 const Education = ({ title, period, result, organization }: EducationItem) => (
-  <CardHolder>
+  <div>
     <p>
-      <strong>{title}</strong>
-      {' | '}
-      {organization}
+      <strong>{title}</strong> · {organization}
     </p>
-    <p>
-      {period}
-      {' - '}
-      {result}
+    <p className="text-sm text-colorText/70">
+      {period} · {result}
     </p>
-  </CardHolder>
+  </div>
 );
 
 export default Education;

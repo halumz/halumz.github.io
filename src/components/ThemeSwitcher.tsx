@@ -5,23 +5,18 @@ import { Reveal } from 'react-awesome-reveal';
 
 interface ThemeSwitcherProps {
   theme: string;
-  headerHeight: number;
   updateTheme: () => void;
 }
 
-const ThemeSwitcher = ({
-  theme,
-  headerHeight,
-  updateTheme,
-}: ThemeSwitcherProps) => {
+// sits inside the fixed header, vertically centered as it collapses
+const ThemeSwitcher = ({ theme, updateTheme }: ThemeSwitcherProps) => {
   const SwitcherIcon = theme === 'light' ? ThemeIcon : ThemeDarkIcon;
 
   return (
     <button
       onClick={updateTheme}
       title={theme === 'light' ? 'Dark mode' : 'Light mode'}
-      className="fixed right-5 z-20 rounded-full fill-colorText lg:right-10"
-      style={{ top: (headerHeight - iconSize) / 2 }}
+      className="tooltip-below absolute top-1/2 right-5 -translate-y-1/2 rounded-full fill-colorText lg:right-10"
     >
       <Reveal from={{ y: '-100%' }} duration={1000}>
         <SwitcherIcon

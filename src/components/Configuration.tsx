@@ -1,6 +1,4 @@
 import { Reveal } from 'react-awesome-reveal';
-import CardHolder from './CardHolder';
-import Card from './Card';
 import Paragraph from './Paragraph';
 import Skill from './Skill';
 import WorkExperience from './WorkExperience';
@@ -28,32 +26,34 @@ const renderItems = (section: Section) => {
   }
 };
 
-const Configuration = ({ section }: { section: Section }) => {
-  const showBox = ['work', 'projects', 'education'].includes(section.type);
-  const isLink = section.type === 'work' || section.type === 'projects';
-
-  return (
-    <Card className="w-full">
-      <Card className="bg-bgHolder p-4 font-bold">
-        <p>{section.title}</p>
-      </Card>
-
-      <div
-        className={`${
-          section.type === 'links' &&
-          'flex justify-center gap-0.5 py-2 lg:gap-1'
-        } ${showBox && 'py-2'}`}
-      >
-        {renderItems(section).map((item, index) => (
-          <Reveal key={index} from={{ opacity: 0, y: '100%' }} duration={300}>
-            <CardHolder showBox={showBox} isLink={isLink}>
-              {item}
-            </CardHolder>
-          </Reveal>
-        ))}
-      </div>
-    </Card>
-  );
+const itemsLayout: Record<Section['type'], string> = {
+  paragraph: 'flex flex-col gap-2',
+  skills: 'flex flex-col gap-2',
+  work: 'flex flex-col gap-3',
+  projects: 'flex flex-col gap-3',
+  education: 'flex flex-col gap-3',
+  links: 'flex flex-wrap justify-center gap-5 py-1',
 };
+
+const Configuration = ({ section }: { section: Section }) => (
+  <section
+    aria-labelledby={`${section.id}-title`}
+    className="w-full rounded-lg bg-secondary p-5 shadow-sm md:p-6"
+  >
+    <h2
+      id={`${section.id}-title`}
+      className="mb-4 border-b border-colorText/15 pb-2 text-lg font-bold"
+    >
+      {section.title}
+    </h2>
+    <div className={itemsLayout[section.type]}>
+      {renderItems(section).map((item, index) => (
+        <Reveal key={index} from={{ opacity: 0, y: '100%' }} duration={300}>
+          {item}
+        </Reveal>
+      ))}
+    </div>
+  </section>
+);
 
 export default Configuration;
