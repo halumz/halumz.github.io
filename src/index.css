@@ -1,6 +1,20 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+/* theme colors: light values by default, overridden by .dark on <body> */
+@theme {
+  --color-primary: #e1e1e1;
+  --color-secondary: #f0f0f0;
+  --color-colorText: #1d1d1d;
+  --color-bgHolder: #f5f5f5;
+}
+
+@layer base {
+  /* Tailwind v4 no longer sets cursor: pointer on buttons; keep v3 behavior */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 body {
   font-family: Roboto;
@@ -18,14 +32,14 @@ body::-webkit-scrollbar {
 .light {
   --color-primary: #e1e1e1;
   --color-secondary: #f0f0f0;
-  --color-text: #1d1d1d;
+  --color-colorText: #1d1d1d;
   --color-bgHolder: #f5f5f5;
 }
 
 .dark {
   --color-primary: #212121;
   --color-secondary: #151515;
-  --color-text: #fff;
+  --color-colorText: #fff;
   --color-bgHolder: #424242;
 }
 
@@ -38,7 +52,7 @@ a[title]:hover::after {
   bottom: 100%;
   width: fit-content;
   color: var(--color-primary);
-  background: var(--color-text);
+  background: var(--color-colorText);
   padding: 2px 7px;
   border-radius: 5px;
   white-space: nowrap;

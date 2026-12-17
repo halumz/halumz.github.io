@@ -1,5 +1,4 @@
-/// <reference types="vite-plugin-svgr/client" />
-import { Slide } from 'react-awesome-reveal';
+import { Reveal } from 'react-awesome-reveal';
 import DownloadIcon from '../assets/img/download.svg?react';
 import createCV from '../utils/createCV';
 
@@ -14,7 +13,7 @@ const DownloadPdf = () => {
 
   return (
     <div className="fixed bottom-5 right-5 z-20">
-      <Slide direction="up">
+      <Reveal from={{ y: '100%' }} duration={1000}>
         <button
           onClick={onClick}
           className="rounded-full bg-colorText p-3 hover:opacity-60 lg:bottom-10 lg:right-10"
@@ -26,7 +25,7 @@ const DownloadPdf = () => {
             className="fill-primary transition-opacity hover:opacity-60"
           />
         </button>
-      </Slide>
+      </Reveal>
     </div>
   );
 };

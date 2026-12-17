@@ -44,7 +44,7 @@ function App() {
       </div>
       <div
         style={{ paddingTop: headerHeight + 10 }}
-        className="flex w-full max-w-screen-md flex-col items-center justify-center gap-5  px-3 pt-5"
+        className="flex w-full max-w-(--breakpoint-md) flex-col items-center justify-center gap-5  px-3 pt-5"
       >
         {configuration
           .filter(({ hideInApp }) => hideInApp !== true)

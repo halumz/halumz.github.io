@@ -1,4 +1,4 @@
-import { Fade } from 'react-awesome-reveal';
+import { Reveal } from 'react-awesome-reveal';
 import CardHolder from './CardHolder';
 import Card from './Card';
 
@@ -23,7 +23,11 @@ const Configuration = ({
       } ${showBox && 'py-2'}`}
     >
       {config.map((singleConfig, index) => (
-        <Fade key={index} direction="up" triggerOnce duration={300}>
+        <Reveal
+          key={index}
+          from={{ opacity: 0, y: '100%' }}
+          duration={300}
+        >
           <CardHolder
             showBox={showBox}
             isLink={value === 'portfolio' || value === 'workExperience'}
@@ -34,7 +38,7 @@ const Configuration = ({
               {...singleConfig}
             />
           </CardHolder>
-        </Fade>
+        </Reveal>
       ))}
     </div>
   </Card>
