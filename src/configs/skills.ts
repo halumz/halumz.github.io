@@ -51,18 +51,6 @@ const skills: SkillItem[] = [
     title: 'DBMS',
     skillSet: ['MySQL', 'SQLite', 'Postgres', 'Firestore'],
   },
-  {
-    title: 'Automation Tools',
-    skillSet: ['Webpack'],
-  },
-  {
-    title: 'Version Controlling',
-    skillSet: ['Git'],
-  },
-  {
-    title: 'Project Management',
-    skillSet: ['Scrum'],
-  },
 ];
 
 export default skills;
