@@ -105,7 +105,7 @@ const createMySelf = (cv: jsPDF) => {
     fontStyle: FontStyles.bold,
   });
   addText(cv, myself.profession);
-  addText(cv, myself.address);
+  addText(cv, myself.location);
   addText(cv, myself.email, {
     url: `mailto:${myself.email}`,
     sameLine: true,

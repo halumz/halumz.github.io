@@ -11,8 +11,7 @@ import { Section } from '../models/Section';
 const myself = {
   name: 'Mashuk Sadman',
   profession: 'Staff Software Engineer',
-  address: 'Flat-b5, 85B/12A, Dhanmondi, Dhaka, BANGLADESH',
-  phone: '+88 01726 634 711',
+  phone: '+88 01726 634 711', // PDF only
   email: 'mashuksadman@gmail.com',
   location: 'Dhaka, Bangladesh',
 };
