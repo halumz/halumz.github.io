@@ -59,7 +59,9 @@ a[title]:focus-visible::after {
 }
 
 button[title]:hover::after,
-button[title]:focus-visible::after {
+button[title]:focus-visible::after,
+a.tooltip-above[title]:hover::after,
+a.tooltip-above[title]:focus-visible::after {
   bottom: 120%;
   left: -100% !important;
 }
