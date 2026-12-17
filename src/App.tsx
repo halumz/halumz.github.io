@@ -10,7 +10,15 @@ import { configuration } from './configs';
 function App() {
   const headerRef = useRef<HTMLDivElement>(null);
   const [headerHeight, setHeaderHeight] = useState(0);
-  const [theme, setTheme] = useState(getLocalStorage('theme', 'light'));
+  // a saved choice wins; first-time visitors get their OS theme
+  const [theme, setTheme] = useState(() =>
+    getLocalStorage(
+      'theme',
+      window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light'
+    )
+  );
 
   const updateTheme = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
