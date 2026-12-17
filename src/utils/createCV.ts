@@ -140,17 +140,37 @@ const setConfigSkill = (cv: jsPDF, data: SkillItem[]) => {
   addEmptySpace(cv);
 };
 
+const addStack = (cv: jsPDF, stack?: string[]) => {
+  if (stack) {
+    addText(cv, `Stack: ${stack.join(', ')}`);
+  }
+};
+
 const setConfigWorkExperience = (cv: jsPDF, data: WorkItem[]) => {
-  data.forEach(({ workRole, organization, details, period, link }) => {
-    addEmptySpace(cv, Spaces.portion);
-    addText(cv, `${workRole} | ${organization}`, {
-      fontStyle: FontStyles.bold,
-      url: link,
-      underline: true,
-    });
-    addText(cv, period);
-    addText(cv, details);
-  });
+  data.forEach(
+    ({ workRole, organization, details, period, link, stack, projects }) => {
+      addEmptySpace(cv, Spaces.portion);
+      addText(cv, `${workRole} | ${organization}`, {
+        fontStyle: FontStyles.bold,
+        url: link,
+        underline: true,
+      });
+      addText(cv, period);
+      if (details) {
+        addText(cv, details);
+      }
+      addStack(cv, stack);
+      projects?.forEach((project) => {
+        addEmptySpace(cv, Spaces.portion);
+        addText(cv, `${project.client} | ${project.role}`, {
+          fontStyle: FontStyles.bold,
+        });
+        addText(cv, project.period);
+        addText(cv, project.details);
+        addStack(cv, project.stack);
+      });
+    },
+  );
 };
 
 const setConfigPortfolio = (cv: jsPDF, data: ProjectItem[]) => {
@@ -165,13 +185,17 @@ const setConfigPortfolio = (cv: jsPDF, data: ProjectItem[]) => {
     addText(cv, details);
   });
 };
-const setConfigEducation = (cv: jsPDF, data: EducationItem[]) => {
+const setConfigEducation = (
+  cv: jsPDF,
+  data: EducationItem[],
+  showResults: boolean,
+) => {
   data.forEach(({ title, period, result, organization }) => {
     addEmptySpace(cv, Spaces.portion);
     addText(cv, `${title} | ${organization}`, {
       fontStyle: FontStyles.bold,
     });
-    addText(cv, `${period} - ${result}`);
+    addText(cv, showResults ? `${period} - ${result}` : period);
   });
   addEmptySpace(cv);
 };
@@ -217,7 +241,7 @@ const createCV = (): jsPDF => {
         setConfigPortfolio(cv, section.items);
         break;
       case 'education':
-        setConfigEducation(cv, section.items);
+        setConfigEducation(cv, section.items, section.showResults !== false);
         break;
       case 'links':
         setConfigExternalLinks(cv, section.items);

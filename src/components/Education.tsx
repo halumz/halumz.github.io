@@ -1,12 +1,23 @@
 import { EducationItem } from '../models/Section';
 
-const Education = ({ title, period, result, organization }: EducationItem) => (
+interface EducationProps extends EducationItem {
+  showResult: boolean;
+}
+
+const Education = ({
+  title,
+  period,
+  result,
+  organization,
+  showResult,
+}: EducationProps) => (
   <div>
     <p>
       <strong>{title}</strong> · {organization}
     </p>
     <p className="text-sm text-colorText/70">
-      {period} · {result}
+      {period}
+      {showResult && ` · ${result}`}
     </p>
   </div>
 );

@@ -9,12 +9,23 @@ export interface SkillItem {
   skillSet: string[];
 }
 
+// a client project done while employed at a consultancy
+export interface ClientProject {
+  client: string;
+  role: string;
+  period: string;
+  details: string;
+  stack: string[];
+}
+
 export interface WorkItem {
   workRole: string;
   organization: string;
   period: string;
-  details: string;
   link: string;
+  details?: string;
+  stack?: string[];
+  projects?: ClientProject[];
 }
 
 export interface ProjectItem {
@@ -53,6 +64,10 @@ export type Section = SectionBase &
     | { type: 'skills'; items: SkillItem[] }
     | { type: 'work'; items: WorkItem[] }
     | { type: 'projects'; items: ProjectItem[] }
-    | { type: 'education'; items: EducationItem[] }
+    | {
+        type: 'education';
+        items: EducationItem[];
+        showResults?: boolean; // CGPA/GPA; shown unless false
+      }
     | { type: 'links'; items: ExternalLinkItem[] }
   );

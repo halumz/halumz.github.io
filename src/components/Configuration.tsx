@@ -20,7 +20,9 @@ const renderItems = (section: Section) => {
     case 'projects':
       return section.items.map((item) => <Portfolio {...item} />);
     case 'education':
-      return section.items.map((item) => <Education {...item} />);
+      return section.items.map((item) => (
+        <Education {...item} showResult={section.showResults !== false} />
+      ));
     case 'links':
       return section.items.map((item) => <ExternalLink {...item} />);
   }

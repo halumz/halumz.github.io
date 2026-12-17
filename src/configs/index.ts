@@ -63,6 +63,7 @@ const sections: Section[] = [
     title: 'Education',
     items: education,
     hideInApp: true,
+    showResults: true, // set false to hide CGPA/GPA
   },
   {
     id: 'externalLinks',
