@@ -11,7 +11,7 @@ const ItemLink = ({ href, children }: ItemLinkProps) => (
     href={href}
     target="_blank"
     rel="noopener noreferrer"
-    className="group -mx-3 block rounded-md px-3 py-2 hover:bg-colorText/5"
+    className="group -mx-3 block rounded-md px-3 py-2 transition-colors hover:bg-colorText/5"
   >
     {children}
     <span className="sr-only"> (opens in a new tab)</span>

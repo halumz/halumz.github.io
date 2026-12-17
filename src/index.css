@@ -71,9 +71,15 @@ button.tooltip-below:focus-visible::after {
   bottom: auto;
 }
 
-/* add basic transition for theme change */
-* {
+/* smooth theme switch on the themed surfaces only */
+body,
+header,
+section,
+button {
   transition: background-color 500ms linear;
+}
+
+* {
   user-select: none !important;
 }
 

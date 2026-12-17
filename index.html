@@ -7,6 +7,16 @@
     <title>Mashuk Sadman</title>
   </head>
   <body>
+    <script>
+      // apply the theme before first paint; same rule as App.tsx
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = saved
+          ? saved !== 'light'
+          : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.body.className = dark ? 'dark' : 'light';
+      } catch (e) {}
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/index.tsx"></script>
   </body>
