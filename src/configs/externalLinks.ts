@@ -8,7 +8,7 @@ import { ExternalLinkItem } from '../models/Section';
 const externalLinks: ExternalLinkItem[] = [
   {
     link: 'https://github.com/halumz',
-    title: 'Github',
+    title: 'GitHub',
     icon: githubImg,
   },
   {
@@ -18,12 +18,12 @@ const externalLinks: ExternalLinkItem[] = [
   },
   {
     link: 'https://www.hackerrank.com/mashuksadman',
-    title: 'Hacker Rank',
+    title: 'HackerRank',
     icon: hackerRankImg,
   },
   {
     link: 'https://www.linkedin.com/in/mashuk-sadman-740a3b107/',
-    title: 'Linkedin',
+    title: 'LinkedIn',
     icon: linkedInImg,
   },
 ];

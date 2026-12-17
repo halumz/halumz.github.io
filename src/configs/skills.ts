@@ -4,7 +4,7 @@ const skills: SkillItem[] = [
   {
     title: 'Technology',
     skillSet: [
-      'React Js',
+      'React.js',
       'Redux',
       'JavaScript [ES7]',
       'Spring Boot',
@@ -13,29 +13,29 @@ const skills: SkillItem[] = [
   },
   {
     title: 'Machine Learning Tools',
-    skillSet: ['Amazon Rekoginition', 'Microsoft Azure Machine Learning'],
+    skillSet: ['Amazon Rekognition', 'Microsoft Azure Machine Learning'],
   },
   {
     title: 'API',
     skillSet: [
-      'FabricJs',
+      'Fabric.js',
       'Amazon Web Services',
-      'Algoila',
+      'Algolia',
       'Firebase',
       'Auth0',
     ],
   },
   {
     title: 'Social Media API',
-    skillSet: ['Google', 'Facebook', 'Twitter', 'Github', 'Youtube'],
+    skillSet: ['Google', 'Facebook', 'Twitter', 'GitHub', 'YouTube'],
   },
   {
     title: 'IDE',
-    skillSet: ['Android Studio', 'Visual Code', 'IntellIJ'],
+    skillSet: ['Android Studio', 'Visual Studio Code', 'IntelliJ'],
   },
   {
     title: 'DBMS',
-    skillSet: ['MySQL', 'Sqlite', 'Postgres', 'Firestore'],
+    skillSet: ['MySQL', 'SQLite', 'Postgres', 'Firestore'],
   },
   {
     title: 'Automation Tools',

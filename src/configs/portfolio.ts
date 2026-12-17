@@ -3,23 +3,23 @@ import { ProjectItem } from '../models/Section';
 const portfolio: ProjectItem[] = [
   {
     title: 'Isomorphic - React Redux Admin Dashboard',
-    organization: 'Redq Inc.',
+    organization: 'RedQ Inc.',
     details:
       'A react-redux powered single page admin dashboard. Used progressive web application pattern, highly optimized for react application.',
     link: 'https://themeforest.net/item/isomorphic-react-redux-admin-dashboard/20262330',
     language: 'React',
   },
   {
-    title: 'Reactive Pro - Redq Inc',
-    organization: 'Redq Inc.',
+    title: 'Reactive Pro - RedQ Inc.',
+    organization: 'RedQ Inc.',
     details:
-      'Make searching easy for your customers. Advanced search, filter & grid plugin, powered by react-redux. It can search through post, product, all kind of custom post types, taxonomies, metadata and term metas. It has built in geo box and location searching facility',
+      'Make searching easy for your customers. Advanced search, filter & grid plugin, powered by react-redux. It can search through post, product, all kind of custom post types, taxonomies, metadata and term metas. It has built in geo box and location searching facility.',
     link: 'https://codecanyon.net/item/reactive-pro-advanced-wordpress-search-filtering-grid/17425763',
     language: 'React',
   },
   {
     title: 'Mate - React Redux Material Admin Dashboard',
-    organization: 'Redq Inc.',
+    organization: 'RedQ Inc.',
     details:
       'A react-redux powered single page material admin dashboard. Used progressive web application pattern, highly optimized for react application.',
     link: 'https://themeforest.net/item/mate-react-redux-material-admin-dashboard/21234776',
@@ -45,7 +45,7 @@ const portfolio: ProjectItem[] = [
     title: 'Maa o shishu',
     organization: 'EATL Prothom-Alo app contest 2013',
     details:
-      'Maa o shishu has the motto to help pregnant mother & their new born child. It keeps almost all the technological help that a smart phone can provide',
+      'Maa o shishu has the motto to help pregnant mothers and their newborn children. It keeps almost all the technological help that a smart phone can provide',
     link: 'http://eatlapps.com/apps/app_details/334',
     language: 'Android',
   },
@@ -60,7 +60,7 @@ const portfolio: ProjectItem[] = [
     title: '4K Wallpaper',
     organization: 'Zert Interactive',
     details:
-      ' Wallpaper collection installed over 100k. This app is packed with some awesome backgrounds. All the wallpapers are handpicked and top in quality',
+      'Wallpaper collection installed over 100k. This app is packed with some awesome backgrounds. All the wallpapers are handpicked and top in quality',
     link: 'https://play.google.com/store/apps/details?id=com.zertinteractive.wallpaper4k',
     language: 'Android',
   },
@@ -68,14 +68,14 @@ const portfolio: ProjectItem[] = [
     title: 'CricScore',
     organization: 'Zert Interactive',
     details:
-      ' Cricket score related live wallpaper. You can set the match score as live wallpaper on your home screen. Now you can also set uniquely designed wallpapers of your favorite team as well.',
+      'Cricket score related live wallpaper. You can set the match score as live wallpaper on your home screen. Now you can also set uniquely designed wallpapers of your favorite team as well.',
     link: 'https://play.google.com/store/apps/details?id=com.zertinteractive.cricscores',
     language: 'Android',
   },
   {
     title: 'Hepatitis',
     organization: 'Zert Interactive',
-    details: ' Hepatitis consciousness app in BANGLA. Its Awareness app',
+    details: 'Hepatitis awareness app in Bangla.',
     link: 'https://play.google.com/store/apps/details?id=com.zertinteractive.hepatitis',
     language: 'Android',
   },
@@ -89,7 +89,6 @@ const portfolio: ProjectItem[] = [
   },
   {
     title: 'UVA Solution',
-    organization: '',
     details:
       'Over 650 problems solved in different categories mostly related to math and algorithm',
     link: 'http://uhunt.felix-halim.net/id/71527',

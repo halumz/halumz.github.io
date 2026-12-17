@@ -10,14 +10,14 @@ const education: EducationItem[] = [
   {
     title: 'Higher Secondary Certificate (HSC)',
     period: '2009',
-    result: '5.00 out of 5.00 ',
-    organization: 'Cantonment public School & College, Rangpur',
+    result: '5.00 out of 5.00',
+    organization: 'Cantonment Public School & College, Rangpur',
   },
   {
     title: 'Secondary School Certificate (SSC)',
     period: '2007',
-    result: '5.00 out of 5.00 ',
-    organization: 'Cantonment public School & College, Rangpur',
+    result: '5.00 out of 5.00',
+    organization: 'Cantonment Public School & College, Rangpur',
   },
 ];
 
