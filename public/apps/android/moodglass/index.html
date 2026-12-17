@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Moodglass: Mood Journal for Android</title>
+    <meta
+      name="description"
+      content="Check in your mood in 5 seconds and see your whole year in pixels. A private, offline mood journal for Android."
+    />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/moodglass/" />
+    <link rel="icon" type="image/png" href="/apps/android/moodglass/icon.png" />
+    <meta name="theme-color" content="#f2f5f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#10131c" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/moodglass/" />
+    <meta property="og:title" content="Moodglass: Mood Journal" />
+    <meta
+      property="og:description"
+      content="Check in your mood in 5 seconds and see your whole year in pixels."
+    />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/moodglass/feature.png" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      /* Moodglass tint: clear cool glass, cobalt light; dark is Lamplight (apps/moodglass/design/tokens) */
+      :root {
+        --bg: #f2f5f8; --surface: #ffffff; --surface-2: #e8ebef; --ink: #1c2030; --muted: #4a5164;
+        --line: #c4cad6; --accent: #2b4aa0; --on-accent: #ffffff; --accent-soft: #d9e2ff;
+        --on-accent-soft: #0e1d52; --link: #2b4aa0; --glow: rgba(43, 74, 160, 0.18);
+        --font-display: var(--font-body);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #10131c; --surface: #1a1e2a; --surface-2: #232838; --ink: #e3e6ef; --muted: #b9bfce;
+          --line: #2a2f3e; --accent: #b4c5ff; --on-accent: #102a6b; --accent-soft: #2b4aa0;
+          --on-accent-soft: #dde4ff; --link: #b4c5ff; --glow: rgba(0, 0, 0, 0.5);
+        }
+      }
+      .hero h1 { letter-spacing: -0.03em; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Moodglass</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <img class="icon rise" src="/apps/android/moodglass/icon.png" width="128" height="128" alt="Moodglass icon" />
+          <div>
+            <h1 class="rise rise-2">Moodglass</h1>
+            <p class="tagline rise rise-2">
+              Check in your mood in 5 seconds and see your whole year in pixels.
+            </p>
+            <div class="actions rise rise-3">
+              <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=io.github.halumz.moodglass" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+                Get it on Google Play
+              </a>
+              <a class="btn btn-quiet" href="/apps/android/moodglass/privacy/">Privacy policy</a>
+            </div>
+            <ul class="facts rise rise-3" aria-label="At a glance">
+              <li>Free, with ads</li>
+              <li>Works offline</li>
+              <li>No account</li>
+              <li>Android 8.0 and up</li>
+              <li>7 languages</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="about-title">
+        <div class="wrap">
+          <h2 id="about-title">How you feel, turned into colour</h2>
+          <div class="about">
+            <p>
+              Tap one of five moods and today's pane of glass lights up. Day by day, your year
+              fills in like a stained-glass window.
+            </p>
+            <p class="muted">
+              A calm mood tracker and private diary for everyday self-care: put your emotions into
+              colour, one day at a time.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="shots-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="shots-title">A look inside</h2>
+        </div>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots, scroll sideways for more">
+            <li><img src="/apps/android/moodglass/screens/01_today.jpg" width="540" height="960" alt="Five seconds a day" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/moodglass/screens/02_year.jpg" width="540" height="960" alt="Your whole year in colour" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/moodglass/screens/03_poster.jpg" width="540" height="960" alt="Turn your year into a poster" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/moodglass/screens/04_month.jpg" width="540" height="960" alt="Every day at a glance" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/moodglass/screens/05_insights.jpg" width="540" height="960" alt="Notice your patterns" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/moodglass/screens/06_journal.jpg" width="540" height="960" alt="Search every note" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/moodglass/screens/07_editor.jpg" width="540" height="960" alt="Tags, a note or a photo" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/moodglass/screens/08_year_dark.jpg" width="540" height="960" alt="No account. No cloud. Just your phone." loading="lazy" decoding="async" /></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="features-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="features-title">What it does</h2>
+          <ul class="features">
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0" /><path d="M9 9.5h.01" /><path d="M15 9.5h.01" /></svg></span>
+              <h3>Check in in 5 seconds</h3>
+              <p>Five moods, from Great to Rough. One tap saves your day. Add tags, a short note or up to six photos, only if you want to.</p>
+            </li>
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></span>
+              <h3>Your year in pixels</h3>
+              <p>Every day of the year as one coloured pane, plus a month view. Turn your year into a poster that shows only colours, never your notes.</p>
+            </li>
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" /></svg></span>
+              <h3>Notice your patterns</h3>
+              <p>Monthly insights, your moods by day of the week, and which tags show up on your best and hardest days. Search every note.</p>
+            </li>
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg></span>
+              <h3>Your journal, your phone</h3>
+              <p>No account and no cloud. Entries and photos stay on your phone, and photos are copied in with their location details removed.</p>
+            </li>
+          </ul>
+          <p class="note">
+            Free with ads. One payment for Go Ad-Free + Pro removes all ads. Moodglass is a
+            personal journal. It doesn't diagnose or treat any condition.
+          </p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="help-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="help-title">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="/apps/android/moodglass/support/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><path d="M5.6 5.6l3.6 3.6" /><path d="M14.8 14.8l3.6 3.6" /><path d="M18.4 5.6l-3.6 3.6" /><path d="M9.2 14.8l-3.6 3.6" /></svg>
+                <div><strong>Need support?</strong><span>Free, confidential helplines for your country.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="/apps/android/moodglass/privacy/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
+                <div><strong>Privacy policy</strong><span>What stays on your phone, ads and your choices. In 7 languages.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Moodglass">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="https://play.google.com/store/apps/details?id=io.github.halumz.moodglass" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7z" /></svg>
+                <div><strong>Google Play</strong><span>Install, update or leave a review.</span></div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 Mashuk Sadman</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="/apps/android/moodglass/privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Moodglass">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
