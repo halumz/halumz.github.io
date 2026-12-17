@@ -2,7 +2,8 @@ import jsPDF, { TextOptionsLight } from 'jspdf';
 import { myself, configuration } from '../configs';
 import ConfigModel from '../models/ConfigModel';
 
-const fontFamily = 'Roboto';
+// jsPDF built-in font; Roboto is not embedded in the PDF
+const fontFamily = 'helvetica';
 const pageInitYOffset = 20;
 const pageInitXOffset = 20;
 const pageYOffset = 285;
