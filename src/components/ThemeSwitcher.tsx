@@ -25,6 +25,7 @@ const ThemeSwitcher = ({
     >
       <Reveal from={{ y: '-100%' }} duration={1000}>
         <SwitcherIcon
+          aria-hidden
           width={iconSize}
           height={iconSize}
           className="fill-colorText transition-opacity hover:opacity-60"

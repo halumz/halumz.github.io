@@ -9,7 +9,7 @@ const WorkExperience = ({
   period,
 }: WorkItem) => (
   <CardHolder>
-    <a target="blank" href={link}>
+    <a target="_blank" rel="noopener noreferrer" href={link}>
       <p>
         <strong>{`${workRole} | ${organization}`}</strong>
       </p>

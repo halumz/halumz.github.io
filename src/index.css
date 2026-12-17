@@ -9,6 +9,12 @@
 }
 
 @layer base {
+  /* visible keyboard focus in both themes */
+  :focus-visible {
+    outline: 2px solid var(--color-colorText);
+    outline-offset: 2px;
+  }
+
   /* Tailwind v4 no longer sets cursor: pointer on buttons; keep v3 behavior */
   button:not(:disabled),
   [role='button']:not(:disabled) {
@@ -37,7 +43,9 @@ body::-webkit-scrollbar {
 
 /* tooltip from the title attribute */
 button[title]:hover::after,
-a[title]:hover::after {
+button[title]:focus-visible::after,
+a[title]:hover::after,
+a[title]:focus-visible::after {
   content: attr(title);
   position: absolute;
   left: -10%;
@@ -52,7 +60,8 @@ a[title]:hover::after {
   opacity: 0.8;
 }
 
-button[title]:hover::after {
+button[title]:hover::after,
+button[title]:focus-visible::after {
   bottom: 120%;
   left: -100% !important;
 }

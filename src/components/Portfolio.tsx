@@ -3,7 +3,7 @@ import CardHolder from './CardHolder';
 
 const Portfolio = ({ title, organization, details, link }: ProjectItem) => (
   <CardHolder>
-    <a target="blank" href={link}>
+    <a target="_blank" rel="noopener noreferrer" href={link}>
       <p>
         <strong>
           {title}

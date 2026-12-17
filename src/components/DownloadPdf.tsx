@@ -23,6 +23,7 @@ const DownloadPdf = () => {
           title="Download PDF"
         >
           <DownloadIcon
+            aria-hidden
             width={30}
             height={30}
             className="fill-primary transition-opacity hover:opacity-60"

@@ -8,11 +8,7 @@ const Header = () => (
       <p className="text-center text-lg font-bold">{myself.name}</p>
       <p className="text-center">{myself.profession}</p>
       <p className="text-center">
-        <a
-          target="blank"
-          className="hover:text-blue-500"
-          href={`mailto:${myself.email}`}
-        >
+        <a className="hover:text-blue-500" href={`mailto:${myself.email}`}>
           {myself.email}
         </a>
         <span className="hidden px-2 md:inline-block">|</span>
