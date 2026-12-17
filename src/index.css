@@ -18,24 +18,16 @@
 
 body {
   font-family: Roboto, system-ui, sans-serif;
-  -ms-overflow-style: none;
-  scrollbar-width: 0;
+  scrollbar-width: none;
   background-color: var(--color-primary);
 }
 
-/* remove scrollbar */
+/* remove scrollbar (Safari before 18.2 has no scrollbar-width) */
 body::-webkit-scrollbar {
   display: none;
 }
 
-/* add theme specific colors */
-.light {
-  --color-primary: #e1e1e1;
-  --color-secondary: #f0f0f0;
-  --color-colorText: #1d1d1d;
-  --color-bgHolder: #f5f5f5;
-}
-
+/* dark theme colors; light ones are the @theme defaults */
 .dark {
   --color-primary: #212121;
   --color-secondary: #151515;
@@ -43,7 +35,7 @@ body::-webkit-scrollbar {
   --color-bgHolder: #424242;
 }
 
-/* add basic transition for theme change */
+/* tooltip from the title attribute */
 button[title]:hover::after,
 a[title]:hover::after {
   content: attr(title);
@@ -67,8 +59,6 @@ button[title]:hover::after {
 
 /* add basic transition for theme change */
 * {
-  -webkit-transition: background-color 500ms linear;
-  -ms-transition: background-color 500ms linear;
   transition: background-color 500ms linear;
   user-select: none !important;
 }
