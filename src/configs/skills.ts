@@ -44,10 +44,6 @@ const skills: SkillItem[] = [
     skillSet: ['Google', 'Facebook', 'Twitter', 'GitHub', 'YouTube'],
   },
   {
-    title: 'IDE',
-    skillSet: ['Android Studio', 'Visual Studio Code', 'IntelliJ'],
-  },
-  {
     title: 'DBMS',
     skillSet: ['MySQL', 'SQLite', 'Postgres', 'Firestore'],
   },
