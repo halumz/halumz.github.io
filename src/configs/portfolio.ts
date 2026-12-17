@@ -1,6 +1,6 @@
-import ConfigModel from '../models/ConfigModel';
+import { ProjectItem } from '../models/Section';
 
-const portfolio: ConfigModel[] = [
+const portfolio: ProjectItem[] = [
   {
     title: 'Isomorphic - React Redux Admin Dashboard',
     organization: 'Redq Inc.',

@@ -1,5 +1,5 @@
-import ConfigProps from '../models/ComfigProps';
-import CardHeader from './CardHolder';
+import { WorkItem } from '../models/Section';
+import CardHolder from './CardHolder';
 
 const WorkExperience = ({
   link,
@@ -7,8 +7,8 @@ const WorkExperience = ({
   details,
   workRole,
   period,
-}: ConfigProps) => (
-  <CardHeader key={organization}>
+}: WorkItem) => (
+  <CardHolder>
     <a target="blank" href={link}>
       <p>
         <strong>{`${workRole} | ${organization}`}</strong>
@@ -16,7 +16,7 @@ const WorkExperience = ({
       <p>{period}</p>
       <p className="text-justify">{details}</p>
     </a>
-  </CardHeader>
+  </CardHolder>
 );
 
 export default WorkExperience;

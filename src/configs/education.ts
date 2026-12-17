@@ -1,6 +1,6 @@
-import ConfigModel from '../models/ConfigModel';
+import { EducationItem } from '../models/Section';
 
-const education: ConfigModel[] = [
+const education: EducationItem[] = [
   {
     title: 'B.Sc. in Computer Science & Engineering',
     period: '2010-2014',

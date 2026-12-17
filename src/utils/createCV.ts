@@ -1,6 +1,13 @@
 import jsPDF, { TextOptionsLight } from 'jspdf';
-import { myself, configuration } from '../configs';
-import ConfigModel from '../models/ConfigModel';
+import { myself, sections } from '../configs';
+import {
+  EducationItem,
+  ExternalLinkItem,
+  ParagraphItem,
+  ProjectItem,
+  SkillItem,
+  WorkItem,
+} from '../models/Section';
 
 // jsPDF built-in font; Roboto is not embedded in the PDF
 const fontFamily = 'helvetica';
@@ -111,33 +118,29 @@ const createMySelf = (cv: jsPDF) => {
 
 const setConfigParagraph = (
   cv: jsPDF,
-  data: ConfigModel[],
-  showArrow?: boolean,
+  data: ParagraphItem[],
+  bullets?: boolean,
 ) => {
-  data.forEach((item) => {
-    if (!item.details) {
-      return;
-    }
-    const text = showArrow ? `> ${item.details}` : item.details;
-    addText(cv, text);
+  data.forEach(({ details }) => {
+    addText(cv, bullets ? `> ${details}` : details);
   });
 };
 
-const setConfigSkill = (cv: jsPDF, data: ConfigModel[]) => {
+const setConfigSkill = (cv: jsPDF, data: SkillItem[]) => {
   data.forEach(({ title, skillSet }) => {
     const titleText = `${title}: `;
     addText(cv, titleText, {
       fontStyle: FontStyles.bold,
       sameLine: true,
     });
-    addText(cv, skillSet?.join(', '), {
+    addText(cv, skillSet.join(', '), {
       XAxis: pageInitXOffset + cv.getTextWidth(titleText),
     });
   });
   addEmptySpace(cv);
 };
 
-const setConfigWorkExperience = (cv: jsPDF, data: ConfigModel[]) => {
+const setConfigWorkExperience = (cv: jsPDF, data: WorkItem[]) => {
   data.forEach(({ workRole, organization, details, period, link }) => {
     addEmptySpace(cv, Spaces.portion);
     addText(cv, `${workRole} | ${organization}`, {
@@ -150,7 +153,7 @@ const setConfigWorkExperience = (cv: jsPDF, data: ConfigModel[]) => {
   });
 };
 
-const setConfigPortfolio = (cv: jsPDF, data: ConfigModel[]) => {
+const setConfigPortfolio = (cv: jsPDF, data: ProjectItem[]) => {
   data.forEach(({ title, organization, details, link }) => {
     const text = organization ? `${title} | ${organization}` : title;
     addEmptySpace(cv, Spaces.portion);
@@ -162,7 +165,7 @@ const setConfigPortfolio = (cv: jsPDF, data: ConfigModel[]) => {
     addText(cv, details);
   });
 };
-const setConfigEducation = (cv: jsPDF, data: ConfigModel[]) => {
+const setConfigEducation = (cv: jsPDF, data: EducationItem[]) => {
   data.forEach(({ title, period, result, organization }) => {
     addEmptySpace(cv, Spaces.portion);
     addText(cv, `${title} | ${organization}`, {
@@ -173,7 +176,7 @@ const setConfigEducation = (cv: jsPDF, data: ConfigModel[]) => {
   addEmptySpace(cv);
 };
 
-const setConfigExternalLinks = (cv: jsPDF, data: ConfigModel[]) => {
+const setConfigExternalLinks = (cv: jsPDF, data: ExternalLinkItem[]) => {
   data.forEach(({ title, link }) => {
     const titleText = `${title}: `;
     addText(cv, titleText, {
@@ -193,44 +196,38 @@ const createCV = (): jsPDF => {
   cv.setFont(fontFamily);
   createMySelf(cv);
 
-  configuration.forEach(
-    ({ value, title, config, showArrow, addNewPageInPdf }) => {
-      addEmptySpace(cv);
-      addText(cv, title, {
-        fontStyle: FontStyles.bold,
-        fontSize: FontSizes.title,
-        underline: true,
-      });
-      switch (value) {
-        case 'personalInformation':
-        case 'objectives':
-        case 'awards':
-          setConfigParagraph(cv, config, showArrow);
-          break;
-        case 'skills':
-          setConfigSkill(cv, config);
-          break;
-        case 'workExperience':
-          setConfigWorkExperience(cv, config);
-          break;
-        case 'portfolio':
-          setConfigPortfolio(cv, config);
-          break;
-        case 'education':
-          setConfigEducation(cv, config);
-          break;
-        case 'externalLinks':
-          setConfigExternalLinks(cv, config);
-          break;
-        default:
-          break;
-      }
+  sections.forEach((section) => {
+    addEmptySpace(cv);
+    addText(cv, section.title, {
+      fontStyle: FontStyles.bold,
+      fontSize: FontSizes.title,
+      underline: true,
+    });
+    switch (section.type) {
+      case 'paragraph':
+        setConfigParagraph(cv, section.items, section.bullets);
+        break;
+      case 'skills':
+        setConfigSkill(cv, section.items);
+        break;
+      case 'work':
+        setConfigWorkExperience(cv, section.items);
+        break;
+      case 'projects':
+        setConfigPortfolio(cv, section.items);
+        break;
+      case 'education':
+        setConfigEducation(cv, section.items);
+        break;
+      case 'links':
+        setConfigExternalLinks(cv, section.items);
+        break;
+    }
 
-      if (addNewPageInPdf && y > pageInitYOffset) {
-        addNewPage(cv);
-      }
-    },
-  );
+    if (section.addNewPageInPdf && y > pageInitYOffset) {
+      addNewPage(cv);
+    }
+  });
   return cv;
 };
 

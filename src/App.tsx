@@ -5,7 +5,7 @@ import Configuration from './components/Configuration';
 import DownloadPdf from './components/DownloadPdf';
 import ThemeSwitcher from './components/ThemeSwitcher';
 import { getLocalStorage, saveLocalStorage } from './utils/utility';
-import { configuration } from './configs';
+import { sections } from './configs';
 
 function App() {
   const headerRef = useRef<HTMLDivElement>(null);
@@ -48,10 +48,10 @@ function App() {
         style={{ paddingTop: headerHeight + 10 }}
         className="flex w-full max-w-(--breakpoint-md) flex-col items-center justify-center gap-5 px-3 pt-5"
       >
-        {configuration
+        {sections
           .filter(({ hideInApp }) => hideInApp !== true)
-          .map((config) => (
-            <Configuration key={config.value} {...config} />
+          .map((section) => (
+            <Configuration key={section.id} section={section} />
           ))}
       </div>
       <DownloadPdf />

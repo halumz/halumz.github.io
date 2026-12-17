@@ -1,8 +1,8 @@
-import ConfigProps from '../models/ComfigProps';
-import CardHeader from './CardHolder';
+import { ProjectItem } from '../models/Section';
+import CardHolder from './CardHolder';
 
-const Portfolio = ({ title, organization, details, link }: ConfigProps) => (
-  <CardHeader key={title}>
+const Portfolio = ({ title, organization, details, link }: ProjectItem) => (
+  <CardHolder>
     <a target="blank" href={link}>
       <p>
         <strong>
@@ -12,7 +12,7 @@ const Portfolio = ({ title, organization, details, link }: ConfigProps) => (
       </p>
       <p className="text-justify">{details}</p>
     </a>
-  </CardHeader>
+  </CardHolder>
 );
 
 export default Portfolio;

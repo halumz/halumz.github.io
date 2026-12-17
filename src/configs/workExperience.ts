@@ -1,6 +1,6 @@
-import ConfigModel from '../models/ConfigModel';
+import { WorkItem } from '../models/Section';
 
-const workExperience: ConfigModel[] = [
+const workExperience: WorkItem[] = [
   {
     organization: 'Cefalo',
     workRole: 'Staff Software Engineer',

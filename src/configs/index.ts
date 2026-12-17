@@ -6,13 +6,7 @@ import skills from './skills';
 import portfolio from './portfolio';
 import workExperience from './workExperience';
 import externalLinks from './externalLinks';
-import Paragraph from '../components/Paragraph';
-import ExternalLink from '../components/ExternalLink';
-import Skill from '../components/Skill';
-import Education from '../components/Education';
-import WorkExperience from '../components/WorkExperience';
-import Portfolio from '../components/Portfolio';
-import ConfigurationModel from '../models/ConfigurationModel';
+import { Section } from '../models/Section';
 
 const myself = {
   name: 'Mashuk Sadman',
@@ -23,63 +17,60 @@ const myself = {
   location: 'Dhaka, Bangladesh',
 };
 
-const configuration: ConfigurationModel[] = [
+const sections: Section[] = [
   {
-    value: 'personalInformation',
+    id: 'personalInformation',
+    type: 'paragraph',
     title: 'Personal Statement',
-    ComponentName: Paragraph,
-    config: personalInformation,
+    items: personalInformation,
   },
   {
-    value: 'objectives',
+    id: 'objectives',
+    type: 'paragraph',
     title: 'Objectives',
-    ComponentName: Paragraph,
-    config: objectives,
+    items: objectives,
     hideInApp: true,
   },
   {
-    value: 'skills',
+    id: 'skills',
+    type: 'skills',
     title: 'Skills',
-    ComponentName: Skill,
-    config: skills,
+    items: skills,
   },
   {
-    value: 'workExperience',
+    id: 'workExperience',
+    type: 'work',
     title: 'Work Experience',
-    ComponentName: WorkExperience,
-    config: workExperience,
-    showBox: true,
+    items: workExperience,
     addNewPageInPdf: true,
   },
   {
-    value: 'portfolio',
+    id: 'portfolio',
+    type: 'projects',
     title: 'Portfolio',
-    ComponentName: Portfolio,
-    config: portfolio,
-    showBox: true,
+    items: portfolio,
   },
   {
-    value: 'awards',
+    id: 'awards',
+    type: 'paragraph',
     title: 'Awards',
-    ComponentName: Paragraph,
-    config: awards,
-    showArrow: true,
+    items: awards,
+    bullets: true,
     addNewPageInPdf: true,
   },
   {
-    value: 'education',
+    id: 'education',
+    type: 'education',
     title: 'Education',
-    ComponentName: Education,
-    config: education,
-    showBox: true,
+    items: education,
     hideInApp: true,
   },
   {
-    value: 'externalLinks',
+    id: 'externalLinks',
+    type: 'links',
     title: 'External Links',
-    ComponentName: ExternalLink,
-    config: externalLinks,
+    items: externalLinks,
   },
 ];
 
-export { myself, configuration };
+export { myself, sections };

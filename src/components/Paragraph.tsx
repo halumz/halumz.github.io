@@ -1,8 +1,12 @@
-import ConfigProps from '../models/ComfigProps';
+import { ParagraphItem } from '../models/Section';
 
-const Paragraph = ({ details, showArrow }: ConfigProps) => (
+interface ParagraphProps extends ParagraphItem {
+  bullet?: boolean;
+}
+
+const Paragraph = ({ details, bullet }: ParagraphProps) => (
   <div className="flex text-justify">
-    {showArrow && (
+    {bullet && (
       <p className="pr-2">
         <strong>•</strong>
       </p>

@@ -1,4 +1,6 @@
-const awards = [
+import { ParagraphItem } from '../models/Section';
+
+const awards: ParagraphItem[] = [
   {
     details:
       '1st position - CSE Fest Inter University Programming Contest 2012, RUET',

@@ -1,8 +1,8 @@
-import ConfigProps from '../models/ComfigProps';
-import CardHeader from './CardHolder';
+import { EducationItem } from '../models/Section';
+import CardHolder from './CardHolder';
 
-const Education = ({ title, period, result, organization }: ConfigProps) => (
-  <CardHeader key={title}>
+const Education = ({ title, period, result, organization }: EducationItem) => (
+  <CardHolder>
     <p>
       <strong>{title}</strong>
       {' | '}
@@ -13,6 +13,7 @@ const Education = ({ title, period, result, organization }: ConfigProps) => (
       {' - '}
       {result}
     </p>
-  </CardHeader>
+  </CardHolder>
 );
+
 export default Education;

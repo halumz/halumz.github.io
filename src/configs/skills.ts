@@ -1,8 +1,7 @@
-import ConfigModel from '../models/ConfigModel';
+import { SkillItem } from '../models/Section';
 
-const skills: ConfigModel[] = [
+const skills: SkillItem[] = [
   {
-    details: 'frontendWeb',
     title: 'Technology',
     skillSet: [
       'React Js',
@@ -13,12 +12,10 @@ const skills: ConfigModel[] = [
     ],
   },
   {
-    details: 'mlTools',
     title: 'Machine Learning Tools',
     skillSet: ['Amazon Rekoginition', 'Microsoft Azure Machine Learning'],
   },
   {
-    details: 'api',
     title: 'API',
     skillSet: [
       'FabricJs',
@@ -29,32 +26,26 @@ const skills: ConfigModel[] = [
     ],
   },
   {
-    details: 'smApi',
     title: 'Social Media API',
     skillSet: ['Google', 'Facebook', 'Twitter', 'Github', 'Youtube'],
   },
   {
-    details: 'mobileApplication',
     title: 'IDE',
     skillSet: ['Android Studio', 'Visual Code', 'IntellIJ'],
   },
   {
-    details: 'dataStore',
     title: 'DBMS',
     skillSet: ['MySQL', 'Sqlite', 'Postgres', 'Firestore'],
   },
   {
-    details: 'developmentTools',
     title: 'Automation Tools',
     skillSet: ['Webpack'],
   },
   {
-    details: 'Versioning',
     title: 'Version Controlling',
     skillSet: ['Git'],
   },
   {
-    details: 'ProjectManagement',
     title: 'Project Management',
     skillSet: ['Scrum'],
   },
