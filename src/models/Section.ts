@@ -54,7 +54,6 @@ interface SectionBase {
   id: string;
   title: string;
   hideInApp?: boolean; // only in the PDF
-  addNewPageInPdf?: boolean; // start a new PDF page after this section
 }
 
 // one entry per section; `type` decides the item shape and how it renders

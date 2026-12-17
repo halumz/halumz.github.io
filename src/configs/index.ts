@@ -41,7 +41,6 @@ const sections: Section[] = [
     type: 'work',
     title: 'Work Experience',
     items: workExperience,
-    addNewPageInPdf: true,
   },
   {
     id: 'portfolio',
@@ -55,7 +54,6 @@ const sections: Section[] = [
     title: 'Awards',
     items: awards,
     bullets: true,
-    addNewPageInPdf: true,
   },
   {
     id: 'education',
@@ -73,4 +71,16 @@ const sections: Section[] = [
   },
 ];
 
-export { myself, sections };
+// section order in the PDF; the site follows the order of `sections`
+const pdfSectionOrder: string[] = [
+  'personalInformation',
+  'objectives',
+  'skills',
+  'awards',
+  'education',
+  'workExperience',
+  'portfolio',
+  'externalLinks',
+];
+
+export { myself, sections, pdfSectionOrder };

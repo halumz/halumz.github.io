@@ -1,10 +1,12 @@
 import { jsPDF, TextOptionsLight } from 'jspdf';
-import { myself, sections } from '../configs';
+import { myself, sections, pdfSectionOrder } from '../configs';
 import {
+  ClientProject,
   EducationItem,
   ExternalLinkItem,
   ParagraphItem,
   ProjectItem,
+  Section,
   SkillItem,
   WorkItem,
 } from '../models/Section';
@@ -46,6 +48,37 @@ const addNewPage = (cv: jsPDF) => {
   y = pageInitYOffset;
 };
 
+// start a new page unless `height` mm still fit on this one; keeps a
+// heading together with the first lines that follow it
+const keepTogether = (cv: jsPDF, height: number) => {
+  if (y + height > pageYOffset && y > pageInitYOffset) {
+    addNewPage(cv);
+  }
+};
+
+// room (mm) a heading needs with what follows it on the same page
+enum KeepWithNext {
+  heading = 10,
+  entry = 18,
+  line = 10,
+}
+
+// an employer heading stays with its first client project
+const workEntryHeight = (projects?: ClientProject[]) =>
+  projects ? KeepWithNext.entry * 2 : KeepWithNext.entry;
+
+// room the first entry of a section needs below the section heading
+const firstEntryHeight = (section: Section) => {
+  switch (section.type) {
+    case 'work':
+      return workEntryHeight(section.items[0]?.projects);
+    case 'projects':
+      return KeepWithNext.entry;
+    default:
+      return KeepWithNext.line;
+  }
+};
+
 const createTextOptions = (cv: jsPDF): TextOptionsLight => {
   const pageWidth = cv.internal.pageSize.getWidth();
   return {
@@ -76,6 +109,8 @@ const addText = (
     ...textOptions,
     fontSize,
   });
+  // move a paragraph to the next page whole instead of running off it
+  keepTogether(cv, Math.ceil(dimension.h));
 
   if (url) {
     cv.textWithLink(text || '', XAxis, y, { url });
@@ -154,6 +189,7 @@ const setConfigWorkExperience = (cv: jsPDF, data: WorkItem[]) => {
   data.forEach(
     ({ workRole, organization, details, period, link, stack, projects }) => {
       addEmptySpace(cv, Spaces.portion);
+      keepTogether(cv, workEntryHeight(projects));
       addText(cv, `${workRole} | ${organization}`, {
         fontStyle: FontStyles.bold,
         url: link,
@@ -166,6 +202,7 @@ const setConfigWorkExperience = (cv: jsPDF, data: WorkItem[]) => {
       addStack(cv, stack);
       projects?.forEach((project) => {
         addEmptySpace(cv, Spaces.portion);
+        keepTogether(cv, KeepWithNext.entry);
         addText(cv, `${project.client} | ${project.role}`, {
           fontStyle: FontStyles.bold,
         });
@@ -181,6 +218,7 @@ const setConfigPortfolio = (cv: jsPDF, data: ProjectItem[]) => {
   data.forEach(({ title, organization, details, link }) => {
     const text = organization ? `${title} | ${organization}` : title;
     addEmptySpace(cv, Spaces.portion);
+    keepTogether(cv, KeepWithNext.entry);
     addText(cv, text, {
       fontStyle: FontStyles.bold,
       url: link,
@@ -196,12 +234,12 @@ const setConfigEducation = (
 ) => {
   data.forEach(({ title, period, result, organization }) => {
     addEmptySpace(cv, Spaces.portion);
+    keepTogether(cv, KeepWithNext.line);
     addText(cv, `${title} | ${organization}`, {
       fontStyle: FontStyles.bold,
     });
     addText(cv, showResults ? `${period} - ${result}` : period);
   });
-  addEmptySpace(cv);
 };
 
 const setConfigExternalLinks = (cv: jsPDF, data: ExternalLinkItem[]) => {
@@ -219,14 +257,32 @@ const setConfigExternalLinks = (cv: jsPDF, data: ExternalLinkItem[]) => {
   });
 };
 
+// sections in PDF order; a missing or unknown id fails the build
+const getPdfSections = () => {
+  const missing = sections.filter(({ id }) => !pdfSectionOrder.includes(id));
+  if (missing.length) {
+    throw new Error(
+      `Not in pdfSectionOrder: ${missing.map(({ id }) => id).join(', ')}`,
+    );
+  }
+  return pdfSectionOrder.map((id) => {
+    const section = sections.find((item) => item.id === id);
+    if (!section) {
+      throw new Error(`Unknown section in pdfSectionOrder: ${id}`);
+    }
+    return section;
+  });
+};
+
 const createCV = (): jsPDF => {
   const cv = new jsPDF('p', 'mm', [297, 210]);
   y = pageInitYOffset;
   cv.setFont(fontFamily);
   createMySelf(cv);
 
-  sections.forEach((section) => {
+  getPdfSections().forEach((section) => {
     addEmptySpace(cv);
+    keepTogether(cv, KeepWithNext.heading + firstEntryHeight(section));
     addText(cv, section.title, {
       fontStyle: FontStyles.bold,
       fontSize: FontSizes.title,
@@ -251,10 +307,6 @@ const createCV = (): jsPDF => {
       case 'links':
         setConfigExternalLinks(cv, section.items);
         break;
-    }
-
-    if (section.addNewPageInPdf && y > pageInitYOffset) {
-      addNewPage(cv);
     }
   });
   return cv;
