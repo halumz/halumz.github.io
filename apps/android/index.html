@@ -65,41 +65,71 @@
         </div>
       </section>
 
-      <section class="wrap" aria-labelledby="apps-title">
+      <section class="wrap apps" aria-labelledby="apps-title">
         <h2 class="section-title" id="apps-title">Apps</h2>
-        <!-- One card per app on Google Play, newest last. Set --tint to the app's brand colour. -->
-        <ul class="app-grid">
-          <li>
-            <a class="app-card" href="/apps/android/petalstreak/" style="--tint: #f26b5b">
-              <img src="/apps/android/petalstreak/icon.png" width="64" height="64" alt="" />
-              <div>
-                <h3>Petalstreak</h3>
-                <p>Habit tracker with streaks and widgets</p>
-              </div>
-              <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
-            </a>
-          </li>
-          <li>
-            <a class="app-card" href="/apps/android/moodglass/" style="--tint: #2b4aa0">
-              <img src="/apps/android/moodglass/icon.png" width="64" height="64" alt="" />
-              <div>
-                <h3>Moodglass</h3>
-                <p>Mood journal with a year-in-pixels view</p>
-              </div>
-              <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
-            </a>
-          </li>
-          <li>
-            <a class="app-card" href="/apps/android/stride-3-3/" style="--tint: #e8601a">
-              <img src="/apps/android/stride-3-3/icon.png" width="64" height="64" alt="" />
-              <div>
-                <h3>Stride 3-3</h3>
-                <p>Japanese interval-walking coach</p>
-              </div>
-              <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
-            </a>
-          </li>
-        </ul>
+
+        <!-- Search and group chips. Hidden until the script at the end runs; it builds one chip per group. -->
+        <div class="app-tools" hidden>
+          <div class="search">
+            <label class="visually-hidden" for="app-search">Search apps</label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+            <input id="app-search" type="search" placeholder="Search apps" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+          </div>
+          <div class="chips" role="group" aria-label="Filter by group"></div>
+          <p class="app-status" aria-live="polite"></p>
+        </div>
+
+        <!--
+          One section per group: the app's `cluster` in appfleet's portfolio.yaml. Add a group only
+          when its first app goes live, and keep groups in portfolio order. Inside a group, one card
+          per app on Google Play, newest last; set --tint to the app's brand colour.
+        -->
+        <section class="app-group" aria-labelledby="group-mind-and-habits">
+          <h3 class="group-title" id="group-mind-and-habits">Mind and habits</h3>
+          <ul class="app-grid">
+              <li>
+                <a class="app-card" href="/apps/android/petalstreak/" style="--tint: #f26b5b">
+                  <img src="/apps/android/petalstreak/icon.png" width="64" height="64" alt="" />
+                  <div>
+                    <h4>Petalstreak</h4>
+                    <p>Habit tracker with streaks and widgets</p>
+                  </div>
+                  <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+                </a>
+              </li>
+              <li>
+                <a class="app-card" href="/apps/android/moodglass/" style="--tint: #2b4aa0">
+                  <img src="/apps/android/moodglass/icon.png" width="64" height="64" alt="" />
+                  <div>
+                    <h4>Moodglass</h4>
+                    <p>Mood journal with a year-in-pixels view</p>
+                  </div>
+                  <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+                </a>
+              </li>
+          </ul>
+        </section>
+
+        <section class="app-group" aria-labelledby="group-body">
+          <h3 class="group-title" id="group-body">Body</h3>
+          <ul class="app-grid">
+              <li>
+                <a class="app-card" href="/apps/android/stride-3-3/" style="--tint: #e8601a">
+                  <img src="/apps/android/stride-3-3/icon.png" width="64" height="64" alt="" />
+                  <div>
+                    <h4>Stride 3-3</h4>
+                    <p>Japanese interval-walking coach</p>
+                  </div>
+                  <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+                </a>
+              </li>
+          </ul>
+        </section>
+
+        <div class="app-empty" hidden>
+          <p class="app-empty-text"></p>
+          <button class="btn btn-quiet" type="button">Show all apps</button>
+        </div>
       </section>
     </main>
 
@@ -113,5 +143,83 @@
         </nav>
       </div>
     </footer>
+
+    <script>
+      // Search and group filter for the apps listing. It works on the static cards above; without
+      // JavaScript every group is simply shown. ?q= keeps a search shareable.
+      (() => {
+        const tools = document.querySelector('.app-tools');
+        const input = document.getElementById('app-search');
+        const chipBox = tools.querySelector('.chips');
+        const status = tools.querySelector('.app-status');
+        const empty = document.querySelector('.app-empty');
+        const groups = [...document.querySelectorAll('.app-group')];
+        const fold = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+        const groupName = (group) => group.querySelector('.group-title').textContent.trim();
+
+        const cards = [];
+        for (const group of groups) {
+          for (const item of group.querySelectorAll('.app-grid > li')) {
+            const name = item.querySelector('h4').textContent;
+            const tagline = item.querySelector('p').textContent;
+            cards.push({ item, group, text: fold(`${name} ${tagline} ${groupName(group)}`) });
+          }
+        }
+
+        let activeGroup = null;
+        const chips = [null, ...groups].map((group) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'chip';
+          chip.textContent = group ? groupName(group) : 'All';
+          chip.addEventListener('click', () => {
+            activeGroup = group;
+            update();
+          });
+          chipBox.append(chip);
+          return { chip, group };
+        });
+
+        function update() {
+          const query = input.value.trim();
+          const words = fold(query).split(/\s+/).filter(Boolean);
+          let shown = 0;
+          for (const card of cards) {
+            const match =
+              (!activeGroup || card.group === activeGroup) && words.every((w) => card.text.includes(w));
+            card.item.hidden = !match;
+            if (match) shown++;
+          }
+          for (const group of groups) {
+            group.hidden = !group.querySelector('.app-grid > li:not([hidden])');
+          }
+          for (const { chip, group } of chips) {
+            chip.setAttribute('aria-pressed', String(group === activeGroup));
+          }
+          const filtered = words.length > 0 || activeGroup !== null;
+          status.textContent = filtered && shown > 0 ? `${shown} of ${cards.length} apps` : '';
+          empty.hidden = shown > 0;
+          const scope = activeGroup ? ` in ${groupName(activeGroup)}` : '';
+          empty.querySelector('.app-empty-text').textContent = `No apps${scope} match “${query}”.`;
+
+          const url = new URL(location.href);
+          if (query) url.searchParams.set('q', query);
+          else url.searchParams.delete('q');
+          history.replaceState(null, '', url);
+        }
+
+        input.addEventListener('input', update);
+        empty.querySelector('button').addEventListener('click', () => {
+          input.value = '';
+          activeGroup = null;
+          update();
+          input.focus();
+        });
+
+        input.value = new URLSearchParams(location.search).get('q') ?? '';
+        tools.hidden = false;
+        update();
+      })();
+    </script>
   </body>
 </html>
