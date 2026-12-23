@@ -692,9 +692,9 @@ main {
 }
 
 /* Promo video: the first card of the screenshot strip. A link with a poster until tapped,
-   then a youtube-nocookie.com frame of the same size (assets/video.js). */
-.shot-video figure {
-  margin: 0;
+   then a youtube-nocookie.com frame of the same size (assets/video.js). The li carries
+   the width so the frame keeps it once it replaces the link. */
+.shot-video {
   width: clamp(200px, 56vw, 252px);
 }
 
@@ -746,14 +746,32 @@ main {
   background: #000;
 }
 
-.shot-video figcaption {
-  margin-top: var(--s-2);
-  font-size: var(--t-sm);
-  color: var(--muted);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .video-play { transition: none; }
+}
+
+/* Phones and tablets: the strip becomes a centred grid with no sideways scrolling,
+   1 card a row under 600 px and 2 up to 1023 px, each at most 360 px wide and always 9:16.
+   Desktops keep the strip. */
+@media (max-width: 1023px) {
+  .shots {
+    display: grid;
+    grid-template-columns: minmax(0, 360px);
+    justify-content: center;
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+
+  .shots img,
+  .shot-video {
+    width: 100%;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .shots {
+    grid-template-columns: repeat(2, minmax(0, 360px));
+  }
 }
 
 .features {
