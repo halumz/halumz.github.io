@@ -28,7 +28,7 @@ const externalLinks: ExternalLinkItem[] = [
     icon: linkedInImg,
   },
   {
-    link: 'https://play.google.com/store/apps/developer?id=Mashuk+Sadman',
+    link: 'https://halumz.github.io/apps/android/',
     title: 'Google Play',
     icon: googlePlayImg,
   },
