@@ -82,6 +82,11 @@
           One section per group: the app's `cluster` in appfleet's portfolio.yaml. Add a group only
           when its first app goes live, and keep groups in portfolio order. Inside a group, one card
           per app on Google Play, newest last; set --tint to the app's brand colour.
+
+          Apps not on Google Play yet: <li data-stage="beta" hidden> for a closed test (shown by
+          ?beta=true) or <li data-stage="release" hidden> for a test APK only (?release=true), with
+          a .stage label in the h4. Remove all three when the app goes live. If a group has no
+          live app yet, put hidden on its section too.
         -->
         <section class="app-group" aria-labelledby="group-mind-and-habits">
           <h3 class="group-title" id="group-mind-and-habits">Mind and habits</h3>
@@ -106,6 +111,16 @@
                   <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
                 </a>
               </li>
+              <li data-stage="beta" hidden>
+                <a class="app-card" href="/apps/android/northboard/" style="--tint: #005b7f">
+                  <img src="/apps/android/northboard/icon.png" width="64" height="64" alt="" />
+                  <div>
+                    <h4>Northboard <span class="stage">Beta</span></h4>
+                    <p>Vision board and goal planner</p>
+                  </div>
+                  <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+                </a>
+              </li>
           </ul>
         </section>
 
@@ -118,6 +133,16 @@
                   <div>
                     <h4>Stride 3-3</h4>
                     <p>Japanese interval-walking coach</p>
+                  </div>
+                  <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+                </a>
+              </li>
+              <li data-stage="release" hidden>
+                <a class="app-card" href="/apps/android/ewer/" style="--tint: #07444a">
+                  <img src="/apps/android/ewer/icon.png" width="64" height="64" alt="" />
+                  <div>
+                    <h4>Ewer <span class="stage">Test APK</span></h4>
+                    <p>Water reminder with a one-tap widget</p>
                   </div>
                   <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
                 </a>
@@ -161,20 +186,27 @@
 
     <script>
       // Search and group filter for the apps listing. It works on the static cards above; without
-      // JavaScript every group is simply shown. ?q= keeps a search shareable.
+      // JavaScript the live apps are simply shown. ?q= keeps a search shareable. ?beta=true and
+      // ?release=true add the apps not on Google Play yet; that hides them, it does not protect them.
       (() => {
         const tools = document.querySelector('.app-tools');
         const input = document.getElementById('app-search');
         const chipBox = tools.querySelector('.chips');
         const status = tools.querySelector('.app-status');
         const empty = document.querySelector('.app-empty');
-        const groups = [...document.querySelectorAll('.app-group')];
+        const params = new URLSearchParams(location.search);
+        const listed = (item) =>
+          !item.dataset.stage || params.get(item.dataset.stage) === 'true';
+        const groups = [...document.querySelectorAll('.app-group')].filter((group) =>
+          [...group.querySelectorAll('.app-grid > li')].some(listed),
+        );
         const fold = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
         const groupName = (group) => group.querySelector('.group-title').textContent.trim();
 
         const cards = [];
         for (const group of groups) {
           for (const item of group.querySelectorAll('.app-grid > li')) {
+            if (!listed(item)) continue;
             const name = item.querySelector('h4').textContent;
             const tagline = item.querySelector('p').textContent;
             cards.push({ item, group, text: fold(`${name} ${tagline} ${groupName(group)}`) });
@@ -231,7 +263,7 @@
           input.focus();
         });
 
-        input.value = new URLSearchParams(location.search).get('q') ?? '';
+        input.value = params.get('q') ?? '';
         tools.hidden = false;
         update();
       })();
