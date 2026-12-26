@@ -562,6 +562,16 @@ main {
   color: var(--on-accent);
 }
 
+/* App counts after the chip labels and group headings; same-width digits keep them steady. */
+.app-tools .count,
+.group-title .count {
+  font-variant-numeric: tabular-nums;
+}
+
+.group-title .count {
+  color: var(--muted);
+}
+
 .app-status {
   min-height: 1.6em;
   margin: 0;
