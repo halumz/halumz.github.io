@@ -243,7 +243,20 @@
           [...group.querySelectorAll('.app-grid > li')].some(listed),
         );
         const fold = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-        const groupName = (group) => group.querySelector('.group-title').textContent.trim();
+        const addCount = (parent) => {
+          const count = document.createElement('span');
+          count.className = 'count';
+          parent.append(' ', count);
+          return count;
+        };
+        // Read every name before its count is added to the heading.
+        const names = new Map(
+          groups.map((group) => [group, group.querySelector('.group-title').textContent.trim()]),
+        );
+        const groupName = (group) => names.get(group);
+        const titleCounts = new Map(
+          groups.map((group) => [group, addCount(group.querySelector('.group-title'))]),
+        );
 
         const cards = [];
         for (const group of groups) {
@@ -266,24 +279,31 @@
             update();
           });
           chipBox.append(chip);
-          return { chip, group };
+          return { chip, group, count: addCount(chip) };
         });
 
         function update() {
           const query = input.value.trim();
           const words = fold(query).split(/\s+/).filter(Boolean);
-          let shown = 0;
+          // Counts follow the search but not the selected chip, so every chip says what it would show.
+          const found = new Map(groups.map((group) => [group, 0]));
+          let total = 0;
           for (const card of cards) {
-            const match =
-              (!activeGroup || card.group === activeGroup) && words.every((w) => card.text.includes(w));
-            card.item.hidden = !match;
-            if (match) shown++;
+            const match = words.every((w) => card.text.includes(w));
+            card.item.hidden = !match || (activeGroup !== null && card.group !== activeGroup);
+            if (match) {
+              found.set(card.group, found.get(card.group) + 1);
+              total++;
+            }
           }
+          const shown = activeGroup ? found.get(activeGroup) : total;
           for (const group of groups) {
-            group.hidden = !group.querySelector('.app-grid > li:not([hidden])');
+            group.hidden = found.get(group) === 0 || (activeGroup !== null && group !== activeGroup);
+            titleCounts.get(group).textContent = `(${found.get(group)})`;
           }
-          for (const { chip, group } of chips) {
+          for (const { chip, group, count } of chips) {
             chip.setAttribute('aria-pressed', String(group === activeGroup));
+            count.textContent = `(${group ? found.get(group) : total})`;
           }
           const filtered = words.length > 0 || activeGroup !== null;
           status.textContent = filtered && shown > 0 ? `${shown} of ${cards.length} apps` : '';
