@@ -444,9 +444,14 @@ main {
   font-weight: 650;
 }
 
+.app-card h4:has(.stage) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-2);
+}
+
 .app-card .stage {
-  display: inline-block;
-  margin-left: var(--s-1);
   padding: 2px var(--s-2);
   border-radius: var(--r-pill);
   background: var(--accent-soft);
@@ -454,7 +459,6 @@ main {
   font-size: var(--t-xs);
   font-weight: 600;
   line-height: 1.4;
-  vertical-align: 2px;
   white-space: nowrap;
 }
 
