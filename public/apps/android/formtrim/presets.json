@@ -1,0 +1,1640 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "published": "2026-12-22",
+  "notice": "Formtrim is not affiliated with any exam body or government. Specs are copied from each official notice on the date shown; always check the official notice before you apply.",
+  "forms": [
+    {
+      "id": "ibps-po",
+      "exam": "IBPS PO/MT",
+      "body": "Institute of Banking Personnel Selection",
+      "group": "BANKING",
+      "cycle": "CRP PO/MT-XVI",
+      "checklist": [
+        "ibps-po-photo",
+        "ibps-po-signature",
+        "ibps-po-left-thumb",
+        "ibps-po-declaration",
+        "ibps-po-live-photo"
+      ]
+    },
+    {
+      "id": "ibps-clerk",
+      "exam": "IBPS Clerk",
+      "body": "Institute of Banking Personnel Selection",
+      "group": "BANKING",
+      "cycle": "CRP CSA-XVI",
+      "checklist": [
+        "ibps-clerk-photo",
+        "ibps-clerk-signature",
+        "ibps-clerk-left-thumb",
+        "ibps-clerk-declaration",
+        "ibps-clerk-live-photo"
+      ]
+    },
+    {
+      "id": "ibps-rrb",
+      "exam": "IBPS RRB (Officer Scale I, Office Assistant)",
+      "body": "Institute of Banking Personnel Selection",
+      "group": "BANKING",
+      "cycle": "CRP RRBs-XV",
+      "checklist": [
+        "ibps-rrb-photo",
+        "ibps-rrb-signature",
+        "ibps-rrb-left-thumb",
+        "ibps-rrb-declaration",
+        "ibps-rrb-live-photo"
+      ]
+    },
+    {
+      "id": "sbi-po",
+      "exam": "SBI PO",
+      "body": "State Bank of India",
+      "group": "BANKING",
+      "cycle": "CRPD/PO/2026-27/09",
+      "checklist": [
+        "sbi-po-photo",
+        "sbi-po-signature",
+        "sbi-po-left-thumb",
+        "sbi-po-declaration",
+        "sbi-po-live-photo"
+      ]
+    },
+    {
+      "id": "sbi-clerk",
+      "exam": "SBI Clerk (Junior Associate)",
+      "body": "State Bank of India",
+      "group": "BANKING",
+      "cycle": "CRPD/CR/2026-27/17",
+      "checklist": [
+        "sbi-clerk-photo",
+        "sbi-clerk-signature",
+        "sbi-clerk-left-thumb",
+        "sbi-clerk-declaration",
+        "sbi-clerk-live-photo"
+      ]
+    },
+    {
+      "id": "upsc",
+      "exam": "UPSC (CSE and other exams, common application form)",
+      "body": "Union Public Service Commission",
+      "group": "CIVIL_SERVICES",
+      "cycle": "Online application instructions, current for 2026 notices",
+      "checklist": [
+        "upsc-photo",
+        "upsc-signature",
+        "upsc-live-photo",
+        "upsc-photo-id"
+      ]
+    },
+    {
+      "id": "neet-ug",
+      "exam": "NEET UG",
+      "body": "National Testing Agency",
+      "group": "ENTRANCE",
+      "cycle": "Information Bulletin NEET (UG) 2026",
+      "checklist": [
+        "neet-ug-photo",
+        "neet-ug-signature",
+        "neet-ug-fingerprints",
+        "neet-ug-live-photo",
+        "neet-ug-postcard-photo"
+      ]
+    },
+    {
+      "id": "jee-main",
+      "exam": "JEE Main",
+      "body": "National Testing Agency",
+      "group": "ENTRANCE",
+      "cycle": "Information Bulletin JEE (Main) 2027",
+      "checklist": [
+        "jee-main-photo",
+        "jee-main-signature",
+        "jee-main-live-photo"
+      ]
+    },
+    {
+      "id": "cuet-ug",
+      "exam": "CUET UG",
+      "body": "National Testing Agency",
+      "group": "ENTRANCE",
+      "cycle": "Information Bulletin CUET (UG) 2026",
+      "checklist": [
+        "cuet-ug-photo",
+        "cuet-ug-signature",
+        "cuet-ug-live-photo"
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "ibps-po-photo",
+      "formId": "ibps-po",
+      "exam": "IBPS PO/MT",
+      "documentType": "PHOTO",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": 200,
+        "heightPx": 230,
+        "sizeRule": "PREFERRED",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 20,
+        "maxKb": 50,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": null,
+        "physicalSize": "4.5 cm x 3.5 cm",
+        "background": "LIGHT_PREFER_WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": null,
+      "rules": [
+        "COLOUR_PHOTO",
+        "BACKGROUND_LIGHT_PREFER_WHITE",
+        "NO_CAP_HAT_DARK_GLASSES",
+        "LIVE_PHOTO_ALSO"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+        "title": "NOTIFICATION CRP PO/MT-XVI, Common Recruitment Process for Probationary Officers/Management Trainees (vacancies 2027-28), Annexure III",
+        "date": "2026-07-01",
+        "quote": "Dimensions 200 x 230 pixels (preferred). Size of file should be between 20kb-50 kb."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "ibps-po-signature",
+      "formId": "ibps-po",
+      "exam": "IBPS PO/MT",
+      "documentType": "SIGNATURE",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": 140,
+        "heightPx": 60,
+        "sizeRule": "PREFERRED",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 10,
+        "maxKb": 20,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": null,
+        "physicalSize": null,
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": null,
+      "rules": [
+        "BLACK_INK_WHITE_PAPER",
+        "NO_CAPITAL_LETTERS",
+        "OWN_SIGNATURE_ONLY"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+        "title": "NOTIFICATION CRP PO/MT-XVI, Common Recruitment Process for Probationary Officers/Management Trainees (vacancies 2027-28), Annexure III",
+        "date": "2026-07-01",
+        "quote": "The applicant has to sign on white paper with Black Ink pen. Dimensions 140 x 60 pixels (preferred). Size of file should be between 10kb - 20kb."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "ibps-po-left-thumb",
+      "formId": "ibps-po",
+      "exam": "IBPS PO/MT",
+      "documentType": "LEFT_THUMB",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": 240,
+        "heightPx": 240,
+        "sizeRule": "PREFERRED",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 20,
+        "maxKb": 50,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": 200,
+        "physicalSize": "3 cm x 3 cm",
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": null,
+      "rules": [
+        "INK_BLACK_OR_BLUE_WHITE_PAPER",
+        "RIGHT_THUMB_IF_NO_LEFT"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+        "title": "NOTIFICATION CRP PO/MT-XVI, Common Recruitment Process for Probationary Officers/Management Trainees (vacancies 2027-28), Annexure III",
+        "date": "2026-07-01",
+        "quote": "File type: jpg / jpeg. Dimensions: 240 x 240 pixels in 200 DPI (Preferred for required quality) i.e 3 cm * 3 cm (Width * Height). File Size: 20 KB - 50 KB"
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "ibps-po-declaration",
+      "formId": "ibps-po",
+      "exam": "IBPS PO/MT",
+      "documentType": "DECLARATION",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": 800,
+        "heightPx": 400,
+        "sizeRule": "PREFERRED",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 50,
+        "maxKb": 100,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": 200,
+        "physicalSize": "10 cm x 5 cm",
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": null,
+      "rules": [
+        "OWN_HANDWRITING",
+        "ENGLISH_ONLY",
+        "NO_CAPITAL_LETTERS",
+        "BLACK_INK_WHITE_PAPER"
+      ],
+      "declarationText": "I, __________ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.",
+      "source": {
+        "url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+        "title": "NOTIFICATION CRP PO/MT-XVI, Common Recruitment Process for Probationary Officers/Management Trainees (vacancies 2027-28), Annexure III",
+        "date": "2026-07-01",
+        "quote": "Dimensions: 800 x 400 pixels in 200 DPI (Preferred for required quality) i.e. 10 cm * 5 cm (Width * Height). File Size: 50 KB - 100 KB"
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "ibps-po-live-photo",
+      "formId": "ibps-po",
+      "exam": "IBPS PO/MT",
+      "documentType": "LIVE_PHOTO",
+      "handling": "LIVE_CAPTURE",
+      "spec": null,
+      "appDefaults": null,
+      "rules": [
+        "LIVE_PHOTO_WEBCAM_OR_PHONE_QR",
+        "SAME_PERSON_AS_UPLOADED_PHOTO"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+        "title": "NOTIFICATION CRP PO/MT-XVI, Common Recruitment Process for Probationary Officers/Management Trainees (vacancies 2027-28), Annexure III",
+        "date": "2026-07-01",
+        "quote": "Dimensions 200 x 230 pixels (preferred). Size of file should be between 20kb-50 kb."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "ibps-clerk-photo",
+      "formId": "ibps-clerk",
+      "exam": "IBPS Clerk",
+      "documentType": "PHOTO",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": 200,
+        "heightPx": 230,
+        "sizeRule": "PREFERRED",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 20,
+        "maxKb": 50,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": null,
+        "physicalSize": "4.5 cm x 3.5 cm",
+        "background": "LIGHT_PREFER_WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": null,
+      "rules": [
+        "COLOUR_PHOTO",
+        "BACKGROUND_LIGHT_PREFER_WHITE",
+        "NO_CAP_HAT_DARK_GLASSES",
+        "LIVE_PHOTO_ALSO"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf",
+        "title": "NOTIFICATION CRP CSA-XVI, Common Recruitment Process for Customer Service Associates (vacancies 2027-28), Annexure III",
+        "date": "2026-08-01",
+        "quote": "Dimensions 200 x 230 pixels (preferred). Size of file should be between 20kb-50 kb."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "ibps-clerk-signature",
+      "formId": "ibps-clerk",
+      "exam": "IBPS Clerk",
+      "documentType": "SIGNATURE",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": 140,
+        "heightPx": 60,
+        "sizeRule": "PREFERRED",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 10,
+        "maxKb": 20,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": null,
+        "physicalSize": null,
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": null,
+      "rules": [
+        "BLACK_INK_WHITE_PAPER",
+        "NO_CAPITAL_LETTERS",
+        "OWN_SIGNATURE_ONLY"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf",
+        "title": "NOTIFICATION CRP CSA-XVI, Common Recruitment Process for Customer Service Associates (vacancies 2027-28), Annexure III",
+        "date": "2026-08-01",
+        "quote": "The applicant has to sign on white paper with Black Ink pen. Dimensions 140 x 60 pixels (preferred). Size of file should be between 10kb - 20kb."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "ibps-clerk-left-thumb",
+      "formId": "ibps-clerk",
+      "exam": "IBPS Clerk",
+      "documentType": "LEFT_THUMB",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": 240,
+        "heightPx": 240,
+        "sizeRule": "PREFERRED",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 20,
+        "maxKb": 50,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": 200,
+        "physicalSize": "3 cm x 3 cm",
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": null,
+      "rules": [
+        "INK_BLACK_OR_BLUE_WHITE_PAPER",
+        "RIGHT_THUMB_IF_NO_LEFT"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf",
+        "title": "NOTIFICATION CRP CSA-XVI, Common Recruitment Process for Customer Service Associates (vacancies 2027-28), Annexure III",
+        "date": "2026-08-01",
+        "quote": "File type: jpg / jpeg. Dimensions: 240 x 240 pixels in 200 DPI (Preferred for required quality) i.e 3 cm * 3 cm (Width * Height). File Size: 20 KB - 50 KB"
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "ibps-clerk-declaration",
+      "formId": "ibps-clerk",
+      "exam": "IBPS Clerk",
+      "documentType": "DECLARATION",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": 800,
+        "heightPx": 400,
+        "sizeRule": "PREFERRED",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 50,
+        "maxKb": 100,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": 200,
+        "physicalSize": "10 cm x 5 cm",
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": null,
+      "rules": [
+        "OWN_HANDWRITING",
+        "ENGLISH_ONLY",
+        "NO_CAPITAL_LETTERS",
+        "BLACK_INK_WHITE_PAPER"
+      ],
+      "declarationText": "I, _______ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.",
+      "source": {
+        "url": "https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf",
+        "title": "NOTIFICATION CRP CSA-XVI, Common Recruitment Process for Customer Service Associates (vacancies 2027-28), Annexure III",
+        "date": "2026-08-01",
+        "quote": "Dimensions: 800 x 400 pixels in 200 DPI (Preferred for required quality) i.e. 10 cm * 5 cm (Width * Height). File Size: 50 KB - 100 KB"
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "ibps-clerk-live-photo",
+      "formId": "ibps-clerk",
+      "exam": "IBPS Clerk",
+      "documentType": "LIVE_PHOTO",
+      "handling": "LIVE_CAPTURE",
+      "spec": null,
+      "appDefaults": null,
+      "rules": [
+        "LIVE_PHOTO_WEBCAM_OR_PHONE_QR",
+        "SAME_PERSON_AS_UPLOADED_PHOTO"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf",
+        "title": "NOTIFICATION CRP CSA-XVI, Common Recruitment Process for Customer Service Associates (vacancies 2027-28), Annexure III",
+        "date": "2026-08-01",
+        "quote": "Dimensions 200 x 230 pixels (preferred). Size of file should be between 20kb-50 kb."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "ibps-rrb-photo",
+      "formId": "ibps-rrb",
+      "exam": "IBPS RRB (Officer Scale I, Office Assistant)",
+      "documentType": "PHOTO",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": 200,
+        "heightPx": 230,
+        "sizeRule": "PREFERRED",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 20,
+        "maxKb": 50,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": null,
+        "physicalSize": "4.5 cm x 3.5 cm",
+        "background": "LIGHT_PREFER_WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": null,
+      "rules": [
+        "COLOUR_PHOTO",
+        "BACKGROUND_LIGHT_PREFER_WHITE",
+        "NO_CAP_HAT_DARK_GLASSES",
+        "LIVE_PHOTO_ALSO"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://www.ibps.in/wp-content/uploads/CRP-RRBs-XV-notification.pdf",
+        "title": "CRP RRBs XV, Common Recruitment Process for Officers (Scale I, II & III) and Office Assistants (Multipurpose) in Regional Rural Banks, Annexure III",
+        "date": "2026-09-01",
+        "quote": "Dimensions 200 x 230 pixels (preferred). Size of file should be between 20kb-50 kb."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "ibps-rrb-signature",
+      "formId": "ibps-rrb",
+      "exam": "IBPS RRB (Officer Scale I, Office Assistant)",
+      "documentType": "SIGNATURE",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": 140,
+        "heightPx": 60,
+        "sizeRule": "PREFERRED",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 10,
+        "maxKb": 20,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": null,
+        "physicalSize": null,
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": null,
+      "rules": [
+        "BLACK_INK_WHITE_PAPER",
+        "NO_CAPITAL_LETTERS",
+        "OWN_SIGNATURE_ONLY"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://www.ibps.in/wp-content/uploads/CRP-RRBs-XV-notification.pdf",
+        "title": "CRP RRBs XV, Common Recruitment Process for Officers (Scale I, II & III) and Office Assistants (Multipurpose) in Regional Rural Banks, Annexure III",
+        "date": "2026-09-01",
+        "quote": "The applicant has to sign on white paper with Black Ink pen. Dimensions 140 x 60 pixels (preferred). Size of file should be between 10kb - 20kb."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "ibps-rrb-left-thumb",
+      "formId": "ibps-rrb",
+      "exam": "IBPS RRB (Officer Scale I, Office Assistant)",
+      "documentType": "LEFT_THUMB",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": 240,
+        "heightPx": 240,
+        "sizeRule": "PREFERRED",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 20,
+        "maxKb": 50,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": 200,
+        "physicalSize": "3 cm x 3 cm",
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": null,
+      "rules": [
+        "INK_BLACK_OR_BLUE_WHITE_PAPER",
+        "RIGHT_THUMB_IF_NO_LEFT"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://www.ibps.in/wp-content/uploads/CRP-RRBs-XV-notification.pdf",
+        "title": "CRP RRBs XV, Common Recruitment Process for Officers (Scale I, II & III) and Office Assistants (Multipurpose) in Regional Rural Banks, Annexure III",
+        "date": "2026-09-01",
+        "quote": "File type: jpg / jpeg. Dimensions: 240 x 240 pixels in 200 DPI (Preferred for required quality) i.e 3 cm * 3 cm (Width * Height). File Size: 20 KB - 50 KB"
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "ibps-rrb-declaration",
+      "formId": "ibps-rrb",
+      "exam": "IBPS RRB (Officer Scale I, Office Assistant)",
+      "documentType": "DECLARATION",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": 800,
+        "heightPx": 400,
+        "sizeRule": "PREFERRED",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 50,
+        "maxKb": 100,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": 200,
+        "physicalSize": "10 cm x 5 cm",
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": null,
+      "rules": [
+        "OWN_HANDWRITING",
+        "ENGLISH_ONLY",
+        "NO_CAPITAL_LETTERS",
+        "BLACK_INK_WHITE_PAPER"
+      ],
+      "declarationText": "I, __________ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will submit the supporting documents as and when required.",
+      "source": {
+        "url": "https://www.ibps.in/wp-content/uploads/CRP-RRBs-XV-notification.pdf",
+        "title": "CRP RRBs XV, Common Recruitment Process for Officers (Scale I, II & III) and Office Assistants (Multipurpose) in Regional Rural Banks, Annexure III",
+        "date": "2026-09-01",
+        "quote": "Dimensions: 800 x 400 pixels in 200 DPI (Preferred for required quality) i.e. 10 cm * 5 cm (Width * Height). File Size: 50 KB - 100 KB"
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "ibps-rrb-live-photo",
+      "formId": "ibps-rrb",
+      "exam": "IBPS RRB (Officer Scale I, Office Assistant)",
+      "documentType": "LIVE_PHOTO",
+      "handling": "LIVE_CAPTURE",
+      "spec": null,
+      "appDefaults": null,
+      "rules": [
+        "LIVE_PHOTO_WEBCAM_OR_PHONE_QR",
+        "SAME_PERSON_AS_UPLOADED_PHOTO"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://www.ibps.in/wp-content/uploads/CRP-RRBs-XV-notification.pdf",
+        "title": "CRP RRBs XV, Common Recruitment Process for Officers (Scale I, II & III) and Office Assistants (Multipurpose) in Regional Rural Banks, Annexure III",
+        "date": "2026-09-01",
+        "quote": "Dimensions 200 x 230 pixels (preferred). Size of file should be between 20kb-50 kb."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "sbi-po-photo",
+      "formId": "sbi-po",
+      "exam": "SBI PO",
+      "documentType": "PHOTO",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": 200,
+        "heightPx": 230,
+        "sizeRule": "PREFERRED",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 20,
+        "maxKb": 50,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": null,
+        "physicalSize": "4.5 cm x 3.5 cm",
+        "background": "LIGHT_PREFER_WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": null,
+      "rules": [
+        "COLOUR_PHOTO",
+        "BACKGROUND_LIGHT_PREFER_WHITE",
+        "NO_CAP_HAT_DARK_GLASSES",
+        "LIVE_PHOTO_ALSO"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://sbi.bank.in/csfile/18062026_1_Detailed_Adv.2026.pdf?t=1781759726353",
+        "title": "Recruitment of Probationary Officers in State Bank of India - 2026 (Advertisement No. CRPD/PO/2026-27/09), Annexure-II guidelines",
+        "date": "2026-06-18",
+        "quote": "Dimensions 200 x 230 pixels (preferred). Size of file should be between 20kb-50 kb."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "sbi-po-signature",
+      "formId": "sbi-po",
+      "exam": "SBI PO",
+      "documentType": "SIGNATURE",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": 140,
+        "heightPx": 60,
+        "sizeRule": "PREFERRED",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 10,
+        "maxKb": 20,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": null,
+        "physicalSize": null,
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": null,
+      "rules": [
+        "BLACK_INK_WHITE_PAPER",
+        "NO_CAPITAL_LETTERS",
+        "OWN_SIGNATURE_ONLY"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://sbi.bank.in/csfile/18062026_1_Detailed_Adv.2026.pdf?t=1781759726353",
+        "title": "Recruitment of Probationary Officers in State Bank of India - 2026 (Advertisement No. CRPD/PO/2026-27/09), Annexure-II guidelines",
+        "date": "2026-06-18",
+        "quote": "The applicant has to sign on white paper with Black Ink pen. Dimensions 140 x 60 pixels (preferred). Size of file should be between 10kb to 20kb"
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "sbi-po-left-thumb",
+      "formId": "sbi-po",
+      "exam": "SBI PO",
+      "documentType": "LEFT_THUMB",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": 240,
+        "heightPx": 240,
+        "sizeRule": "PREFERRED",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 20,
+        "maxKb": 50,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": 200,
+        "physicalSize": "3 cm x 3 cm",
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": null,
+      "rules": [
+        "INK_BLACK_OR_BLUE_WHITE_PAPER",
+        "RIGHT_THUMB_IF_NO_LEFT"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://sbi.bank.in/csfile/18062026_1_Detailed_Adv.2026.pdf?t=1781759726353",
+        "title": "Recruitment of Probationary Officers in State Bank of India - 2026 (Advertisement No. CRPD/PO/2026-27/09), Annexure-II guidelines",
+        "date": "2026-06-18",
+        "quote": "File Type: jpg/jpeg. Dimension: 240 x 240 pixels in 200 DPI (Preferred for required quality) i.e. 3 cm x 3 cm (Width x Height). File Size: 20 kb- 50 kb"
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "sbi-po-declaration",
+      "formId": "sbi-po",
+      "exam": "SBI PO",
+      "documentType": "DECLARATION",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": 800,
+        "heightPx": 400,
+        "sizeRule": "PREFERRED",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 50,
+        "maxKb": 100,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": 200,
+        "physicalSize": "10 cm x 5 cm",
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": null,
+      "rules": [
+        "OWN_HANDWRITING",
+        "ENGLISH_ONLY",
+        "NO_CAPITAL_LETTERS",
+        "BLACK_INK_WHITE_PAPER"
+      ],
+      "declarationText": "I________(Name of the candidate), _______(Date of Birth) hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required. The signature, photograph and left-hand thumb impression is of mine.",
+      "source": {
+        "url": "https://sbi.bank.in/csfile/18062026_1_Detailed_Adv.2026.pdf?t=1781759726353",
+        "title": "Recruitment of Probationary Officers in State Bank of India - 2026 (Advertisement No. CRPD/PO/2026-27/09), Annexure-II guidelines",
+        "date": "2026-06-18",
+        "quote": "The applicant has to write the declaration in English clearly on a white paper with black ink. Dimension: 800 x 400 pixels in 200 DPI (Preferred for required quality) i.e. 10 cm x 5 cm. File Size: 50 kb- 100 kb"
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "sbi-po-live-photo",
+      "formId": "sbi-po",
+      "exam": "SBI PO",
+      "documentType": "LIVE_PHOTO",
+      "handling": "LIVE_CAPTURE",
+      "spec": null,
+      "appDefaults": null,
+      "rules": [
+        "LIVE_PHOTO_WEBCAM_OR_PHONE_QR",
+        "SAME_PERSON_AS_UPLOADED_PHOTO"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://sbi.bank.in/csfile/18062026_1_Detailed_Adv.2026.pdf?t=1781759726353",
+        "title": "Recruitment of Probationary Officers in State Bank of India - 2026 (Advertisement No. CRPD/PO/2026-27/09), Annexure-II guidelines",
+        "date": "2026-06-18",
+        "quote": "Dimensions 200 x 230 pixels (preferred). Size of file should be between 20kb-50 kb."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "sbi-clerk-photo",
+      "formId": "sbi-clerk",
+      "exam": "SBI Clerk (Junior Associate)",
+      "documentType": "PHOTO",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": 200,
+        "heightPx": 230,
+        "sizeRule": "PREFERRED",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 20,
+        "maxKb": 50,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": null,
+        "physicalSize": "4.5 cm x 3.5 cm",
+        "background": "LIGHT_PREFER_WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": null,
+      "rules": [
+        "COLOUR_PHOTO",
+        "BACKGROUND_LIGHT_PREFER_WHITE",
+        "NO_CAP_HAT_DARK_GLASSES",
+        "LIVE_PHOTO_ALSO"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://sbi.bank.in/webfiles/uploads/files_2627/08/JA_2026_Detailed_Advt_Eng.pdf",
+        "title": "Recruitment of Junior Associates (Customer Support & Sales) (Advertisement No. CRPD/CR/2026-27/17); registration 11.08.2026 to 31.08.2026",
+        "date": "2026-08-11",
+        "quote": "Dimensions 200 x 230 pixels (preferred). Size of file should be between 20kb-50 kb."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "sbi-clerk-signature",
+      "formId": "sbi-clerk",
+      "exam": "SBI Clerk (Junior Associate)",
+      "documentType": "SIGNATURE",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": 140,
+        "heightPx": 60,
+        "sizeRule": "PREFERRED",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 10,
+        "maxKb": 20,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": null,
+        "physicalSize": null,
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": null,
+      "rules": [
+        "BLACK_INK_WHITE_PAPER",
+        "NO_CAPITAL_LETTERS",
+        "OWN_SIGNATURE_ONLY"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://sbi.bank.in/webfiles/uploads/files_2627/08/JA_2026_Detailed_Advt_Eng.pdf",
+        "title": "Recruitment of Junior Associates (Customer Support & Sales) (Advertisement No. CRPD/CR/2026-27/17); registration 11.08.2026 to 31.08.2026",
+        "date": "2026-08-11",
+        "quote": "The applicant has to sign on white paper with Black Ink pen. Dimensions 140 x 60 pixels (preferred). Size of file should be between 10kb to 20kb"
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "sbi-clerk-left-thumb",
+      "formId": "sbi-clerk",
+      "exam": "SBI Clerk (Junior Associate)",
+      "documentType": "LEFT_THUMB",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": 240,
+        "heightPx": 240,
+        "sizeRule": "PREFERRED",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 20,
+        "maxKb": 50,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": 200,
+        "physicalSize": "3 cm x 3 cm",
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": null,
+      "rules": [
+        "INK_BLACK_OR_BLUE_WHITE_PAPER",
+        "RIGHT_THUMB_IF_NO_LEFT"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://sbi.bank.in/webfiles/uploads/files_2627/08/JA_2026_Detailed_Advt_Eng.pdf",
+        "title": "Recruitment of Junior Associates (Customer Support & Sales) (Advertisement No. CRPD/CR/2026-27/17); registration 11.08.2026 to 31.08.2026",
+        "date": "2026-08-11",
+        "quote": "File Type: jpg/jpeg. Dimension: 240 x 240 pixels in 200 DPI (Preferred for required quality) i.e. 3 cm x 3 cm (Width x Height). File Size: 20 kb- 50 kb"
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "sbi-clerk-declaration",
+      "formId": "sbi-clerk",
+      "exam": "SBI Clerk (Junior Associate)",
+      "documentType": "DECLARATION",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": 800,
+        "heightPx": 400,
+        "sizeRule": "PREFERRED",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 50,
+        "maxKb": 100,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": 200,
+        "physicalSize": "10 cm x 5 cm",
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": null,
+      "rules": [
+        "OWN_HANDWRITING",
+        "ENGLISH_ONLY",
+        "NO_CAPITAL_LETTERS",
+        "BLACK_INK_WHITE_PAPER"
+      ],
+      "declarationText": "I,______(Name of the candidate), Date of Birth ______, hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required. The signature, photograph and left thumb impression is of mine.",
+      "source": {
+        "url": "https://sbi.bank.in/webfiles/uploads/files_2627/08/JA_2026_Detailed_Advt_Eng.pdf",
+        "title": "Recruitment of Junior Associates (Customer Support & Sales) (Advertisement No. CRPD/CR/2026-27/17); registration 11.08.2026 to 31.08.2026",
+        "date": "2026-08-11",
+        "quote": "The applicant has to write the declaration in English clearly on a white paper with black ink. Dimension: 800 x 400 pixels in 200 DPI (Preferred for required quality) i.e. 10 cm x 5 cm. File Size: 50 kb- 100 kb"
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "sbi-clerk-live-photo",
+      "formId": "sbi-clerk",
+      "exam": "SBI Clerk (Junior Associate)",
+      "documentType": "LIVE_PHOTO",
+      "handling": "LIVE_CAPTURE",
+      "spec": null,
+      "appDefaults": null,
+      "rules": [
+        "LIVE_PHOTO_WEBCAM_OR_PHONE_QR",
+        "SAME_PERSON_AS_UPLOADED_PHOTO"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://sbi.bank.in/webfiles/uploads/files_2627/08/JA_2026_Detailed_Advt_Eng.pdf",
+        "title": "Recruitment of Junior Associates (Customer Support & Sales) (Advertisement No. CRPD/CR/2026-27/17); registration 11.08.2026 to 31.08.2026",
+        "date": "2026-08-11",
+        "quote": "Dimensions 200 x 230 pixels (preferred). Size of file should be between 20kb-50 kb."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "upsc-photo",
+      "formId": "upsc",
+      "exam": "UPSC (CSE and other exams, common application form)",
+      "documentType": "PHOTO",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": null,
+        "heightPx": null,
+        "sizeRule": "FREE",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 20,
+        "maxKb": 200,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": null,
+        "physicalSize": null,
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": "photo"
+      },
+      "appDefaults": {
+        "cropAspect": "3.5:4.5",
+        "widthPx": 350,
+        "heightPx": 450,
+        "why": "The notice gives no pixel size; Formtrim uses passport-photo proportions (3.5 x 4.5) at 350 x 450 px."
+      },
+      "rules": [
+        "COLOUR_PHOTO",
+        "BACKGROUND_WHITE",
+        "FACE_75_PERCENT",
+        "EARS_VISIBLE",
+        "NO_DARK_GLASSES",
+        "NOT_SIGNED",
+        "FILE_NAME_PHOTO",
+        "LIVE_PHOTO_ALSO"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://upsconline.nic.in/caf/assets/PDF/instruction-photo-signature-upload-upsc.pdf",
+        "title": "UPSC Instructions for uploading the photo & signature (upsconline.nic.in; undated PDF, current for 2026 notices)",
+        "date": null,
+        "quote": "Upload a photo named photo in jpg format with a file size between 20KB and 200KB. ... Photo background shall be plain white."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "upsc-signature",
+      "formId": "upsc",
+      "exam": "UPSC (CSE and other exams, common application form)",
+      "documentType": "SIGNATURE",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": null,
+        "heightPx": null,
+        "sizeRule": "RANGE",
+        "minWidthPx": 350,
+        "maxWidthPx": 500,
+        "minHeightPx": 350,
+        "maxHeightPx": 500,
+        "minKb": 20,
+        "maxKb": 100,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": null,
+        "physicalSize": null,
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": "signature"
+      },
+      "appDefaults": {
+        "cropAspect": "4:5",
+        "widthPx": 400,
+        "heightPx": 500,
+        "why": "The notice says 'Image dimensions: 350 - 500 pixels' without naming a side, so Formtrim keeps both sides inside 350-500 px: 400 x 500 px, three signatures one below the other."
+      },
+      "rules": [
+        "THREE_SIGNATURES_STACKED",
+        "BLACK_INK_WHITE_PAPER",
+        "FILE_NAME_SIGNATURE"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://upsconline.nic.in/caf/assets/PDF/instruction-photo-signature-upload-upsc.pdf",
+        "title": "UPSC Instructions for uploading the photo & signature (upsconline.nic.in; undated PDF, current for 2026 notices)",
+        "date": null,
+        "quote": "Scan all three signatures in a single image. ... File size: 20 KB - 100 KB; Image dimensions: 350 - 500 pixels"
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "upsc-live-photo",
+      "formId": "upsc",
+      "exam": "UPSC (CSE and other exams, common application form)",
+      "documentType": "LIVE_PHOTO",
+      "handling": "LIVE_CAPTURE",
+      "spec": null,
+      "appDefaults": null,
+      "rules": [
+        "LIVE_PHOTO_WEBCAM_OR_PHONE_QR",
+        "SAME_PERSON_AS_UPLOADED_PHOTO"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://upsconline.nic.in/caf/assets/PDF/instruction-photo-signature-upload-upsc.pdf",
+        "title": "UPSC Instructions for uploading the photo & signature (upsconline.nic.in; undated PDF, current for 2026 notices)",
+        "date": null,
+        "quote": "Capture of live photograph shall be mandatory for submission of the application for any examination."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "upsc-photo-id",
+      "formId": "upsc",
+      "exam": "UPSC (CSE and other exams, common application form)",
+      "documentType": "PHOTO_ID",
+      "handling": "INFO",
+      "spec": {
+        "widthPx": null,
+        "heightPx": null,
+        "sizeRule": "FREE",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 20,
+        "maxKb": 200,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": null,
+        "physicalSize": null,
+        "background": null,
+        "nameDateStrip": "NONE",
+        "fileName": "id_card"
+      },
+      "appDefaults": null,
+      "rules": [
+        "USE_CUSTOM_TARGET"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://upsconline.nic.in/caf/assets/PDF/Instructions%20for%20uploading%20documents-new-2.pdf",
+        "title": "UPSC Instructions for uploading documents (table of documents, format, size, file name)",
+        "date": null,
+        "quote": "3 Photo ID (Aadhaar / Photo ID) — jpg 20KB–200KB id_card"
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "neet-ug-photo",
+      "formId": "neet-ug",
+      "exam": "NEET UG",
+      "documentType": "PHOTO",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": null,
+        "heightPx": null,
+        "sizeRule": "FREE",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 10,
+        "maxKb": 200,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": null,
+        "physicalSize": null,
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": {
+        "cropAspect": "3.5:4.5",
+        "widthPx": 350,
+        "heightPx": 450,
+        "why": "The notice gives no pixel size; Formtrim uses passport-photo proportions (3.5 x 4.5) at 350 x 450 px."
+      },
+      "rules": [
+        "TAKEN_ON_OR_AFTER:2026-01-01",
+        "PASSPORT_SIZE",
+        "BACKGROUND_WHITE",
+        "FACE_80_PERCENT",
+        "EARS_VISIBLE",
+        "NO_MASK",
+        "LIVE_PHOTO_ALSO"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602081576322299.pdf",
+        "title": "Information Bulletin NEET (UG)-2026, National Testing Agency (hosted on NTA CDN; also linked from neet.nta.nic.in)",
+        "date": "2026-02-08",
+        "quote": "Photograph should be in JPG/JPEG format (clearly legible) between 10 kb to 200 kb. ... 80% face (without mask) visible including ears against white background."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "neet-ug-signature",
+      "formId": "neet-ug",
+      "exam": "NEET UG",
+      "documentType": "SIGNATURE",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": null,
+        "heightPx": null,
+        "sizeRule": "FREE",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 10,
+        "maxKb": 100,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": null,
+        "physicalSize": null,
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": {
+        "cropAspect": "3:1",
+        "widthPx": 600,
+        "heightPx": 200,
+        "why": "The notice gives no pixel size; Formtrim uses a 3:1 white canvas at 600 x 200 px."
+      },
+      "rules": [
+        "OWN_SIGNATURE_ONLY"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602081576322299.pdf",
+        "title": "Information Bulletin NEET (UG)-2026, National Testing Agency (hosted on NTA CDN; also linked from neet.nta.nic.in)",
+        "date": "2026-02-08",
+        "quote": "Signature file should be in JPG/JPEG format between 10 kb to 100 kb"
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "neet-ug-fingerprints",
+      "formId": "neet-ug",
+      "exam": "NEET UG",
+      "documentType": "FINGERPRINTS",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": null,
+        "heightPx": null,
+        "sizeRule": "FREE",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 50,
+        "maxKb": 200,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": null,
+        "physicalSize": null,
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": {
+        "cropAspect": "FREE",
+        "widthPx": null,
+        "heightPx": null,
+        "longEdgePx": 1200,
+        "why": "The bulletin says 10-200 KB in one place and 50-300 KB in another; Formtrim aims for 50-200 KB, which satisfies both. No pixel size is given; the long edge is 1200 px."
+      },
+      "rules": [
+        "BOTH_HANDS_ONE_IMAGE",
+        "KB_CONFLICT_IN_NOTICE"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602081576322299.pdf",
+        "title": "Information Bulletin NEET (UG)-2026, National Testing Agency (hosted on NTA CDN; also linked from neet.nta.nic.in)",
+        "date": "2026-02-08",
+        "quote": "Left and Right Hands Fingers and Thumb impressions in JPG/JPEG format between 10 kb to 200 kb  [later: File size must be between 50 kb to 300 kb.]"
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "neet-ug-live-photo",
+      "formId": "neet-ug",
+      "exam": "NEET UG",
+      "documentType": "LIVE_PHOTO",
+      "handling": "LIVE_CAPTURE",
+      "spec": null,
+      "appDefaults": null,
+      "rules": [
+        "LIVE_PHOTO_WEBCAM_OR_PHONE_QR",
+        "SAME_PERSON_AS_UPLOADED_PHOTO"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602081576322299.pdf",
+        "title": "Information Bulletin NEET (UG)-2026, National Testing Agency (hosted on NTA CDN; also linked from neet.nta.nic.in)",
+        "date": "2026-02-08",
+        "quote": "The candidate will have to upload his/her live photograph at the time of filling of the application form."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "neet-ug-postcard-photo",
+      "formId": "neet-ug",
+      "exam": "NEET UG",
+      "documentType": "POSTCARD_PHOTO",
+      "handling": "PRINTED",
+      "spec": null,
+      "appDefaults": null,
+      "rules": [
+        "PRINTED_NOT_UPLOADED",
+        "BACKGROUND_WHITE"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602081576322299.pdf",
+        "title": "Information Bulletin NEET (UG)-2026, National Testing Agency (hosted on NTA CDN; also linked from neet.nta.nic.in)",
+        "date": "2026-02-08",
+        "quote": "One Post Card Size (4\"X6\") color photograph with white background should be pasted on the Proforma downloaded with the Admit Card."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "jee-main-photo",
+      "formId": "jee-main",
+      "exam": "JEE Main",
+      "documentType": "PHOTO",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": null,
+        "heightPx": null,
+        "sizeRule": "FREE",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 10,
+        "maxKb": 200,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": null,
+        "physicalSize": null,
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": {
+        "cropAspect": "3.5:4.5",
+        "widthPx": 350,
+        "heightPx": 450,
+        "why": "The notice gives no pixel size; Formtrim uses passport-photo proportions (3.5 x 4.5) at 350 x 450 px."
+      },
+      "rules": [
+        "COLOUR_PHOTO",
+        "PASSPORT_SIZE",
+        "BACKGROUND_WHITE",
+        "FACE_80_PERCENT",
+        "EARS_VISIBLE",
+        "NO_MASK",
+        "LIVE_PHOTO_ALSO"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+        "title": "Information Bulletin - Joint Entrance Examination (Main) - 2027, National Testing Agency",
+        "date": "2026-10-24",
+        "quote": "Size of the photograph should be between 10 kB to 200 kB and in JPG/JPEG format (clearly legible)."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "jee-main-signature",
+      "formId": "jee-main",
+      "exam": "JEE Main",
+      "documentType": "SIGNATURE",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": null,
+        "heightPx": null,
+        "sizeRule": "FREE",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 10,
+        "maxKb": 100,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": null,
+        "physicalSize": null,
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": {
+        "cropAspect": "3:1",
+        "widthPx": 600,
+        "heightPx": 200,
+        "why": "The notice gives no pixel size; Formtrim uses a 3:1 white canvas at 600 x 200 px."
+      },
+      "rules": [
+        "OWN_SIGNATURE_ONLY"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+        "title": "Information Bulletin - Joint Entrance Examination (Main) - 2027, National Testing Agency",
+        "date": "2026-10-24",
+        "quote": "Signature file should be JPG/JPEG format (clearly legible) between 10 kB to 100 kB."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "jee-main-live-photo",
+      "formId": "jee-main",
+      "exam": "JEE Main",
+      "documentType": "LIVE_PHOTO",
+      "handling": "LIVE_CAPTURE",
+      "spec": null,
+      "appDefaults": null,
+      "rules": [
+        "LIVE_PHOTO_WEBCAM_OR_PHONE_QR",
+        "SAME_PERSON_AS_UPLOADED_PHOTO"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+        "title": "Information Bulletin - Joint Entrance Examination (Main) - 2027, National Testing Agency",
+        "date": "2026-10-24",
+        "quote": "Candidates should ensure there is a white background with proper lighting, and 80% face visibility (including ears, without a mask)."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "cuet-ug-photo",
+      "formId": "cuet-ug",
+      "exam": "CUET UG",
+      "documentType": "PHOTO",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": null,
+        "heightPx": null,
+        "sizeRule": "FREE",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 10,
+        "maxKb": 200,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": null,
+        "physicalSize": null,
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": {
+        "cropAspect": "3.5:4.5",
+        "widthPx": 350,
+        "heightPx": 450,
+        "why": "The notice gives no pixel size; Formtrim uses passport-photo proportions (3.5 x 4.5) at 350 x 450 px."
+      },
+      "rules": [
+        "COLOUR_PHOTO",
+        "PASSPORT_SIZE",
+        "BACKGROUND_WHITE",
+        "FACE_80_PERCENT",
+        "EARS_VISIBLE",
+        "NO_MASK",
+        "LIVE_PHOTO_ALSO"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/01/202601031633478370.pdf",
+        "title": "CUET(UG) 2026 - Information Bulletin, National Testing Agency",
+        "date": "2026-01-03",
+        "quote": "Size of the photograph should be between 10 kb to 200 kb and in JPG/JPEG format (clearly legible)."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "cuet-ug-signature",
+      "formId": "cuet-ug",
+      "exam": "CUET UG",
+      "documentType": "SIGNATURE",
+      "handling": "RESIZE",
+      "spec": {
+        "widthPx": null,
+        "heightPx": null,
+        "sizeRule": "FREE",
+        "minWidthPx": null,
+        "maxWidthPx": null,
+        "minHeightPx": null,
+        "maxHeightPx": null,
+        "minKb": 10,
+        "maxKb": 50,
+        "formats": [
+          "JPEG"
+        ],
+        "dpi": null,
+        "physicalSize": null,
+        "background": "WHITE",
+        "nameDateStrip": "NONE",
+        "fileName": null
+      },
+      "appDefaults": {
+        "cropAspect": "3:1",
+        "widthPx": 600,
+        "heightPx": 200,
+        "why": "The notice gives no pixel size; Formtrim uses a 3:1 white canvas at 600 x 200 px."
+      },
+      "rules": [
+        "OWN_SIGNATURE_ONLY"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/01/202601031633478370.pdf",
+        "title": "CUET(UG) 2026 - Information Bulletin, National Testing Agency",
+        "date": "2026-01-03",
+        "quote": "Signature file should be JPG/JPEG format (clearly legible) between 10 kb to 50 kb."
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    },
+    {
+      "id": "cuet-ug-live-photo",
+      "formId": "cuet-ug",
+      "exam": "CUET UG",
+      "documentType": "LIVE_PHOTO",
+      "handling": "LIVE_CAPTURE",
+      "spec": null,
+      "appDefaults": null,
+      "rules": [
+        "LIVE_PHOTO_WEBCAM_OR_PHONE_QR",
+        "SAME_PERSON_AS_UPLOADED_PHOTO"
+      ],
+      "declarationText": null,
+      "source": {
+        "url": "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/01/202601031633478370.pdf",
+        "title": "CUET(UG) 2026 - Information Bulletin, National Testing Agency",
+        "date": "2026-01-03",
+        "quote": "The candidate will have to upload his/her live photograph at the time of filling of the application form"
+      },
+      "checked": "2026-12-22",
+      "verified": true
+    }
+  ]
+}
