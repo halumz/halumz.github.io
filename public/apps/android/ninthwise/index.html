@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ninthwise: Daily Sudoku for Android</title>
+    <meta
+      name="description"
+      content="A new sudoku every day, four levels and hints that name the step you missed."
+    />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/ninthwise/" />
+    <link rel="icon" type="image/png" href="/apps/android/ninthwise/icon.png" />
+    <meta name="theme-color" content="#f0d5aa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#271e19" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/ninthwise/" />
+    <meta property="og:title" content="Ninthwise: Daily Sudoku" />
+    <meta
+      property="og:description"
+      content="A new sudoku every day, four levels and hints that name the step you missed."
+    />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/ninthwise/feature.png" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      @font-face { font-family: 'Zilla Slab'; src: url('/apps/android/ninthwise/fonts/zilla-slab-700.woff') format('woff'); font-weight: 600 700; font-display: swap; }
+      @font-face { font-family: 'Red Hat Text'; src: url('/apps/android/ninthwise/fonts/red-hat-text.woff') format('woff'); font-weight: 300 700; font-display: swap; }
+      :root {
+        --bg: #f0d5aa; --surface: #fcf6ea; --surface-2: #eed7ac; --ink: #24170e; --muted: #503d2c;
+        --line: #ccb28c; --accent: #7a001e; --on-accent: #ffffff; --accent-soft: #f8dcd8;
+        --on-accent-soft: #5a0016; --link: #7a001e; --glow: rgba(110, 74, 38, 0.22);
+        --frame: #9a6e40; --frame-edge: #6e4a26; --bevel: #be9a66; --face: #fcf0d4; --type: #24170e;
+        --font-display: 'Zilla Slab', 'Noto Serif Devanagari', 'Noto Serif JP', 'Noto Serif KR', Georgia, serif;
+        --font-body: 'Red Hat Text', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #271e19; --surface: #342922; --surface-2: #42332a; --ink: #f4e6d3; --muted: #d9c5ac;
+          --line: #5e4a3b; --accent: #ff85dc; --on-accent: #3d0031; --accent-soft: #5b2c4d;
+          --on-accent-soft: #ffd8f1; --link: #ff85dc; --glow: rgba(0, 0, 0, 0.45);
+          --frame: #5e4432; --frame-edge: #8a684c; --bevel: #15100d; --face: #46362c; --type: #f4e6d3;
+        }
+      }
+      .case { padding: var(--s-10) 0 var(--s-12); }
+      .case .wrap { display: grid; gap: var(--s-10); align-items: center; max-width: var(--page); }
+      .case-words { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
+      .case-words .icon { width: 88px; height: 88px; border-radius: 22px; }
+      .case h1 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--t-3xl); line-height: 1.1; }
+      .case .tagline { margin: 0; max-width: 30rem; font-size: var(--t-xl); line-height: 1.4; }
+      .case .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+      .case .facts { margin: 0; justify-content: flex-start; }
+      .tray { width: min(100%, 20rem); justify-self: center; margin: 0; padding: var(--s-3); list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); background: var(--frame); border: 3px solid var(--frame-edge); border-radius: var(--r-sm); box-shadow: 0 12px 32px var(--glow); }
+      .sort { aspect-ratio: 1; display: grid; place-items: center; border-radius: 8px; background: var(--face); color: var(--type); box-shadow: inset 0 -6px 0 var(--bevel); font: 700 2.75rem / 1 var(--font-display); padding-bottom: 4px; }
+      .tray .empty { background: var(--surface); box-shadow: inset 0 0 0 3px var(--accent); color: var(--accent); }
+      @media (min-width: 760px) { .case .wrap { grid-template-columns: 1.3fr 1fr; } }
+      .proof { max-width: var(--measure); margin: var(--s-6) 0 0; padding: var(--s-5); background: var(--surface); border-radius: var(--r-md); border-left: 6px solid var(--accent); }
+      .proof p { margin: 0; }
+      .proof .say { font: 700 var(--t-xl) / 1.35 var(--font-display); }
+      .proof .by { margin-top: var(--s-2); color: var(--muted); font-size: var(--t-sm); }
+      .week { margin: 0; padding: var(--s-3); list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2); background: var(--frame); border-radius: var(--r-sm); }
+      .week li { flex: 1 1 5.5rem; display: flex; flex-direction: column; align-items: center; gap: var(--s-2); padding: var(--s-3) var(--s-1) var(--s-4); background: var(--face); color: var(--type); border-radius: 8px; box-shadow: inset 0 -5px 0 var(--bevel); }
+      .week b { font: 700 var(--t-lg) / 1.2 var(--font-display); }
+      .week span { font-size: var(--t-sm); }
+      .week i { display: flex; gap: 3px; height: 12px; }
+      .week i::before { content: ''; width: calc(var(--n) * 11px - 3px); background: repeating-linear-gradient(90deg, var(--accent) 0 8px, transparent 8px 11px); border-radius: 2px; }
+      .compartments { margin: 0; padding: 3px; list-style: none; display: flex; flex-wrap: wrap; gap: 3px; background: var(--frame); border-radius: var(--r-sm); }
+      .compartments li { flex: 1 1 16rem; background: var(--surface); padding: var(--s-5); border-radius: 6px; }
+      .compartments h3 { margin: 0 0 var(--s-2); font-family: var(--font-display); font-weight: 700; font-size: var(--t-xl); }
+      .compartments p { margin: 0; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Ninthwise</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="case">
+        <div class="wrap">
+          <div class="case-words">
+            <img class="icon rise" src="/apps/android/ninthwise/icon.png" width="88" height="88" alt="Ninthwise icon" />
+            <h1 class="rise rise-2">Ninthwise: Daily Sudoku</h1>
+            <p class="tagline rise rise-2">A new sudoku every day, four levels and hints that name the step you missed.</p>
+            <div class="actions rise rise-3">
+              <span class="soon">Coming soon</span>
+              <a class="btn btn-quiet" href="/apps/android/ninthwise/privacy/">Privacy policy</a>
+            </div>
+            <ul class="facts rise rise-3" aria-label="At a glance">
+              <li>Free, with ads</li>
+              <li>Works offline</li>
+              <li>No account</li>
+              <li>Android 8.0 and up</li>
+              <li>7 languages</li>
+            </ul>
+          </div>
+          <ul class="tray rise rise-2" aria-hidden="true"><li class="sort">5</li><li class="sort">3</li><li class="sort">4</li><li class="sort">6</li><li class="sort">7</li><li class="sort">2</li><li class="sort">1</li><li class="sort">9</li><li class="sort empty">?</li></ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="about-title">
+        <div class="wrap">
+          <h2 id="about-title">The step you missed, not just the digit.</h2>
+          <div class="about">
+            <p>
+              Ninthwise is classic sudoku: a calm number puzzle with a new daily sudoku every day, four levels graded
+              by the logic each puzzle needs, and hints that teach you the step instead of giving away the digit.
+            </p>
+            <p class="muted">Every logic puzzle here has one solution and never needs a guess.</p>
+          </div>
+          <div class="proof">
+            <p class="say">“Hidden single in row 4: only one cell there can hold 7.”</p>
+            <p class="by">A hint. It marks the row, the cell and the digits that rule out the others. Tap again to fill it in.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="week-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="week-title">The week’s daily puzzles</h2>
+          <ul class="week">
+            <li><b><abbr title="Monday">Mon</abbr></b><i style="--n: 1" aria-hidden="true"></i><span>Easy</span></li>
+            <li><b><abbr title="Tuesday">Tue</abbr></b><i style="--n: 2" aria-hidden="true"></i><span>Medium</span></li>
+            <li><b><abbr title="Wednesday">Wed</abbr></b><i style="--n: 2" aria-hidden="true"></i><span>Medium</span></li>
+            <li><b><abbr title="Thursday">Thu</abbr></b><i style="--n: 3" aria-hidden="true"></i><span>Hard</span></li>
+            <li><b><abbr title="Friday">Fri</abbr></b><i style="--n: 3" aria-hidden="true"></i><span>Hard</span></li>
+            <li><b><abbr title="Saturday">Sat</abbr></b><i style="--n: 4" aria-hidden="true"></i><span>Expert</span></li>
+            <li><b><abbr title="Sunday">Sun</abbr></b><i style="--n: 2" aria-hidden="true"></i><span>Medium</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="shots-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="shots-title">A look inside</h2>
+        </div>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots, scroll sideways for more">
+            <li><img src="/apps/android/ninthwise/screens/01-home.jpg" width="540" height="960" alt="A new puzzle every day" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/ninthwise/screens/02-board.jpg" width="540" height="960" alt="Clear numbers, tidy notes" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/ninthwise/screens/03-hint.jpg" width="540" height="960" alt="Hints that show the next step" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/ninthwise/screens/04-calendar.jpg" width="540" height="960" alt="Keep your streak going" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/ninthwise/screens/05-learn.jpg" width="540" height="960" alt="Learn each technique" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/ninthwise/screens/06-stats.jpg" width="540" height="960" alt="Your times, level by level" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/ninthwise/screens/07-finished.jpg" width="540" height="960" alt="Solve it, then share your time" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/ninthwise/screens/08-dark.jpg" width="540" height="960" alt="Easy on the eyes at night" loading="lazy" decoding="async" /></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="features-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="features-title">What it does</h2>
+          <ul class="compartments">
+            <li>
+              <h3>One daily puzzle</h3>
+              <p>A new one every day, the same for every player on that date. Keep a streak on the calendar: miss one day in a week and a rest day keeps it going.</p>
+            </li>
+            <li>
+              <h3>Hints that teach</h3>
+              <p>A hint names the step and marks the cells that matter. Short cards explain each technique, from singles to X-Wings, wings and chains. 3 free hints a day, and one more for each short video you choose to watch.</p>
+            </li>
+            <li>
+              <h3>Play your way</h3>
+              <p>Pencil marks, with auto-candidates when you want them. Unlimited undo, erase and highlights. Mistake check and timer stay off unless you turn them on. Your game saves itself.</p>
+            </li>
+            <li>
+              <h3>A calm look</h3>
+              <p>The grid is a printer’s wooden type tray, with light and dark themes, soft wooden sounds and gentle vibration. Every mark also has a shape, so nothing depends on colour alone. Works with a screen reader and a keyboard.</p>
+            </li>
+            <li>
+              <h3>Private and offline</h3>
+              <p>No account. Puzzles are made on your phone. Back your stats and streak up to a file for free, and share your result as a picture: time, hints and streak, never the solution.</p>
+            </li>
+          </ul>
+          <p class="note">
+            Free with ads, never over a puzzle you’re playing. Where available, one payment of Go Ad-Free + Pro
+            removes the ads, gives unlimited hints and adds 3 more themes.
+          </p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="help-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="help-title">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="/apps/android/ninthwise/privacy/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
+                <div><strong>Privacy policy</strong><span>What stays on your phone, ads and your choices. In 7 languages.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Ninthwise">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="/apps/android/ninthwise/privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Ninthwise">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
