@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lexirim: Word Wheel Crossword for Android</title>
+    <meta name="description" content="Swipe letters round a compass wheel to fill a crossword. A new puzzle daily." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/lexirim/" />
+    <link rel="icon" type="image/png" href="/apps/android/lexirim/icon.png" />
+    <meta name="theme-color" content="#ededcf" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#25241e" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/lexirim/" />
+    <meta property="og:title" content="Lexirim: Word Wheel Crossword for Android" />
+    <meta property="og:description" content="Swipe letters round a compass wheel to fill a crossword. A new puzzle daily." />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/lexirim/feature.png" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      @font-face { font-family: 'Cinzel'; src: url('/apps/android/lexirim/fonts/cinzel.ttf') format('truetype'); font-weight: 400 900; font-display: swap; }
+      @font-face { font-family: 'Mulish'; src: url('/apps/android/lexirim/fonts/mulish.ttf') format('truetype'); font-weight: 200 1000; font-display: swap; }
+      :root {
+        --bg: #ededcf; --surface: #fcfcf8; --surface-2: #e3e3c6; --ink: #1c1c22; --muted: #45464f;
+        --line: #c7c6b0; --accent: #596690; --on-accent: #ffffff; --accent-soft: #dce0f4;
+        --on-accent-soft: #19204a; --link: #404b76; --glow: rgba(30, 36, 70, 0.2);
+        --brass: #8a7800; --brass-hi: #e6d877; --plate: #fcfcf8; --plate-ink: #1c1c22;
+        --font-display: 'Cinzel', 'Noto Serif Devanagari', 'Noto Serif JP', 'Noto Serif KR', Georgia, serif;
+        --font-body: 'Mulish', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #25241e; --surface: #33322b; --surface-2: #42413a; --ink: #e8e5d8; --muted: #c6c3b5;
+          --line: #55534a; --accent: #b8a814; --on-accent: #222000; --accent-soft: #4a4400;
+          --on-accent-soft: #f4e68c; --link: #d8c82a; --glow: rgba(0, 0, 0, 0.45);
+          --brass: #8a7800; --brass-hi: #d8c82a; --plate: #f4f1de; --plate-ink: #1c1c22;
+        }
+      }
+      .case { padding: var(--s-10) 0 var(--s-12); }
+      .case .wrap { display: grid; gap: var(--s-10); align-items: center; max-width: var(--page); }
+      .case-words { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
+      .case-words .icon { width: 88px; height: 88px; border-radius: 22px; }
+      .case h1 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--t-3xl); line-height: 1.15; }
+      .case .tagline { margin: 0; max-width: 30rem; font-size: var(--t-xl); line-height: 1.4; }
+      .case .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+      .case .facts { margin: 0; justify-content: flex-start; }
+      .wheel { width: min(100%, 20rem); justify-self: center; filter: drop-shadow(0 12px 24px var(--glow)); }
+      @media (min-width: 760px) { .case .wrap { grid-template-columns: 1.3fr 1fr; } }
+      .charts { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-4); }
+      .charts li { flex: 1 1 16rem; background: var(--surface); padding: var(--s-5); border-radius: var(--r-md); border: 1px solid var(--line); border-top: 4px solid var(--brass); }
+      .charts h3 { margin: 0 0 var(--s-2); font-family: var(--font-display); font-weight: 700; font-size: var(--t-xl); }
+      .charts p { margin: 0; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Lexirim</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="case">
+        <div class="wrap">
+          <div class="case-words">
+            <img class="icon rise" src="/apps/android/lexirim/icon.png" width="88" height="88" alt="Lexirim icon" />
+            <h1 class="rise rise-2">Lexirim: Word Wheel Crossword</h1>
+            <p class="tagline rise rise-2">Swipe letters round a compass wheel to fill a crossword. A new puzzle daily.</p>
+            <div class="actions rise rise-3">
+              <a class="btn btn-primary" href="https://github.com/halumz/halumz.github.io/releases/download/lexirim-v1.0.0-beta/lexirim-1.0.0-1-testads.apk" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+                Download test APK
+              </a>
+              <a class="btn btn-quiet" href="/apps/android/lexirim/privacy/">Privacy policy</a>
+            </div>
+            <p class="install-note rise rise-3">
+              Test version 1.0.0, 5.8 MB, with Google's test ads. Before you install the Google Play
+              version later, back up your data in the app and uninstall this one.
+            </p>
+            <ul class="facts rise rise-3" aria-label="At a glance">
+              <li>Free, with ads</li>
+              <li>Works offline</li>
+              <li>No account</li>
+              <li>Android 8.0 and up</li>
+              <li>7 languages</li>
+            </ul>
+          </div>
+          <svg class="wheel rise rise-2" viewBox="0 0 320 320" aria-hidden="true">
+            <circle cx="160" cy="160" r="156" fill="var(--brass)"/>
+            <circle cx="160" cy="160" r="146" fill="none" stroke="var(--brass-hi)" stroke-width="2"/>
+            <circle cx="160" cy="160" r="76" fill="none" stroke="var(--brass-hi)" stroke-width="2"/>
+            <path d="M160 160L160.0 172.0L226.0 160.0L160.0 148.0Z" fill="var(--brass-hi)" opacity="0.7"/><path d="M160 160L151.5 168.5L189.7 189.7L168.5 151.5Z" fill="var(--brass-hi)" opacity="0.7"/><path d="M160 160L148.0 160.0L160.0 226.0L172.0 160.0Z" fill="var(--brass-hi)" opacity="0.7"/><path d="M160 160L151.5 151.5L130.3 189.7L168.5 168.5Z" fill="var(--brass-hi)" opacity="0.7"/><path d="M160 160L160.0 148.0L94.0 160.0L160.0 172.0Z" fill="var(--brass-hi)" opacity="0.7"/><path d="M160 160L168.5 151.5L130.3 130.3L151.5 168.5Z" fill="var(--brass-hi)" opacity="0.7"/><path d="M160 160L172.0 160.0L160.0 94.0L148.0 160.0Z" fill="var(--brass-hi)" opacity="0.7"/><path d="M160 160L168.5 168.5L189.7 130.3L151.5 151.5Z" fill="var(--brass-hi)" opacity="0.7"/>
+            <path d="M216.0 63.0 L216.0 257.0 L104.0 257.0 L104.0 63.0" fill="none" stroke="var(--brass-hi)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+            <g font-family="var(--font-display)" font-size="30" font-weight="700" text-anchor="middle" fill="var(--plate-ink)"><circle cx="216.0" cy="63.0" r="30" fill="var(--plate)"/><text x="216.0" y="74.0">C</text><circle cx="272.0" cy="160.0" r="30" fill="var(--plate)"/><text x="272.0" y="171.0">H</text><circle cx="216.0" cy="257.0" r="30" fill="var(--plate)"/><text x="216.0" y="268.0">A</text><circle cx="104.0" cy="257.0" r="30" fill="var(--plate)"/><text x="104.0" y="268.0">R</text><circle cx="48.0" cy="160.0" r="30" fill="var(--plate)"/><text x="48.0" y="171.0">T</text><circle cx="104.0" cy="63.0" r="30" fill="var(--plate)"/><text x="104.0" y="74.0">S</text></g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="about-title">
+        <div class="wrap">
+          <h2 id="about-title">Turn the wheel. Fill the chart.</h2>
+          <div class="about">
+            <p>
+              Lexirim is a word wheel crossword. Swipe the letters round the rim of a brass compass to spell words,
+              and every word you find lands as tiles in a small crossword on a sea chart.
+            </p>
+            <p class="muted">One word on every wheel uses all of its letters. Can you find it?</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="shots-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="shots-title">A look inside</h2>
+        </div>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots, scroll sideways for more">
+            <li><img src="/apps/android/lexirim/screens/01-swipe.jpg" width="540" height="960" alt="Swipe the wheel, fill the grid" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/lexirim/screens/02-today.jpg" width="540" height="960" alt="A new wheel every day" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/lexirim/screens/03-result.jpg" width="540" height="960" alt="Fill the chart, keep your streak" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/lexirim/screens/04-voyage.jpg" width="540" height="960" alt="A long voyage of levels" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/lexirim/screens/05-archive.jpg" width="540" height="960" alt="Every day on the calendar" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/lexirim/screens/06-stats.jpg" width="540" height="960" alt="Your times and words" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/lexirim/screens/07-words.jpg" width="540" height="960" alt="Puzzles in four languages" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/lexirim/screens/08-dark.jpg" width="540" height="960" alt="Calm at night" loading="lazy" decoding="async" /></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="features-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="features-title">What it does</h2>
+          <ul class="charts">
+            <li>
+              <h3>A new wheel every day</h3>
+              <p>One daily puzzle, the same for everyone who plays in your language that day. One missed day a week is covered. Share your time, hints and streak as a picture; the answers stay hidden.</p>
+            </li>
+            <li>
+              <h3>A long voyage of levels</h3>
+              <p>1,000 levels in 50 charts, from five-letter wheels up to seven. Find bonus words hidden in the wheel. Puzzles are made on your phone, so there is always another one, even offline.</p>
+            </li>
+            <li>
+              <h3>Play your way</h3>
+              <p>Swipe across the letters, or tap them and press Submit. Shuffle whenever you like. Reveal a letter or a word: 3 hints a day, and more for a short video. The timer stays hidden unless you turn it on.</p>
+            </li>
+            <li>
+              <h3>Four puzzle languages</h3>
+              <p>English, Spanish, Portuguese and French, built from open word lists with offensive words filtered out. Accents never get in the way: the grid uses plain letters.</p>
+            </li>
+            <li>
+              <h3>Private and offline</h3>
+              <p>No account. Your progress stays on your phone, and you can back it up to a file for free. Every puzzle works without internet; only ads need a connection.</p>
+            </li>
+          </ul>
+          <p class="note">
+            Free with ads, never over a puzzle you’re playing. No coins, no lives, no energy. Where available, one
+            payment of Go Ad-Free + Pro removes the ads, gives unlimited hints, opens the archive of past daily
+            puzzles and adds 3 more themes.
+          </p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="help-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="help-title">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="/apps/android/lexirim/privacy/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
+                <div><strong>Privacy policy</strong><span>What stays on your phone, ads and your choices. In 7 languages.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Lexirim">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="/apps/android/lexirim/wordlists/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12l4 4v12H4z" /><path d="M8 11h8M8 15h8" /></svg>
+                <div><strong>Word lists</strong><span>The lists in plain text, how they were made and their licences.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="https://github.com/halumz/halumz.github.io/releases/download/lexirim-v1.0.0-beta/lexirim-1.0.0-1-testads.apk" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+                <div><strong>Test APK</strong><span>Download version 1.0.0 (5.8 MB) to try it early.</span></div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="/apps/android/lexirim/privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Lexirim">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
