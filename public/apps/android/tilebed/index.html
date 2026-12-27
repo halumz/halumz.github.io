@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tilebed: Calm Block Puzzle for Android</title>
+    <meta
+      name="description"
+      content="A calm 8x8 block puzzle with no timer. Clear lines and grow a kitchen garden."
+    />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/tilebed/" />
+    <link rel="icon" type="image/png" href="/apps/android/tilebed/icon.png" />
+    <meta name="theme-color" content="#dadcbd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171508" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/tilebed/" />
+    <meta property="og:title" content="Tilebed: Calm Block Puzzle" />
+    <meta property="og:description" content="A calm 8x8 block puzzle with no timer. Clear lines and grow a kitchen garden." />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/tilebed/feature.png" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      @font-face { font-family: 'Bitter'; src: url('/apps/android/tilebed/fonts/bitter-600.woff') format('woff'); font-weight: 600 700; font-display: swap; }
+      @font-face { font-family: 'Rethink Sans'; src: url('/apps/android/tilebed/fonts/rethink-sans.woff') format('woff'); font-weight: 400 800; font-display: swap; }
+      :root {
+        --bg: #dadcbd; --surface: #f1f2e6; --surface-2: #e4e5ce; --ink: #1a1f12; --muted: #424a36;
+        --line: #bac0a6; --accent: #284000; --on-accent: #ffffff; --accent-soft: #cbe38a;
+        --on-accent-soft: #172600; --link: #284000; --glow: rgba(60, 70, 30, 0.22);
+        --soil: #3b2f25; --dimple: #30261d; --edge: #5e704a;
+        --font-display: 'Bitter', 'Noto Serif Devanagari', 'Noto Serif JP', 'Noto Serif KR', Georgia, serif;
+        --font-body: 'Rethink Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171508; --surface: #262417; --surface-2: #2e2c1f; --ink: #e9e6da; --muted: #c7c3b3;
+          --line: #4a473c; --accent: #a8c800; --on-accent: #243100; --accent-soft: #384b00;
+          --on-accent-soft: #d5ee8c; --link: #a8c800; --glow: rgba(0, 0, 0, 0.45);
+          --soil: #2d241c; --dimple: #241d16; --edge: #6a7d52;
+        }
+      }
+      .case { padding: var(--s-10) 0 var(--s-12); }
+      .case .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-10); align-items: center; max-width: var(--page); }
+      .case-words { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
+      .case-words .icon { width: 88px; height: 88px; border-radius: 22px; }
+      .case h1 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--t-3xl); line-height: 1.1; }
+      .case .tagline { margin: 0; max-width: 30rem; font-size: var(--t-xl); line-height: 1.4; }
+      .case .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+      .case .facts { margin: 0; justify-content: flex-start; }
+      .bed { width: min(100%, 22rem); box-sizing: border-box; justify-self: center; margin: 0; padding: var(--s-3); list-style: none; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; background: var(--soil); border: 8px solid var(--edge); border-radius: var(--r-md); box-shadow: 0 12px 32px var(--glow); }
+      .bed li { aspect-ratio: 1; border-radius: 6px; background: var(--dimple); display: grid; place-items: center; color: #2b2418; font: 800 1rem / 1 var(--font-body); }
+      .bed .t { box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.18); }
+      .bed .a { background: #8fce56; } .bed .a::after { content: '\25CF'; }
+      .bed .b { background: #f6cf4a; } .bed .b::after { content: '\2304'; }
+      .bed .c { background: #ea5680; } .bed .c::after { content: '\2212'; }
+      .bed .d { background: #49b4bd; } .bed .d::after { content: '\25CB'; }
+      .bed .e { background: #ae93ea; } .bed .e::after { content: '\25B2'; }
+      .bed .f { background: #f38d2f; } .bed .f::after { content: '+'; }
+      @media (min-width: 760px) { .case .wrap { grid-template-columns: 1.3fr 1fr; } }
+      .rows { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-3); }
+      .rows li { background: var(--surface); padding: var(--s-5); border-radius: var(--r-md); border-bottom: 8px solid var(--edge); }
+      .rows h3 { margin: 0 0 var(--s-2); font-family: var(--font-display); font-weight: 700; font-size: var(--t-xl); }
+      .rows p { margin: 0; color: var(--muted); }
+      @media (min-width: 760px) { .rows { grid-template-columns: repeat(2, 1fr); } .rows li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Tilebed</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="case">
+        <div class="wrap">
+          <div class="case-words">
+            <img class="icon rise" src="/apps/android/tilebed/icon.png" width="88" height="88" alt="Tilebed icon" />
+            <h1 class="rise rise-2">Tilebed: Calm Block Puzzle</h1>
+            <p class="tagline rise rise-2">A calm 8x8 block puzzle with no timer. Clear lines and grow a kitchen garden.</p>
+            <div class="actions rise rise-3">
+              <span class="soon">Coming soon</span>
+              <a class="btn btn-quiet" href="/apps/android/tilebed/privacy/">Privacy policy</a>
+            </div>
+            <ul class="facts rise rise-3" aria-label="At a glance">
+              <li>Free, with ads</li>
+              <li>Works offline</li>
+              <li>No account</li>
+              <li>Android 8.0 and up</li>
+              <li>7 languages</li>
+            </ul>
+          </div>
+          <ul class="bed rise rise-2" aria-hidden="true"><li></li><li></li><li class="t b"></li><li class="t b"></li><li></li><li></li><li class="t d"></li><li class="t d"></li><li></li><li class="t e"></li><li class="t e"></li><li></li><li class="t b"></li><li></li><li class="t d"></li><li class="t d"></li><li class="t a"></li><li class="t a"></li><li></li><li class="t c"></li><li class="t c"></li><li class="t c"></li><li class="t f"></li><li class="t f"></li><li class="t d"></li><li class="t d"></li><li></li><li></li><li class="t b"></li><li></li><li class="t f"></li><li class="t f"></li><li class="t e"></li><li class="t e"></li><li class="t e"></li><li class="t a"></li><li class="t a"></li><li class="t a"></li><li class="t f"></li><li class="t f"></li></ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="about-title">
+        <div class="wrap">
+          <h2 id="about-title">Clear rows. Grow a garden.</h2>
+          <div class="about">
+            <p>
+              Tilebed is a calm block puzzle with no timer. Place pieces on an 8x8 bed, fill a row or a column to clear
+              it, and watch a kitchen garden of vegetables and herbs grow beside the board as your score rises.
+            </p>
+            <p class="muted">A relaxing puzzle for the bus, a queue or the end of the day.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="shots-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="shots-title">A look inside</h2>
+        </div>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots, scroll sideways for more">
+            <li><img src="/apps/android/tilebed/screens/01-board.jpg" width="540" height="960" alt="Clear rows. Grow a garden." loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/tilebed/screens/02-preview.jpg" width="540" height="960" alt="See what a piece will clear" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/tilebed/screens/03-home.jpg" width="540" height="960" alt="One daily puzzle for everyone" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/tilebed/screens/04-result.jpg" width="540" height="960" alt="60 pieces, one try a day" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/tilebed/screens/05-almanac.jpg" width="540" height="960" alt="24 vegetables and herbs to grow" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/tilebed/screens/06-monsoon.jpg" width="540" height="960" alt="Gardens that change the view" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/tilebed/screens/07-stats.jpg" width="540" height="960" alt="Your best games and your streak" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/tilebed/screens/08-dark.jpg" width="540" height="960" alt="No timer. Easy on the eyes." loading="lazy" decoding="async" /></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="features-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="features-title">What it does</h2>
+          <ul class="rows">
+            <li>
+              <h3>Three pieces at a time</h3>
+              <p>Put them anywhere they fit. Pieces don’t rotate, so each one lands just as you see it. Clear several lines at once, or clear move after move, for a combo. The game ends when none of your pieces fits.</p>
+            </li>
+            <li>
+              <h3>A kitchen garden</h3>
+              <p>Radishes come up first; keep going for carrots, tomatoes and zucchini. Every vegetable and herb you grow to harvest goes into your almanac. There are 24 to find.</p>
+            </li>
+            <li>
+              <h3>A daily puzzle</h3>
+              <p>Every day brings the same 60 pieces to every player on that date, one try each. Keep a streak, with one free pass a week if you miss a day.</p>
+            </li>
+            <li>
+              <h3>Comfortable to play</h3>
+              <p>Drag a piece, or tap it and then tap where it goes. Every piece color also carries its own symbol. Works with a screen reader. Soft sounds and light vibration, each with its own switch. 3 hints a day.</p>
+            </li>
+            <li>
+              <h3>Private and offline</h3>
+              <p>No account. Your scores and gardens stay on your phone, and you can back them up to a file to move to a new phone.</p>
+            </li>
+          </ul>
+          <p class="note">
+            Free with ads, never over the board while you play. Where available, one payment of Go Ad-Free + Pro
+            removes the ads, gives unlimited hints, four more garden themes, one undo per game and a continue without a video.
+          </p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="help-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="help-title">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="/apps/android/tilebed/privacy/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
+                <div><strong>Privacy policy</strong><span>What stays on your phone, ads and your choices. In 7 languages.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Tilebed">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="/apps/android/tilebed/privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Tilebed">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
