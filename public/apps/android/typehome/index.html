@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Typehome: Minimal Launcher</title>
+    <meta name="description" content="A calm, text-only home screen. Pause before chosen apps. Use your phone less." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/typehome/" />
+    <link rel="icon" href="icon.png" />
+    <meta name="theme-color" content="#fefbdb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#212519" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Typehome: Minimal Launcher" />
+    <meta property="og:description" content="A calm, text-only home screen. Pause before chosen apps. Use your phone less." />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/typehome/" />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/typehome/feature.png" />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      @font-face { font-family: 'Type Page'; src: url('fonts/crimson_pro_regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'Type Page'; src: url('fonts/crimson_pro_italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
+      @font-face { font-family: 'Type Page'; src: url('fonts/crimson_pro_semibold.ttf') format('truetype'); font-weight: 600 700; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'Type Label'; src: url('fonts/schibsted_grotesk_regular.ttf') format('truetype'); font-weight: 400 500; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'Type Label'; src: url('fonts/schibsted_grotesk_semibold.ttf') format('truetype'); font-weight: 600 700; font-style: normal; font-display: swap; }
+      :root {
+        --bg: #fefbdb; --surface: #fffdf0; --surface-2: #f1eecb; --ink: #23261a; --muted: #4a4e38; --line: #d6d3ab;
+        --accent: #636a00; --on-accent: #ffffff; --accent-soft: #e8e6c8; --on-accent-soft: #2c3000; --link: #585e00;
+        --rule: #707800; --glow: rgba(44, 48, 0, 0.14);
+        --font-display: 'Type Page', Georgia, 'Noto Serif JP', 'Noto Serif KR', 'Noto Serif Devanagari', serif;
+        --font-body: 'Type Label', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #212519; --surface: #2a2e16; --surface-2: #343925; --ink: #e9e7cf; --muted: #c3c3a4; --line: #474c33;
+          --accent: #959c48; --on-accent: #1a1d00; --accent-soft: #3a3d30; --on-accent-soft: #e9e7cf; --link: #c2c877;
+          --rule: #959c48; --glow: rgba(0, 0, 0, 0.5);
+        }
+      }
+      /* One page of type: a single column, names as large lines, a moss hairline between parts. */
+      .page { max-width: 46rem; margin: 0 auto; padding: 0 var(--s-5); }
+      .hero-type { padding: var(--s-10) 0 var(--s-8); }
+      .masthead { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+      .masthead img { width: 72px; height: 72px; border-radius: 18px; border: 1px solid var(--line); }
+      .page h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(3rem, 12vw, 5.5rem); line-height: 1; overflow-wrap: anywhere; }
+      .kind { margin: var(--s-4) 0 0; font-family: var(--font-display); font-style: italic; font-size: var(--t-xl); color: var(--muted); }
+      .hairline { height: 2px; width: 7rem; margin: var(--s-6) 0; background: var(--rule); border: 0; }
+      .tagline { margin: 0; max-width: 32rem; font-family: var(--font-display); font-size: var(--t-2xl); line-height: 1.35; }
+      .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+      .facts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); margin: var(--s-8) 0 0; padding: 0; list-style: none; color: var(--muted); }
+      .part { padding: var(--s-8) 0; border-top: 1px solid var(--line); }
+      .part h2, .look-title { margin: 0 0 var(--s-4); font-family: var(--font-display); font-weight: 400; font-size: var(--t-2xl); }
+      .look-title { max-width: 46rem; margin: var(--s-8) auto var(--s-4); padding: 0 var(--s-5); }
+      .names { margin: 0; padding: 0; list-style: none; }
+      .names li { padding: var(--s-4) 0; }
+      .names h3 { margin: 0 0 var(--s-1); font-family: var(--font-display); font-weight: 600; font-size: var(--t-xl); }
+      .names p { margin: 0; color: var(--muted); }
+      .shots img { border-radius: 18px; border: 1px solid var(--line); }
+      @media (max-width: 640px) { .actions .btn, .actions .soon { flex: 1 1 100%; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Typehome</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <div class="page">
+        <section class="hero-type" aria-labelledby="name">
+          <div class="masthead">
+            <img class="rise" src="icon.png" width="256" height="256" alt="" />
+            <h1 id="name">Typehome</h1>
+          </div>
+          <p class="kind">A minimalist launcher for Android</p>
+          <hr class="hairline" aria-hidden="true" />
+          <p class="tagline">A calm, text-only home screen. Pause before chosen apps. Use your phone less.</p>
+          <div class="actions">
+              <a class="btn btn-primary" href="https://github.com/halumz/halumz.github.io/releases/download/typehome-v1.0.0-beta/typehome-1.0.0-1-testads.apk" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+                Download test APK
+              </a>
+            <a class="btn btn-quiet" href="privacy/">Privacy policy</a>
+          </div>
+            <p class="install-note rise rise-3">
+              Test version 1.0.0, 5.9 MB, with Google's test ads. Before you install the Google Play
+              version later, back up your data in the app and uninstall this one.
+            </p>
+          <ul class="facts">
+            <li>Free, with ads</li>
+            <li>Works offline</li>
+            <li>No account</li>
+            <li>Android 8.0 and up</li>
+            <li>7 languages</li>
+          </ul>
+        </section>
+        <section class="part" aria-labelledby="about">
+          <h2 id="about">About</h2>
+          <p>Typehome turns your home screen into a quiet page of type. No icons, no badges, no bright colours: just the time, the date and the few apps you really need. It helps you use your phone less without giving it up.</p>
+          <p class="muted">Available in English, Japanese, Korean, Hindi, Spanish, Portuguese and French. You can switch back to your old home screen any time. It makes no health claims.</p>
+        </section>
+      </div>
+      <section aria-labelledby="look">
+        <h2 class="look-title" id="look">A look inside</h2>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots">
+            <li><img src="screens/01-home.jpg" width="540" height="960" loading="lazy" alt="A home screen made of type" /></li>
+            <li><img src="screens/02-pause.jpg" width="540" height="960" loading="lazy" alt="A pause before apps you choose" /></li>
+            <li><img src="screens/03-search.jpg" width="540" height="960" loading="lazy" alt="Type to find any app" /></li>
+            <li><img src="screens/04-screen-time.jpg" width="540" height="960" loading="lazy" alt="Your day, kept on your phone" /></li>
+            <li><img src="screens/05-dusk.jpg" width="540" height="960" loading="lazy" alt="A quiet dark theme" /></li>
+            <li><img src="screens/06-night-ink.jpg" width="540" height="960" loading="lazy" alt="Pure black for the night" /></li>
+            <li><img src="screens/07-theme.jpg" width="540" height="960" loading="lazy" alt="Type themes to suit you" /></li>
+            <li><img src="screens/08-settings.jpg" width="540" height="960" loading="lazy" alt="Set the page your way" /></li>
+          </ul>
+        </div>
+      </section>
+      <div class="page">
+        <section class="part" aria-labelledby="does">
+          <h2 id="does">What it does</h2>
+          <ul class="names">
+            <li><h3>Lines of type</h3><p>Up to 7 favourite apps as plain words, with the time and date. Swipe up for every app and start typing to find one. Hide apps and rename them, inside Typehome only.</p></li>
+            <li><h3>A pause you choose</h3><p>Pick the apps that pull you in. Opened from Typehome, they wait 5, 10 or 15 seconds while a thin line draws across. Nothing opens by itself. Notifications, recent apps and links still open them directly; Typehome never blocks an app.</p></li>
+            <li><h3>Your day, on your phone only</h3><p>An opt-in summary shows screen time, unlocks and the apps you used most, next to yesterday. It uses your phone’s Usage access, off until you turn it on. The numbers never leave your phone.</p></li>
+            <li><h3>Easy on the eyes</h3><p>Clear type that follows your font size, on light paper, a dark page or pure black. Phones, tablets and foldables.</p></li>
+            <li><h3>Private and calm</h3><p>No account and no cloud. No ads on your home screen, app list or pause; a small banner appears only in Settings.</p></li>
+          </ul>
+        </section>
+        <section class="part" aria-labelledby="help">
+          <h2 id="help">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="privacy/">
+                <div><strong>Privacy policy</strong><span>What stays on your phone, and what the ads collect.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Typehome">
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="https://github.com/halumz/halumz.github.io/releases/download/typehome-v1.0.0-beta/typehome-1.0.0-1-testads.apk" rel="noopener">
+                <div><strong>Test APK</strong><span>Download version 1.0.0 (5.9 MB) to try it early.</span></div>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>&copy; 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Typehome">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
