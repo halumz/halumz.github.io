@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pursequill: Expense Tracker for Android</title>
+    <meta
+      name="description"
+      content="Offline money manager: log a spend in seconds and keep a monthly budget."
+    />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/pursequill/" />
+    <link rel="icon" type="image/png" href="/apps/android/pursequill/icon.png" />
+    <meta name="theme-color" content="#f5ddc7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#22130a" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/pursequill/" />
+    <meta property="og:title" content="Pursequill: Expense Tracker" />
+    <meta
+      property="og:description"
+      content="Offline money manager: log a spend in seconds and keep a monthly budget."
+    />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/pursequill/feature.png" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      /* Pursequill tint: pale suede and saddle tan; lamp gold at night (apps/pursequill/design) */
+      :root {
+        --bg: #f5ddc7; --surface: #fcf4ed; --surface-2: #ebd4be; --ink: #2e2119; --muted: #5a4636;
+        --line: #d6bfa9; --accent: #735f47; --on-accent: #ffffff; --accent-soft: #e8ccb0;
+        --on-accent-soft: #2c1d12; --link: #5e4632; --glow: rgba(115, 95, 71, 0.18);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #22130a; --surface: #2a1b12; --surface-2: #44352a; --ink: #f4e5d3; --muted: #d5bfa9;
+          --line: #574332; --accent: #ffd41f; --on-accent: #2b2000; --accent-soft: #4a3526;
+          --on-accent-soft: #f7dec6; --link: #ffd41f; --glow: rgba(0, 0, 0, 0.5);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Pursequill</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <img class="icon rise" src="/apps/android/pursequill/icon.png" width="128" height="128" alt="Pursequill icon" />
+          <div>
+            <h1 class="rise rise-2">Pursequill</h1>
+            <p class="tagline rise rise-2">
+              Offline money manager: log a spend in seconds and keep a monthly budget.
+            </p>
+            <div class="actions rise rise-3">
+              <a class="btn btn-primary" href="https://github.com/halumz/halumz.github.io/releases/download/pursequill-v1.0.0-beta/pursequill-1.0.0-1-testads.apk" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+                Download test APK
+              </a>
+              <a class="btn btn-quiet" href="/apps/android/pursequill/privacy/">Privacy policy</a>
+            </div>
+            <p class="install-note rise rise-3">
+              Test version 1.0.0, 6.8 MB, with Google's test ads. Before you install the Google Play
+              version later, back up your data in the app and uninstall this one.
+            </p>
+            <ul class="facts rise rise-3" aria-label="At a glance">
+              <li>Free, with ads</li>
+              <li>Works offline</li>
+              <li>No account</li>
+              <li>Android 8.0 and up</li>
+              <li>7 languages</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="about-title">
+        <div class="wrap">
+          <h2 id="about-title">Jot it down. See where it went.</h2>
+          <div class="about">
+            <p>
+              Pursequill is a simple expense tracker that lives on your phone: log a spend in three taps from your home
+              screen, set a monthly budget, and see your month in clear charts.
+            </p>
+            <p class="muted">It does not move money, give financial advice or connect to any bank.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="shots-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="shots-title">A look inside</h2>
+        </div>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots, scroll sideways for more">
+            <li><img src="/apps/android/pursequill/screens/01-widgets.jpg" width="540" height="960" alt="Log a spend from your home screen" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/pursequill/screens/02-quick.jpg" width="540" height="960" alt="Three taps and it’s jotted down" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/pursequill/screens/03-home.jpg" width="540" height="960" alt="See what’s left this month" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/pursequill/screens/04-reports.jpg" width="540" height="960" alt="Know where your money went" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/pursequill/screens/05-report.jpg" width="540" height="960" alt="Your month on one page" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/pursequill/screens/06-plan.jpg" width="540" height="960" alt="Rent and bills add themselves" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/pursequill/screens/07-export.jpg" width="540" height="960" alt="Export to CSV, free" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/pursequill/screens/08-dark.jpg" width="540" height="960" alt="Private: it stays on your phone" loading="lazy" decoding="async" /></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="features-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="features-title">What it does</h2>
+          <ul class="features">
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+              <h3>Log a spend in seconds</h3>
+              <p>Tap a category on the home-screen widget, type the amount, tap Save. Undo is right there, and a second widget shows today’s spending and what’s left this month.</p>
+            </li>
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10"/><path d="M12 20V4"/><path d="M19 20v-7"/></svg></span>
+              <h3>Know where your money went</h3>
+              <p>Charts by category, by month and by day, spending per payment method, and a monthly report on one page.</p>
+            </li>
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 12h7"/></svg></span>
+              <h3>A budget that stays calm</h3>
+              <p>One monthly budget with a daily figure for the rest of the month, a quiet note at 80 % and 100 %, and a month that can start on your payday.</p>
+            </li>
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M3 11V9a2 2 0 0 1 2-2h16"/><path d="M7 21l-4-4 4-4"/><path d="M21 13v2a2 2 0 0 1-2 2H3"/></svg></span>
+              <h3>Recurring entries</h3>
+              <p>Rent, a phone plan, a monthly ticket: add them once and they post themselves on their dates.</p>
+            </li>
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+              <h3>Private and offline</h3>
+              <p>No account, no bank link, no SMS reading and no cloud. Export to CSV and back up to a file, free.</p>
+            </li>
+          </ul>
+          <p class="note">
+            Free with ads. Where available, one payment of Go Ad-Free + Pro removes ads and adds a budget per category,
+            a PDF monthly report, your own category icons and colours, and a PIN lock.
+          </p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="help-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="help-title">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="/apps/android/pursequill/privacy/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
+                <div><strong>Privacy policy</strong><span>Your entries, files, ads and your choices. In 7 languages.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Pursequill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="https://github.com/halumz/halumz.github.io/releases/download/pursequill-v1.0.0-beta/pursequill-1.0.0-1-testads.apk" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+                <div><strong>Test APK</strong><span>Download version 1.0.0 (6.8 MB) to try it early.</span></div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 Mashuk Sadman</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="/apps/android/pursequill/privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Pursequill">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
