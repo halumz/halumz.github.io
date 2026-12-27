@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tagpot: Split Trip Costs for Android</title>
+    <meta name="description" content="Split trip costs on one phone and see who pays whom, in the fewest payments." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/tagpot/" />
+    <link rel="icon" type="image/png" href="/apps/android/tagpot/icon.png" />
+    <meta name="theme-color" content="#f0e8dc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#061521" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/tagpot/" />
+    <meta property="og:title" content="Tagpot: Split Trip Costs" />
+    <meta property="og:description" content="Split trip costs on one phone and see who pays whom, in the fewest payments." />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/tagpot/feature.png" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      /* Tagpot: sand concourse, sky blue, marigold coins; night flight (apps/tagpot/design) */
+      @font-face { font-family: 'Sora'; font-weight: 600; font-display: swap; src: url('/apps/android/tagpot/fonts/sora_semibold.ttf') format('truetype'); }
+      @font-face { font-family: 'Hanken Grotesk'; font-weight: 400; font-display: swap; src: url('/apps/android/tagpot/fonts/hanken_grotesk_regular.ttf') format('truetype'); }
+      @font-face { font-family: 'Hanken Grotesk'; font-weight: 600 700; font-display: swap; src: url('/apps/android/tagpot/fonts/hanken_grotesk_semibold.ttf') format('truetype'); }
+      :root {
+        --bg: #f0e8dc; --surface: #ffffff; --surface-2: #e7e0d5; --ink: #14232f; --muted: #46525c;
+        --line: #cdc3b4; --accent: #0067ae; --on-accent: #ffffff; --accent-soft: #cfe6f7;
+        --on-accent-soft: #003352; --link: #005a99; --glow: rgba(20, 35, 47, 0.18);
+        --font-display: 'Sora', system-ui, 'Noto Sans', sans-serif;
+        --font-body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans JP',
+          'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #061521; --surface: #182632; --surface-2: #202f3a; --ink: #e2eaf0; --muted: #a9b8c4;
+          --line: #2a3b49; --accent: #3cacdd; --on-accent: #002a3e; --accent-soft: #0b4a6e;
+          --on-accent-soft: #cde9fa; --link: #6fc3ea; --glow: rgba(0, 0, 0, 0.5);
+        }
+      }
+      .trip { padding: var(--s-12) 0; }
+      .trip .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--s-12); align-items: center; }
+      .brand { display: flex; align-items: center; gap: var(--s-4); }
+      .brand img { width: 72px; height: 72px; border-radius: 18px; }
+      .brand h1 { margin: 0; font-family: var(--font-display); font-size: var(--t-3xl); letter-spacing: -0.02em; }
+      .lead { margin: var(--s-6) 0 0; font-family: var(--font-display); font-size: var(--t-2xl); line-height: 1.3; text-wrap: balance; }
+      .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+      .facts { margin-top: var(--s-5); }
+      /* The share card of the invented trip in the screenshots, hung like a luggage tag. */
+      .paycard { position: relative; margin: 0; padding: var(--s-10) var(--s-6) var(--s-6); background: var(--surface); border: 1px solid var(--line);
+        border-radius: 48px 48px var(--r-lg) var(--r-lg); box-shadow: 0 32px 64px -40px var(--glow); }
+      .paycard::before { content: ''; position: absolute; top: var(--s-4); left: calc(50% - 8px); width: 16px; height: 16px; border-radius: 50%;
+        background: var(--bg); border: 2px solid var(--line); }
+      .paycard h2 { margin: 0; font-family: var(--font-display); font-size: var(--t-xl); }
+      .paycard p { margin: var(--s-1) 0 0; color: var(--muted); font-size: var(--t-sm); }
+      .paycard ul { margin: var(--s-4) 0; padding: 0; list-style: none; }
+      .paycard li { display: flex; align-items: center; gap: var(--s-2); min-height: 48px; border-bottom: 1px solid var(--line); }
+      .paycard li strong { margin-left: auto; font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+      .tag { display: inline-grid; place-items: end center; width: 24px; height: 30px; padding-bottom: 4px; border-radius: 12px 12px 6px 6px;
+        color: #10202b; font-size: var(--t-xs); font-weight: 700; line-height: 1; flex: none; }
+      .m { background: #f7aa97; } .s { background: #92d6a2; } .n { background: #f0d27a; } .i { background: #c5aef5; } .l { background: #8dcbf2; }
+      .route { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); margin: 0; padding: 0; list-style: none; counter-reset: stop; }
+      .route li { padding: var(--s-6); background: var(--surface); border-radius: 32px 32px var(--r-md) var(--r-md); border: 1px solid var(--line); counter-increment: stop; }
+      .route li::before { content: counter(stop); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+        background: #ffb52e; color: #3a2300; font-family: var(--font-display); font-weight: 600; }
+      .route h3, .rows h3 { margin: var(--s-3) 0 var(--s-2); font-size: var(--t-lg); }
+      .route p, .rows p { margin: 0; color: var(--muted); }
+      .rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-12); margin: 0; padding: 0; list-style: none; }
+      .rows li { padding: var(--s-3) 0 var(--s-5); border-top: 2px solid var(--line); }
+      .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+      .plans div { padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); }
+      .plans div + div { background: var(--accent-soft); color: var(--on-accent-soft); border-color: transparent; }
+      .plans h3 { margin: 0 0 var(--s-3); font-size: var(--t-lg); }
+      .plans ul { margin: 0; padding-left: var(--s-5); }
+      @media (max-width: 800px) {
+        .trip .wrap, .route, .rows, .plans { grid-template-columns: minmax(0, 1fr); }
+        .actions :is(.btn, .soon) { flex: 1 1 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Tagpot</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="trip">
+        <div class="wrap">
+          <div>
+            <div class="brand rise">
+              <img src="/apps/android/tagpot/icon.png" width="72" height="72" alt="Tagpot icon" />
+              <h1>Tagpot</h1>
+            </div>
+            <p class="lead rise rise-2">Split trip costs on one phone and see who pays whom, in the fewest payments.</p>
+            <div class="actions rise rise-3">
+              <span class="soon">Coming soon</span>
+              <a class="btn btn-quiet" href="/apps/android/tagpot/privacy/">Privacy policy</a>
+            </div>
+            <ul class="facts rise rise-3" aria-label="At a glance">
+              <li>Free, with ads</li>
+              <li>Works offline</li>
+              <li>No account</li>
+              <li>Android 8.0 and up</li>
+              <li>7 languages</li>
+            </ul>
+          </div>
+          <figure class="paycard rise rise-2" aria-label="An example card for an invented trip">
+            <h2>Lake weekend</h2>
+            <p>Who pays whom</p>
+            <ul>
+              <li><span class="tag s" aria-hidden="true">S</span><span>Sam pays Maya</span><span class="tag m" aria-hidden="true">M</span><strong>$93.60</strong></li>
+              <li><span class="tag n" aria-hidden="true">N</span><span>Nora pays Maya</span><span class="tag m" aria-hidden="true">M</span><strong>$87.60</strong></li>
+              <li><span class="tag i" aria-hidden="true">I</span><span>Iris pays Maya</span><span class="tag m" aria-hidden="true">M</span><strong>$61.60</strong></li>
+              <li><span class="tag l" aria-hidden="true">L</span><span>Leo pays Maya</span><span class="tag m" aria-hidden="true">M</span><strong>$25.60</strong></li>
+            </ul>
+            <p>Trip total $758.00 · 5 people</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="how-title">
+        <div class="wrap">
+          <h2 id="how-title">From first bill to settled</h2>
+          <ol class="route">
+            <li><h3>Start a trip</h3><p>Name it, add the dates, pick its currency and type in everyone’s name. Nobody else needs the app, an account or an invite.</p></li>
+            <li><h3>Log shared expenses</h3><p>Say who paid and who it was for. Split equally, by shares or by exact amounts; every split adds up to the last cent.</p></li>
+            <li><h3>Settle</h3><p>Get the fewest payments that settle the whole trip, share the “Who pays whom” card in your group chat and mark each payment as paid.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="shots-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="shots-title">A look inside</h2>
+        </div>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots, scroll sideways for more">
+            <li><img src="/apps/android/tagpot/screens/01-card.jpg" width="540" height="960" alt="One card says who pays whom" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/tagpot/screens/02-settle.jpg" width="540" height="960" alt="The fewest payments to settle up" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/tagpot/screens/03-shares.jpg" width="540" height="960" alt="Split by shares: 2 for a couple" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/tagpot/screens/04-expenses.jpg" width="540" height="960" alt="Keep every shared expense" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/tagpot/screens/05-balances.jpg" width="540" height="960" alt="See who paid and who owes" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/tagpot/screens/06-trips.jpg" width="540" height="960" alt="All your trips on one phone" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/tagpot/screens/07-new-trip.jpg" width="540" height="960" alt="Nobody else needs the app" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/tagpot/screens/08-all-settled.jpg" width="540" height="960" alt="All settled, to the last cent" loading="lazy" decoding="async" /></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="features-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="features-title">What it does</h2>
+          <ul class="rows">
+            <li><h3>One bill, several payers</h3><p>One person paid, or several paid one bill. It was for everyone, or only the people you pick.</p></li>
+            <li><h3>Shares for couples and singles</h3><p>2 for a couple, 1 for each single traveller. Tagpot shows who gets a leftover cent, and tells you when exact amounts don’t add up.</p></li>
+            <li><h3>Who owes, who gets back</h3><p>What each person paid, their share, and what they get back or owe. Add a category, a date and a note to any expense.</p></li>
+            <li><h3>A card or plain text</h3><p>Share the payments as a picture or as text. Tagpot only tells you who pays whom; it never moves money or opens a payment app.</p></li>
+            <li><h3>On your phone, offline</h3><p>Your trips stay on your phone. There is no account and no cloud.</p></li>
+            <li><h3>Backup to a file</h3><p>Save everything to a file and move it to a new phone, free.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="plans-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="plans-title">Free, or ad-free with Pro</h2>
+          <div class="plans">
+            <div>
+              <h3>Free, with ads</h3>
+              <ul>
+                <li>Unlimited trips and people</li>
+                <li>All three ways to split, and several payers</li>
+                <li>Balances, settle-up plan, card and text sharing</li>
+                <li>One currency per trip</li>
+                <li>Backup to a file</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Go Ad-Free + Pro, one payment</h3>
+              <ul>
+                <li>No ads</li>
+                <li>Several currencies in one trip, with exchange rates you type</li>
+                <li>A PDF summary of each trip</li>
+              </ul>
+            </div>
+          </div>
+          <p class="note">Go Ad-Free + Pro is offered where Google Play sells it. Exchange rates are typed by you; Tagpot downloads none.</p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="help-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="help-title">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="/apps/android/tagpot/privacy/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
+                <div><strong>Privacy policy</strong><span>Your trips, sharing, ads and your choices. In 7 languages.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Tagpot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="/apps/android/tagpot/privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Tagpot">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
