@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nibmark: Invoice Maker</title>
+    <meta name="description" content="Invoice and estimate maker for your phone, with your logo and GST, VAT or sales tax lines. PDF, offline, no account." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/nibmark/" />
+    <link rel="icon" href="icon.png" />
+    <meta name="theme-color" content="#d3d6e2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#13191e" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Nibmark: Invoice Maker" />
+    <meta property="og:description" content="Invoice and estimate maker for your phone, with your logo and GST, VAT or sales tax lines. PDF, offline, no account." />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/nibmark/" />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/nibmark/feature.png" />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      @font-face {
+        font-family: 'Nib Display';
+        src: url('fonts/newsreader_display_semibold.ttf') format('truetype');
+        font-weight: 600;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Nib Text';
+        src: url('fonts/public_sans_regular.ttf') format('truetype');
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Nib Text';
+        src: url('fonts/public_sans_semibold.ttf') format('truetype');
+        font-weight: 600 700;
+        font-display: swap;
+      }
+      :root {
+        --bg: #d3d6e2;
+        --surface: #ffffff;
+        --surface-2: #eef0f5;
+        --ink: #161a24;
+        --muted: #3d4351;
+        --line: #b9becb;
+        --accent: #0a1f66;
+        --on-accent: #ffffff;
+        --accent-soft: #dce2fa;
+        --on-accent-soft: #0a1a52;
+        --link: #0a1f66;
+        --rule: #0a1f66;
+        --glow: rgba(10, 31, 102, 0.22);
+        --font-display: 'Nib Display', Georgia, 'Noto Serif JP', 'Noto Serif KR', 'Noto Serif Devanagari', serif;
+        --font-body: 'Nib Text', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #13191e;
+          --surface: #1c252d;
+          --surface-2: #26313a;
+          --ink: #e2e6eb;
+          --muted: #b7c3d1;
+          --line: #3a4752;
+          --accent: #7899b0;
+          --on-accent: #06202f;
+          --accent-soft: #162c3a;
+          --on-accent-soft: #d3e6f4;
+          --link: #a9c8de;
+          --rule: #7899b0;
+          --glow: rgba(0, 0, 0, 0.5);
+        }
+      }
+      .page { max-width: 56rem; margin: 0 auto; padding: 0 var(--s-4); }
+      /* A sheet of bond paper on the desk. */
+      .sheet {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        box-shadow: 0 24px 48px -28px var(--glow), 0 2px 6px -2px var(--glow);
+        margin: var(--s-8) 0;
+        padding: var(--s-10) var(--s-10) var(--s-8);
+      }
+      .letterhead { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-5); }
+      .letterhead img { width: 88px; height: 88px; border-radius: 20px; }
+      .letterhead h1 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--t-3xl); line-height: 1.1; }
+      .letterhead .kind { margin: var(--s-1) 0 0; color: var(--muted); }
+      /* The letterhead double rule: thick over thin. */
+      .rule { height: 8px; border-top: 4px solid var(--rule); border-bottom: 1px solid var(--rule); margin: var(--s-5) 0 var(--s-6); }
+      .tagline { margin: 0; max-width: 34rem; font-family: var(--font-display); font-weight: 600; font-size: var(--t-2xl); line-height: 1.3; }
+      .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+      .actions .btn, .actions .soon { border-radius: 6px; }
+      .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); column-gap: var(--s-8); margin: var(--s-8) 0 0; padding: 0; list-style: none; }
+      .facts li { display: flex; padding: var(--s-2) 0; border-bottom: 1px solid var(--line); }
+      .sheet h2, .desk-title { margin: 0 0 var(--s-2); font-family: var(--font-display); font-weight: 600; font-size: var(--t-2xl); }
+      .sheet h2 + .rule { margin: 0 0 var(--s-5); }
+      .sheet p { max-width: 40rem; }
+      .lines { margin: 0; }
+      .lines div { display: grid; grid-template-columns: 13rem 1fr; gap: var(--s-1) var(--s-6); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+      .lines div:last-child { border-bottom: 0; }
+      .lines dt { font-weight: 700; color: var(--accent); }
+      @media (prefers-color-scheme: dark) { .lines dt { color: var(--link); } }
+      .lines dd { margin: 0; }
+      .desk-title { text-align: center; padding: 0 var(--s-5); }
+      .shots-frame { margin-top: var(--s-4); }
+      .shots img { border-radius: 4px; }
+      .link-card { border-radius: 6px; }
+      @media (max-width: 640px) {
+        .page { padding: 0 var(--s-3); }
+        .sheet { padding: var(--s-6) var(--s-5); margin: var(--s-4) 0; }
+        .letterhead img { width: 72px; height: 72px; }
+        .lines div { grid-template-columns: 1fr; }
+        .actions .btn, .actions .soon { flex: 1 1 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Nibmark</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <div class="page">
+        <section class="sheet hero-sheet" aria-labelledby="name">
+          <div class="letterhead">
+            <img class="rise" src="icon.png" width="256" height="256" alt="" />
+            <div>
+              <h1 id="name">Nibmark</h1>
+              <p class="kind">Invoice and estimate maker for Android</p>
+            </div>
+          </div>
+          <div class="rule" aria-hidden="true"></div>
+          <p class="tagline">A proper invoice in a couple of minutes, with a letterhead that looks the part.</p>
+          <div class="actions">
+            <span class="soon">Coming soon</span>
+            <a class="btn btn-quiet" href="privacy/">Privacy policy</a>
+          </div>
+          <ul class="facts">
+            <li>Free, with ads</li>
+            <li>Works offline</li>
+            <li>No account</li>
+            <li>Android 8.0 and up</li>
+            <li>7 languages</li>
+          </ul>
+        </section>
+        <section class="sheet" aria-labelledby="about">
+          <h2 id="about">About</h2>
+          <div class="rule" aria-hidden="true"></div>
+          <p>Nibmark is an invoice maker for your phone: make an invoice or estimate with your logo and the tax lines your country uses, then share it as a PDF. No account, no subscription, and your business details stay on your phone.</p>
+          <p class="muted">Made for freelancers, trades, tutors and shops. Available in English, Japanese, Korean, Hindi, Spanish, Portuguese and French.</p>
+        </section>
+      </div>
+      <section aria-labelledby="look">
+        <h2 class="desk-title" id="look">A look inside</h2>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots">
+            <li><img src="screens/01-letterhead.jpg" width="540" height="960" loading="lazy" alt="A letterhead that looks the part" /></li>
+            <li><img src="screens/02-editor.jpg" width="540" height="960" loading="lazy" alt="Tax added up as you type" /></li>
+            <li><img src="screens/03-templates.jpg" width="540" height="960" loading="lazy" alt="Pick a template and an ink" /></li>
+            <li><img src="screens/04-home.jpg" width="540" height="960" loading="lazy" alt="See what's paid and what's overdue" /></li>
+            <li><img src="screens/05-paid.jpg" width="540" height="960" loading="lazy" alt="Stamp it paid" /></li>
+            <li><img src="screens/06-country.jpg" width="540" height="960" loading="lazy" alt="Set up for where you do business" /></li>
+            <li><img src="screens/07-estimate.jpg" width="540" height="960" loading="lazy" alt="Turn an estimate into an invoice" /></li>
+            <li><img src="screens/08-items.jpg" width="540" height="960" loading="lazy" alt="Save what you sell, pick it next time" /></li>
+          </ul>
+        </div>
+      </section>
+      <div class="page">
+        <section class="sheet" aria-labelledby="does">
+          <h2 id="does">What it does</h2>
+          <div class="rule" aria-hidden="true"></div>
+          <dl class="lines">
+            <div><dt>Letterhead</dt><dd>10 invoice templates with 8 ink colours, your logo and, if you like, your signature. PDFs on A4 or Letter paper.</dd></div>
+            <div><dt>India</dt><dd>GST invoices with CGST and SGST or IGST, HSN/SAC codes, place of supply, reverse charge and export lines, a bill of supply for the composition scheme, round off, amount in words and lakh and crore grouping. Add a UPI QR code so clients can pay from their own app; Nibmark only draws the code.</dd></div>
+            <div><dt>Japan</dt><dd>A field for your invoice registration number (T and 13 digits), tax per rate, and reduced-rate items marked.</dd></div>
+            <div><dt>Canada, US and VAT</dt><dd>GST/HST, PST and QST by province in Canada; US sales tax, or VAT anywhere else, with the rates you set.</dd></div>
+            <div><dt>Quote to paid</dt><dd>Send an estimate or quotation and turn it into an invoice in one tap. Numbers run in order with your own pattern. Record full or part payments and see what is unpaid or overdue; settled invoices get a round paid stamp.</dd></div>
+            <div><dt>Clients and items</dt><dd>Save them once for the next invoice. Each client can have their own currency and invoice language. Nibmark never converts currencies.</dd></div>
+            <div><dt>Your files</dt><dd>Share the PDF with any app or save it. Back up everything to a file and move to a new phone, free.</dd></div>
+          </dl>
+          <p class="note">The free version has ads, 4 templates, unlimited invoices and a small &ldquo;Made with Nibmark&rdquo; line on documents. Where it is offered, one payment of Go Ad-Free + Pro removes the ads and that line and unlocks all 10 templates.</p>
+          <p class="note">Nibmark makes PDF invoices. It does not create government e-invoices (such as India's IRN), file tax returns or take payments, and it does not decide which tax applies to you. If unsure, ask your accountant or tax office.</p>
+        </section>
+        <section class="sheet" aria-labelledby="help">
+          <h2 id="help">Help and privacy</h2>
+          <div class="rule" aria-hidden="true"></div>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="privacy/">
+                <div><strong>Privacy policy</strong><span>What stays on your phone, and what the ads collect.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Nibmark">
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>&copy; 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Nibmark">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
