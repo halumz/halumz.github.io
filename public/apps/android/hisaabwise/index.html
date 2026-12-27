@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hisaabwise: EMI SIP Calculator for Android</title>
+    <meta
+      name="description"
+      content="EMI, SIP, FD, RD and GST calculators. Compare two options with clear charts."
+    />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/hisaabwise/" />
+    <link rel="icon" type="image/png" href="/apps/android/hisaabwise/icon.png" />
+    <meta name="theme-color" content="#fce7dc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1f1410" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/hisaabwise/" />
+    <meta property="og:title" content="Hisaabwise: EMI SIP Calculator" />
+    <meta
+      property="og:description"
+      content="EMI, SIP, FD, RD and GST calculators. Compare two options with clear charts."
+    />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/hisaabwise/feature.png" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      @font-face { font-family: 'Baloo 2'; src: url('/apps/android/hisaabwise/fonts/baloo-2.woff') format('woff'); font-weight: 400 800; font-display: swap; }
+      @font-face { font-family: 'Anek Latin'; src: url('/apps/android/hisaabwise/fonts/anek-latin.woff') format('woff'); font-weight: 100 800; font-display: swap; }
+      :root {
+        --bg: #fce7dc; --surface: #ffffff; --surface-2: #f1dcd1; --ink: #2b1a14; --muted: #5c463d;
+        --line: #d8bfb4; --accent: #b92f00; --on-accent: #ffffff; --accent-soft: #ffdacb;
+        --on-accent-soft: #6a1c00; --link: #b92f00; --glow: rgba(185, 47, 0, 0.18);
+        --cloth: #b92f00; --on-cloth: #ffffff; --tie: #ffc94d; --b: #3943aa;
+        --font-display: 'Baloo 2', 'Noto Sans Devanagari', 'Noto Sans JP', 'Noto Sans KR', system-ui, sans-serif;
+        --font-body: 'Anek Latin', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1f1410; --surface: #2a1e1a; --surface-2: #413530; --ink: #f4e1d9; --muted: #d9c1b7;
+          --line: #54413a; --accent: #ff865c; --on-accent: #4d1300; --accent-soft: #7e2400;
+          --on-accent-soft: #ffdbcd; --link: #ff865c; --glow: rgba(0, 0, 0, 0.5);
+          --cloth: #7e2400; --on-cloth: #ffffff; --b: #aeb6ff;
+        }
+      }
+      .cover { background: var(--cloth); color: var(--on-cloth); border-bottom: 8px solid var(--tie); padding: var(--s-12) 0; }
+      .cover .wrap { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); max-width: var(--page); }
+      .cover img { width: 112px; height: 112px; border-radius: 28px; }
+      .cover h1 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--t-3xl); line-height: 1.15; }
+      .cover p { margin: 0; max-width: 34rem; font-size: var(--t-xl); line-height: 1.4; }
+      .cover .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-2); }
+      .cover .soon { color: var(--on-cloth); border-color: var(--on-cloth); }
+      .cover .facts { color: var(--on-cloth); margin: 0; }
+      .cover :focus-visible { outline-color: var(--tie); }
+      .sheet { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; max-width: var(--measure); }
+      .sheet table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+      .sheet th, .sheet td { padding: var(--s-3) var(--s-2); border-bottom: 1px solid var(--line); text-align: right; font-size: var(--t-sm); }
+      .sheet th:first-child { text-align: left; padding-left: var(--s-4); border-right: 3px double var(--accent); font-weight: 500; }
+      .sheet thead th { font-family: var(--font-display); font-size: var(--t-md); font-weight: 700; }
+      .sheet td:last-child, .sheet thead th:last-child { padding-right: var(--s-4); }
+      .sheet .a { color: var(--accent); } .sheet .b { color: var(--b); }
+      .sheet p { margin: 0; padding: var(--s-3) var(--s-4); font-size: var(--t-sm); color: var(--muted); }
+      .ledger { margin: 0; padding: 0; list-style: none; max-width: var(--measure); border-top: 2px solid var(--ink); }
+      .ledger li { padding: var(--s-5) 0; border-bottom: 1px solid var(--line); }
+      .ledger h3 { margin: 0 0 var(--s-1); font-family: var(--font-display); font-weight: 700; font-size: var(--t-xl); }
+      .ledger p { margin: 0; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Hisaabwise</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="cover">
+        <div class="wrap">
+          <img class="icon rise" src="/apps/android/hisaabwise/icon.png" width="112" height="112" alt="Hisaabwise icon" />
+          <h1 class="rise rise-2">Hisaabwise</h1>
+          <p class="tagline rise rise-2">EMI, SIP, FD, RD and GST calculators. Compare two options with clear charts.</p>
+          <div class="actions rise rise-3">
+            <span class="soon">Coming soon</span>
+            <a class="btn btn-quiet" href="/apps/android/hisaabwise/privacy/">Privacy policy</a>
+          </div>
+          <ul class="facts rise rise-3" aria-label="At a glance">
+            <li>Free, with ads</li>
+            <li>Works offline</li>
+            <li>No account</li>
+            <li>Android 8.0 and up</li>
+            <li>7 languages</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="about-title">
+        <div class="wrap">
+          <h2 id="about-title">See the difference before you decide.</h2>
+          <div class="about">
+            <p>
+              Hisaabwise puts six money calculators in one calm, offline app: loan EMI, SIP, lump sum, FD, RD and GST.
+              Change a number and the result updates at once, in lakh and crore you can read at a glance.
+            </p>
+            <p class="muted">It does not lend, recommend any fund, bank or loan, or connect to any lender.</p>
+          </div>
+          <div class="sheet">
+            <table>
+              <caption class="visually-hidden">The same loan at two interest rates</caption>
+              <thead>
+                <tr><th scope="col">₹10 lakh<br />20 years</th><th scope="col" class="a">A: 8.5%</th><th scope="col" class="b">B: 9%</th><th scope="col">Difference</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Monthly EMI</th><td>₹8,678</td><td>₹8,997</td><td>+₹319</td></tr>
+                <tr><th scope="row">Total interest</th><td>₹10,82,777</td><td>₹11,59,342</td><td>+₹76,565</td></tr>
+                <tr><th scope="row">Total paid</th><td>₹20,82,777</td><td>₹21,59,342</td><td>+₹76,565</td></tr>
+              </tbody>
+            </table>
+            <p>An example. For illustration only; actual returns vary; not financial advice.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="shots-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="shots-title">A look inside</h2>
+        </div>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots, scroll sideways for more">
+            <li><img src="/apps/android/hisaabwise/screens/01-compare.jpg" width="540" height="960" alt="See the difference before you decide" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/hisaabwise/screens/02-emi.jpg" width="540" height="960" alt="Your EMI, interest and total paid" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/hisaabwise/screens/03-gst.jpg" width="540" height="960" alt="Add or remove GST in seconds" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/hisaabwise/screens/04-sip.jpg" width="540" height="960" alt="Watch a monthly SIP grow" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/hisaabwise/screens/05-prepay.jpg" width="540" height="960" alt="See what a prepayment saves" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/hisaabwise/screens/06-home.jpg" width="540" height="960" alt="Six calculators, one calm app" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/hisaabwise/screens/07-fd.jpg" width="540" height="960" alt="FD interest, date to date" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/hisaabwise/screens/08-schedule.jpg" width="540" height="960" alt="Every year of the loan" loading="lazy" decoding="async" /></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="features-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="features-title">What it does</h2>
+          <ul class="ledger">
+            <li>
+              <h3>Loan EMI, with prepayment</h3>
+              <p>Monthly EMI, total interest and the full schedule by year or month. Add a one-time, monthly or yearly prepayment and see the interest saved, with a shorter tenure or a smaller EMI.</p>
+            </li>
+            <li>
+              <h3>SIP and step-up SIP</h3>
+              <p>The estimated value of a monthly investment at the rate you choose, with an optional yearly step-up and cap.</p>
+            </li>
+            <li>
+              <h3>Lump sum, FD and RD</h3>
+              <p>Yearly compounding for a lump sum; quarterly and other options for a fixed deposit; monthly deposits for an RD.</p>
+            </li>
+            <li>
+              <h3>GST, both ways</h3>
+              <p>Add GST to a price or remove it from a total, with current and older rates and the CGST and SGST or IGST split.</p>
+            </li>
+            <li>
+              <h3>Compare two options</h3>
+              <p>Put a second rate, tenure, prepayment or step-up next to the first. One chart and one sentence show the difference in rupees.</p>
+            </li>
+            <li>
+              <h3>Private and offline</h3>
+              <p>No account and no bank links. What you type stays on your phone, and you can back it up to a file for free.</p>
+            </li>
+          </ul>
+          <p class="note">
+            Free with ads. Where available, one payment of Go Ad-Free + Pro removes the ads and lets you save your
+            scenarios and comparisons.
+          </p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="help-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="help-title">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="/apps/android/hisaabwise/privacy/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
+                <div><strong>Privacy policy</strong><span>What stays on your phone, ads and your choices. In 7 languages.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Hisaabwise">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="/apps/android/hisaabwise/privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Hisaabwise">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
