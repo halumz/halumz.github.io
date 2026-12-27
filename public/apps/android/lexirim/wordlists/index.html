@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lexirim word lists and licences</title>
+    <meta name="description" content="The word lists used by Lexirim in plain text, how they were changed and their licences." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/lexirim/wordlists/" />
+    <link rel="icon" type="image/png" href="/apps/android/lexirim/icon.png" />
+    <meta name="theme-color" content="#ededcf" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#25241e" media="(prefers-color-scheme: dark)" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      @font-face { font-family: 'Cinzel'; src: url('/apps/android/lexirim/fonts/cinzel.ttf') format('truetype'); font-weight: 400 900; font-display: swap; }
+      @font-face { font-family: 'Mulish'; src: url('/apps/android/lexirim/fonts/mulish.ttf') format('truetype'); font-weight: 200 1000; font-display: swap; }
+      :root {
+        --bg: #ededcf; --surface: #fcfcf8; --surface-2: #e3e3c6; --ink: #1c1c22; --muted: #45464f;
+        --line: #c7c6b0; --accent: #596690; --on-accent: #ffffff; --accent-soft: #dce0f4;
+        --on-accent-soft: #19204a; --link: #404b76; --glow: rgba(30, 36, 70, 0.2);
+        --brass: #8a7800; --brass-hi: #e6d877; --plate: #fcfcf8; --plate-ink: #1c1c22;
+        --font-display: 'Cinzel', 'Noto Serif Devanagari', 'Noto Serif JP', 'Noto Serif KR', Georgia, serif;
+        --font-body: 'Mulish', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #25241e; --surface: #33322b; --surface-2: #42413a; --ink: #e8e5d8; --muted: #c6c3b5;
+          --line: #55534a; --accent: #b8a814; --on-accent: #222000; --accent-soft: #4a4400;
+          --on-accent-soft: #f4e68c; --link: #d8c82a; --glow: rgba(0, 0, 0, 0.45);
+          --brass: #8a7800; --brass-hi: #d8c82a; --plate: #f4f1de; --plate-ink: #1c1c22;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><a href="/apps/android/lexirim/">Lexirim</a></li>
+            <li><span aria-current="page">Word lists</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="doc">
+      <h1>Lexirim word lists</h1>
+      <p>
+        These are the word lists inside Lexirim: Word Wheel Crossword, as plain text. They are built from openly
+        licensed dictionaries and frequency lists and are offered here under the same licences.
+        All notices are in <a href="/apps/android/lexirim/wordlists/LICENSES.md">LICENSES.md</a>.
+      </p>
+      <h2>How they were changed</h2>
+      <ul>
+        <li>Only single lower-case words of 3 to 7 letters were kept, and words were grouped without their accents (Spanish keeps Ñ).</li>
+        <li>Common words became grid words and the rest bonus words. Frequencies were replaced by their order.</li>
+        <li>Offensive and vulgar words were removed, with their plurals and other forms. Sensitive words are kept out of the grids.</li>
+        <li>In Spanish, Portuguese and French, names, words that are much commoner in English and words a player would not know are bonus words only.</li>
+        <li>Offensive words were found with, among others, the List of Dirty, Naughty, Obscene, and Otherwise Bad Words by Shutterstock, Inc. and contributors (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), which is not part of the lists.</li>
+      </ul>
+      <p>Each line holds the plain spelling a grid uses, then, where it differs, up to three proper spellings.</p>
+        <h2>English</h2>
+        <p>Source: English Speller Database (ESDB, formerly SCOWL v2) and the 12dicts lists by Alan Beale. Licence of the lists: Their own permissive notices, in full in LICENSES.md.</p>
+        <ul>
+          <li><a href="/apps/android/lexirim/wordlists/en-answers.txt">en-answers.txt</a>: grid words, 11,227</li>
+          <li><a href="/apps/android/lexirim/wordlists/en-bonus.txt">en-bonus.txt</a>: bonus words, 30,550</li>
+        </ul>
+        <h2>Spanish</h2>
+        <p>Source: RLA-ES dictionaries, with FrequencyWords for how common a word is. Licence of the lists: Mozilla Public License 2.0 and CC BY-SA 4.0.</p>
+        <ul>
+          <li><a href="/apps/android/lexirim/wordlists/es-answers.txt">es-answers.txt</a>: grid words, 9,638</li>
+          <li><a href="/apps/android/lexirim/wordlists/es-bonus.txt">es-bonus.txt</a>: bonus words, 35,602</li>
+        </ul>
+        <h2>Portuguese (Brazil)</h2>
+        <p>Source: VERO dictionary, with FrequencyWords for how common a word is. Licence of the lists: Mozilla Public License 1.1 or later and CC BY-SA 4.0.</p>
+        <ul>
+          <li><a href="/apps/android/lexirim/wordlists/pt-answers.txt">pt-answers.txt</a>: grid words, 9,549</li>
+          <li><a href="/apps/android/lexirim/wordlists/pt-bonus.txt">pt-bonus.txt</a>: bonus words, 41,899</li>
+        </ul>
+        <h2>French</h2>
+        <p>Source: Grammalecte dictionaries, with FrequencyWords for how common a word is. Licence of the lists: Mozilla Public License 2.0 and CC BY-SA 4.0.</p>
+        <ul>
+          <li><a href="/apps/android/lexirim/wordlists/fr-answers.txt">fr-answers.txt</a>: grid words, 8,824</li>
+          <li><a href="/apps/android/lexirim/wordlists/fr-bonus.txt">fr-bonus.txt</a>: bonus words, 26,214</li>
+        </ul>
+      <h2>A word that should not be there?</h2>
+      <p>Write to <a href="mailto:mashuksadman@gmail.com?subject=Lexirim">mashuksadman@gmail.com</a> and we will look at it.</p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/lexirim/">Lexirim</a>
+          <a href="/apps/android/">All apps</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
