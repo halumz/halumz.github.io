@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Threadhour: Focus Timer for Android</title>
+    <meta name="description" content="A calm focus timer: every minute of focus weaves a row of your weekly cloth." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/threadhour/" />
+    <link rel="icon" type="image/png" href="/apps/android/threadhour/icon.png" />
+    <meta name="theme-color" content="#eee1de" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#211314" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/threadhour/" />
+    <meta property="og:title" content="Threadhour: Focus Timer for Android" />
+    <meta property="og:description" content="A calm focus timer: every minute of focus weaves a row of your weekly cloth." />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/threadhour/feature.png" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      @font-face { font-family: 'Rubik'; src: url('/apps/android/threadhour/fonts/rubik-regular.ttf') format('truetype'); font-weight: 400 500; font-display: swap; }
+      @font-face { font-family: 'Rubik'; src: url('/apps/android/threadhour/fonts/rubik-semibold.ttf') format('truetype'); font-weight: 600 800; font-display: swap; }
+      @font-face { font-family: 'Young Serif'; src: url('/apps/android/threadhour/fonts/young-serif.ttf') format('truetype'); font-display: swap; }
+      :root {
+        --bg: #eee1de; --surface: #f7f1ef; --surface-2: #e5d8d5; --ink: #2b1b1b; --muted: #5a4644;
+        --line: #d2bfbb; --accent: #c8104a; --on-accent: #ffffff; --accent-soft: #ffd6e2;
+        --on-accent-soft: #3f0017; --link: #9d0c3a; --glow: rgba(63, 0, 23, 0.16); --rod: #7a4a34; --warp: #e4dccc;
+        --font-display: 'Young Serif', 'Noto Serif JP', 'Noto Serif KR', 'Noto Serif Devanagari', Georgia, serif;
+        --font-body: 'Rubik', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #211314; --surface: #302122; --surface-2: #3f3131; --ink: #f2e2df; --muted: #d6c0bc;
+          --line: #55403f; --accent: #ff5c8d; --on-accent: #4d0021; --accent-soft: #8a0b3a;
+          --on-accent-soft: #ffd9df; --link: #ffb1c3; --glow: rgba(0, 0, 0, 0.5); --rod: #a9785f;
+        }
+      }
+      .loom-head { text-align: center; padding-top: var(--s-10); }
+      .loom-head .icon { width: 72px; height: 72px; border-radius: 18px; margin: 0 auto; }
+      .loom-head h1 { margin: var(--s-4) 0 var(--s-2); font-family: var(--font-display); font-weight: 400; font-size: var(--t-3xl); }
+      .loom-head .tagline { margin: 0 auto; max-width: 34rem; font-size: var(--t-xl); line-height: 1.4; color: var(--muted); }
+      .loom-head .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin-top: var(--s-6); }
+      .loom-head .facts { justify-content: center; }
+      .btn, .soon { border-radius: var(--r-sm); }
+      .hanging { display: block; width: 100%; max-width: 44rem; height: auto; margin: var(--s-10) auto 0; }
+      .block h2 { font-family: var(--font-display); font-weight: 400; }
+      .thread { max-width: var(--measure); margin: 0; padding: 0 0 0 var(--s-8); list-style: none; border-left: 3px solid var(--accent); }
+      .thread li { position: relative; padding: 0 0 var(--s-8); }
+      .thread li:last-child { padding-bottom: 0; }
+      .thread li::before { content: ''; position: absolute; left: calc(-1 * var(--s-8) - 10px); top: 5px; width: 17px; height: 17px; background: var(--accent); box-shadow: 0 0 0 4px var(--bg); border-radius: 3px; transform: rotate(45deg) scale(.8); }
+      .thread h3 { margin: 0 0 var(--s-1); font-family: var(--font-display); font-weight: 400; font-size: var(--t-xl); }
+      .thread p { margin: 0; color: var(--muted); }
+      .labels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: var(--s-4); margin: 0; }
+      .labels div { padding: var(--s-5); background: var(--surface); border: 1px dashed var(--line); border-radius: var(--r-sm); }
+      .labels dt { font-family: var(--font-display); font-size: var(--t-lg); }
+      .labels dd { margin: var(--s-2) 0 0; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs"><li><a class="home" href="/apps/android/">Apps</a></li><li><span aria-current="page">Threadhour</span></li></ol>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="wrap loom-head">
+        <img class="icon rise" src="/apps/android/threadhour/icon.png" width="72" height="72" alt="Threadhour icon" />
+        <h1 class="rise rise-2">Threadhour</h1>
+        <p class="tagline rise rise-2">A calm focus timer: every minute of focus weaves a row of your weekly cloth.</p>
+        <div class="actions rise rise-3">
+          <span class="soon">Coming soon</span>
+          <a class="btn btn-quiet" href="/apps/android/threadhour/privacy/">Privacy policy</a>
+        </div>
+        <ul class="facts rise rise-3" aria-label="At a glance">
+          <li>Free, with ads</li>
+          <li>Works offline</li>
+          <li>No account</li>
+          <li>Android 8.0 and up</li>
+          <li>7 languages</li>
+        </ul>
+        <svg class="hanging" viewBox="0 0 624 236" role="img" aria-label="A week of cloth: seven woven strips, one for each day, hanging from a rod"><defs><pattern id="y1c6f70" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" style="fill:var(--warp)"/><rect width="4" height="4" fill="#1c6f70"/><rect x="4" y="4" width="4" height="4" fill="#1c6f70"/><rect x="4" width="4" height="4" fill="#1c6f70" opacity=".35"/><rect y="4" width="4" height="4" fill="#1c6f70" opacity=".35"/></pattern><pattern id="y2e6a4c" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" style="fill:var(--warp)"/><rect width="4" height="4" fill="#2e6a4c"/><rect x="4" y="4" width="4" height="4" fill="#2e6a4c"/><rect x="4" width="4" height="4" fill="#2e6a4c" opacity=".35"/><rect y="4" width="4" height="4" fill="#2e6a4c" opacity=".35"/></pattern><pattern id="y33478e" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" style="fill:var(--warp)"/><rect width="4" height="4" fill="#33478e"/><rect x="4" y="4" width="4" height="4" fill="#33478e"/><rect x="4" width="4" height="4" fill="#33478e" opacity=".35"/><rect y="4" width="4" height="4" fill="#33478e" opacity=".35"/></pattern><pattern id="yb01e45" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" style="fill:var(--warp)"/><rect width="4" height="4" fill="#b01e45"/><rect x="4" y="4" width="4" height="4" fill="#b01e45"/><rect x="4" width="4" height="4" fill="#b01e45" opacity=".35"/><rect y="4" width="4" height="4" fill="#b01e45" opacity=".35"/></pattern><pattern id="yb4512a" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" style="fill:var(--warp)"/><rect width="4" height="4" fill="#b4512a"/><rect x="4" y="4" width="4" height="4" fill="#b4512a"/><rect x="4" width="4" height="4" fill="#b4512a" opacity=".35"/><rect y="4" width="4" height="4" fill="#b4512a" opacity=".35"/></pattern><pattern id="yc08a1c" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" style="fill:var(--warp)"/><rect width="4" height="4" fill="#c08a1c"/><rect x="4" y="4" width="4" height="4" fill="#c08a1c"/><rect x="4" width="4" height="4" fill="#c08a1c" opacity=".35"/><rect y="4" width="4" height="4" fill="#c08a1c" opacity=".35"/></pattern><pattern id="fr" width="8" height="12" patternUnits="userSpaceOnUse"><rect x="2" width="3" height="12" style="fill:var(--line)"/></pattern></defs><rect x="8" y="14" width="80" height="72" fill="url(#y33478e)"/><rect x="8" y="86" width="80" height="40" fill="url(#y1c6f70)"/><rect x="8" y="126" width="80" height="40" fill="url(#yb4512a)"/><rect x="8" y="166" width="80" height="14" fill="url(#fr)"/><rect x="96" y="14" width="80" height="80" fill="url(#yb4512a)"/><rect x="96" y="94" width="80" height="40" fill="url(#yb4512a)"/><rect x="96" y="134" width="80" height="40" fill="url(#y33478e)"/><rect x="96" y="174" width="80" height="40" fill="url(#y1c6f70)"/><rect x="96" y="214" width="80" height="14" fill="url(#fr)"/><rect x="184" y="14" width="80" height="120" fill="url(#y33478e)"/><rect x="184" y="134" width="80" height="40" fill="url(#yc08a1c)"/><rect x="184" y="174" width="80" height="14" fill="url(#fr)"/><rect x="272" y="14" width="80" height="40" fill="url(#y1c6f70)"/><rect x="272" y="54" width="80" height="80" fill="url(#yb4512a)"/><rect x="272" y="134" width="80" height="32" fill="url(#y33478e)"/><rect x="272" y="166" width="80" height="14" fill="url(#fr)"/><rect x="360" y="14" width="80" height="40" fill="url(#y33478e)"/><rect x="360" y="54" width="80" height="80" fill="url(#y1c6f70)"/><rect x="360" y="134" width="80" height="14" fill="url(#fr)"/><rect x="448" y="14" width="80" height="48" fill="url(#yb01e45)"/><rect x="448" y="62" width="80" height="32" fill="url(#yc08a1c)"/><rect x="448" y="94" width="80" height="14" fill="url(#fr)"/><rect x="536" y="14" width="80" height="64" fill="url(#y2e6a4c)"/><rect x="536" y="78" width="80" height="14" fill="url(#fr)"/><rect x="0" y="8" width="624" height="7" rx="3.5" style="fill:var(--rod)"/><circle cx="6" cy="11.5" r="6" style="fill:var(--rod)"/><circle cx="618" cy="11.5" r="6" style="fill:var(--rod)"/></svg>
+      </section>
+
+      <section class="block" aria-labelledby="how-title">
+        <div class="wrap">
+          <h2 id="how-title">From minutes to cloth</h2>
+          <ol class="thread">
+            <li><h3>Set the loom</h3><p>Pick a task and its yarn colour, then 25 minutes with a 5 minute break, or 50 with 10.</p></li>
+            <li><h3>Put the phone down</h3><p>The timer keeps running with the screen off. The time left stays in your notifications, and your phone's own sound and vibration tell you when the session ends.</p></li>
+            <li><h3>One row a minute</h3><p>Every whole minute of focus weaves one row. End early and your rows stay woven.</p></li>
+            <li><h3>One cloth a week</h3><p>Each day weaves its own strip. The seven strips hang side by side as your week's cloth, which you can share as a picture.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="shots-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="shots-title">A look inside</h2>
+        </div>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots">
+            <li><img src="/apps/android/threadhour/screens/01-weaving.jpg" width="540" height="960" alt="Every minute of focus weaves a row" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/threadhour/screens/02-week.jpg" width="540" height="960" alt="A week of focus, woven into cloth" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/threadhour/screens/03-timer.jpg" width="540" height="960" alt="The timer keeps running, screen off" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/threadhour/screens/04-break.jpg" width="540" height="960" alt="Breaks can start on their own" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/threadhour/screens/05-tasks.jpg" width="540" height="960" alt="A yarn colour for each task" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/threadhour/screens/06-stats.jpg" width="540" height="960" alt="See where your time went" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/threadhour/screens/07-share.jpg" width="540" height="960" alt="Share your week's cloth" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/threadhour/screens/08-early.jpg" width="540" height="960" alt="End early and keep your rows" loading="lazy" decoding="async" /></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="quiet-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="quiet-title">Quiet by design</h2>
+          <dl class="labels">
+            <div><dt>On your phone</dt><dd>No account and no cloud. Your tasks and sessions stay on your phone, and you can back them up to a file for free.</dd></div>
+            <div><dt>Two things it asks Android for</dt><dd>Notifications, to show the time left and tell you when a session ends, asked at your first Start. An exact alarm, so that alert arrives on time with the screen off.</dd></div>
+            <div><dt>Ads stay out of the way</dt><dd>No ads while a timer runs or during a break, and no banners. A full-screen ad may follow a finished session.</dd></div>
+            <div><dt>Go Ad-Free + Pro</dt><dd>One payment, where offered: no ads, 8 more weaves, 4 more yarn palettes, stats by task, your own timer lengths and 2 more themes.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="help-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="help-title">Help and privacy</h2>
+          <ul class="links">
+            <li><a class="link-card" href="/apps/android/threadhour/privacy/"><div><strong>Privacy policy</strong><span>In all 7 languages</span></div></a></li>
+            <li><a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Threadhour"><div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div></a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 halumz</span>
+        <nav aria-label="Footer"><a href="/apps/android/threadhour/privacy/">Privacy policy</a><a href="/apps/android/">All apps</a></nav>
+      </div>
+    </footer>
+  </body>
+</html>
