@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Letterfrill: Fancy Text Fonts</title>
+    <meta name="description" content="Fancy letters, frames and symbols for your name and bio. Preview, then copy." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/letterfrill/" />
+    <link rel="icon" href="icon.png" />
+    <meta name="theme-color" content="#fbfef2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1818" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Letterfrill: Fancy Text Fonts" />
+    <meta property="og:description" content="Fancy letters, frames and symbols for your name and bio. Preview, then copy." />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/letterfrill/" />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/letterfrill/feature.png" />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      @font-face { font-family: 'Proof Display'; src: url('fonts/gloock_regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'Proof Text'; src: url('fonts/urbanist_regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'Proof Text'; src: url('fonts/urbanist_medium.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'Proof Text'; src: url('fonts/urbanist_semibold.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
+      @font-face { font-family: 'Proof Text'; src: url('fonts/urbanist_bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+      :root {
+        --bg: #fbfef2; --surface: #ffffff; --surface-2: #f3f6eb; --ink: #1c1a1c; --muted: #4d474c; --line: #cfc7cc;
+        --accent: #c800b8; --on-accent: #ffffff; --accent-soft: #ffd7f4; --on-accent-soft: #3d0038; --link: #a0009a;
+        --gilt: #6e5500; --gilt-soft: #fadf8a; --glow: rgba(61, 0, 56, 0.16);
+        --font-display: 'Proof Display', Georgia, 'Noto Serif JP', 'Noto Serif KR', 'Noto Serif Devanagari', serif;
+        --font-body: 'Proof Text', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1a1818; --surface: #211f1f; --surface-2: #2f2d2d; --ink: #ede6eb; --muted: #cfc5cc; --line: #4d474c;
+          --accent: #f838f8; --on-accent: #3a0038; --accent-soft: #78006f; --on-accent-soft: #ffd7f4; --link: #ffa9f1;
+          --gilt: #eec74e; --gilt-soft: #574300; --glow: rgba(0, 0, 0, 0.5);
+        }
+      }
+
+      .proof { max-width: 62rem; margin: 0 auto; padding: 0 var(--s-5); }
+      .opening { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s-10); align-items: center; padding: var(--s-12) 0; }
+      .opening img.mark { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 16px 32px -16px var(--glow); }
+      .proof h1 { margin: var(--s-5) 0 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.75rem, 11vw, 4.5rem); line-height: 1; overflow-wrap: anywhere; }
+      .tagline { margin: var(--s-4) 0 0; font-size: var(--t-xl); font-weight: 500; line-height: 1.4; }
+      .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+      .facts { margin-top: var(--s-6); }
+      .sheet { margin: 0; padding: 0; list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: 0 24px 48px -32px var(--glow); }
+      .sheet li { padding: var(--s-4) var(--s-5); border-top: 1px solid var(--line); font-size: var(--t-xl); line-height: 1.5; font-family: system-ui, sans-serif; overflow-wrap: anywhere; }
+      .sheet li:first-child { border-top: 0; }
+      .sheet span { display: block; font-family: var(--font-body); font-size: var(--t-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gilt); }
+      .part { padding: var(--s-8) 0; }
+      .tag { display: inline-block; margin: 0 0 var(--s-5); padding: var(--s-2) var(--s-6) var(--s-2) var(--s-4); background: var(--accent); color: var(--on-accent); font-family: var(--font-body); font-size: var(--t-md); font-weight: 700; letter-spacing: 0.04em;
+        clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%); }
+      .prose { max-width: var(--measure); margin: 0; font-size: var(--t-lg); }
+      .prose + .prose { margin-top: var(--s-4); }
+      .specimens { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+      .specimens li { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: var(--s-2) var(--s-6); padding: var(--s-5) 0; border-bottom: 1px solid var(--line); }
+      .specimens h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--t-xl); }
+      .specimens p { margin: 0; color: var(--muted); }
+      .shots img { border-radius: var(--r-sm); }
+      @media (max-width: 760px) {
+        .opening { grid-template-columns: minmax(0, 1fr); padding: var(--s-8) 0; }
+        .specimens li { grid-template-columns: minmax(0, 1fr); }
+      }
+      @media (max-width: 640px) { .actions .btn, .actions .soon { flex: 1 1 100%; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Letterfrill</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <div class="proof">
+        <section class="opening" aria-labelledby="name">
+          <div>
+            <img class="mark rise" src="icon.png" width="256" height="256" alt="" />
+            <h1 id="name">Letterfrill</h1>
+            <p class="tagline">Fancy letters, frames and symbols for your name and bio. Preview, then copy.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://github.com/halumz/halumz.github.io/releases/download/letterfrill-v1.0.0-beta/letterfrill-1.0.0-1-testads.apk" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+                Download test APK
+              </a>
+              <a class="btn btn-quiet" href="privacy/">Privacy policy</a>
+            </div>
+            <p class="install-note rise rise-3">
+              Test version 1.0.0, 5.1 MB, with Google's test ads. Before you install the Google Play
+              version later, back up your data in the app and uninstall this one.
+            </p>
+            <ul class="facts">
+              <li>Free, with ads</li>
+              <li>Works offline</li>
+              <li>No account</li>
+              <li>Android 8.0 and up</li>
+              <li>7 languages</li>
+            </ul>
+          </div>
+          <ul class="sheet rise rise-2" aria-label="One word in five styles">
+            <li><span>Bold serif</span><b aria-label="Letterfrill" role="img">𝐋𝐞𝐭𝐭𝐞𝐫𝐟𝐫𝐢𝐥𝐥</b></li>
+            <li><span>Script</span><i aria-label="Letterfrill" role="img" style="font-style: normal">ℒℯ𝓉𝓉ℯ𝓇𝒻𝓇𝒾𝓁𝓁</i></li>
+            <li><span>Bubbles</span><i aria-label="Letterfrill" role="img" style="font-style: normal">Ⓛⓔⓣⓣⓔⓡⓕⓡⓘⓛⓛ</i></li>
+            <li><span>Small capitals</span><i aria-label="Letterfrill" role="img" style="font-style: normal">ʟᴇᴛᴛᴇʀꜰʀɪʟʟ</i></li>
+            <li><span>Frame</span><i aria-label="Letterfrill in a frame" role="img" style="font-style: normal">❦ Letterfrill ❧</i></li>
+          </ul>
+        </section>
+        <section class="part" aria-labelledby="about">
+          <h2 class="tag" id="about">About</h2>
+          <p class="prose">Letterfrill turns your name into fancy text. Type once and see it in more than 100 styles: bold and script letters, bubbles, small caps, underlines, sparkles between the letters and decorative frames. Every style shows up inside a simple profile preview, so you can see how a name, username or bio will look before you paste it.</p>
+          <p class="prose muted">Your text stays on your phone, and there are no permissions to grant. Fancy letters show in apps and sites that support these characters; if your phone can’t display a style, Letterfrill hides it. Free with ads; a one-time purchase removes them and adds more premium styles and frames, unlimited favorites and saved combinations, where it is offered.</p>
+        </section>
+      </div>
+      <section aria-labelledby="look">
+        <div class="proof"><h2 class="tag" id="look">A look inside</h2></div>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots">
+            <li><img src="screens/01-styles.jpg" width="540" height="960" loading="lazy" alt="Type once, see 100+ styles" /></li>
+            <li><img src="screens/02-preview.jpg" width="540" height="960" loading="lazy" alt="Preview it before you paste" /></li>
+            <li><img src="screens/03-frames.jpg" width="540" height="960" loading="lazy" alt="Frames for any script" /></li>
+            <li><img src="screens/04-mix.jpg" width="540" height="960" loading="lazy" alt="Mix your own look" /></li>
+            <li><img src="screens/05-symbols.jpg" width="540" height="960" loading="lazy" alt="Hearts, stars and more" /></li>
+            <li><img src="screens/06-menu.jpg" width="540" height="960" loading="lazy" alt="Style text from the text menu" /></li>
+            <li><img src="screens/07-saved.jpg" width="540" height="960" loading="lazy" alt="Keep your favorites" /></li>
+            <li><img src="screens/08-letters.jpg" width="540" height="960" loading="lazy" alt="Copy plain is one tap away" /></li>
+          </ul>
+        </div>
+      </section>
+      <div class="proof">
+        <section class="part" aria-labelledby="does">
+          <h2 class="tag" id="does">What it does</h2>
+          <ul class="specimens">
+            <li><h3>Fancy letters</h3><p>100+ stylish fonts made of special characters: bold, italic, script, blackletter, outline, typewriter, wide and upside-down letters, plus strikethrough, underline and more.</p></li>
+            <li><h3>Frames and mixes</h3><p>Borders made of printer’s ornaments, ribbons, stars and brackets. Mix a letter style, a line, a symbol between the letters and a frame into a look of your own.</p></li>
+            <li><h3>See it before you paste</h3><p>A live preview in a plain profile card: display name, username and bio. A character counter tells you when fancy letters may count double on some sites.</p></li>
+            <li><h3>From the text menu</h3><p>Select text in another app and choose “Style with Letterfrill”. Pick a style and it replaces your selection, in apps that show other apps’ text actions. No keyboard to install.</p></li>
+            <li><h3>Readable and honest</h3><p>Frames, symbols and between-letter styles work in any script; letter styles change English letters and numbers. Styles that screen readers may skip are marked, and Copy plain is one tap away.</p></li>
+          </ul>
+        </section>
+        <section class="part" aria-labelledby="help">
+          <h2 class="tag" id="help">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="privacy/">
+                <div><strong>Privacy policy</strong><span>What stays on your phone, and what the ads collect.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Letterfrill">
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="https://github.com/halumz/halumz.github.io/releases/download/letterfrill-v1.0.0-beta/letterfrill-1.0.0-1-testads.apk" rel="noopener">
+                <div><strong>Test APK</strong><span>Download version 1.0.0 (5.1 MB) to try it early.</span></div>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>&copy; 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Letterfrill">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
