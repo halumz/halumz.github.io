@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dockdial: Charging Desk Clock</title>
+    <meta name="description" content="Turn your charging phone into a desk clock: flip and analog faces, dim at night." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/dockdial/" />
+    <link rel="icon" href="icon.png" />
+    <meta name="theme-color" content="#dcd6f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0a1c" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Dockdial: Charging Desk Clock" />
+    <meta property="og:description" content="Turn your charging phone into a desk clock: flip and analog faces, dim at night." />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/dockdial/" />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/dockdial/feature.png" />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      @font-face { font-family: 'Dial'; src: url('fonts/bigshoulders_display_700.ttf') format('truetype'); font-weight: 600 700; font-display: swap; }
+      @font-face { font-family: 'Dial'; src: url('fonts/bigshoulders_display_800.ttf') format('truetype'); font-weight: 800 900; font-display: swap; }
+      @font-face { font-family: 'Dial Text'; src: url('fonts/overpass_400.ttf') format('truetype'); font-weight: 400 500; font-display: swap; }
+      @font-face { font-family: 'Dial Text'; src: url('fonts/overpass_600.ttf') format('truetype'); font-weight: 600 700; font-display: swap; }
+      :root {
+        --bg: #dcd6f4; --surface: #f1effb; --surface-2: #ebe8f9; --ink: #0b0a2c; --muted: #393660; --line: #afa8d6;
+        --accent: #000038; --on-accent: #ece0cc; --accent-soft: #c5beea; --on-accent-soft: #151238; --link: #000038;
+        --glow: rgba(0, 0, 56, 0.22);
+        --font-display: 'Dial', 'Arial Narrow', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+        --font-body: 'Dial Text', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b0a1c; --surface: #141325; --surface-2: #1b1a2b; --ink: #ece8f7; --muted: #b7b2d0; --line: #34324f;
+          --accent: #f86860; --on-accent: #000038; --accent-soft: #2c2a58; --on-accent-soft: #e4dfff; --link: #f86860;
+          --glow: rgba(0, 0, 0, 0.55);
+        }
+      }
+      .stage { background: #000038; color: #ece0cc; padding: var(--s-10) var(--s-5) 0; text-align: center; border-bottom: 3px solid #f86860; }
+      .stage h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(3.5rem, 16vw, 7.5rem); line-height: 1; }
+      .stage .tagline { margin: var(--s-3) auto 0; max-width: 30rem; font-size: var(--t-xl); }
+      .stage .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s-3); margin-top: var(--s-6); }
+      .stage .btn-quiet, .stage .soon { color: #ece0cc; border: 1px solid #8c88ac; background: transparent; }
+      .stand { max-width: 40rem; margin: var(--s-8) auto 0; }
+      .phone { background: #1b1a48; border: 1px solid #46448e; border-radius: 34px; padding: 10px; }
+      .phone img { display: block; width: 100%; height: auto; border-radius: 26px; background: #000; }
+      .shelf { height: 14px; width: 82%; margin: 0 auto; background: #47426e; border-radius: 0 0 999px 999px; }
+      .stage-end { height: var(--s-8); }
+      .page { max-width: 60rem; margin: 0 auto; padding: 0 var(--s-5); }
+      .cards { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin: var(--s-8) 0 0; padding: 0; list-style: none; }
+      .cards li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: var(--s-3) var(--s-4); font-family: var(--font-display); font-weight: 700; font-size: var(--t-xl); }
+      .intro { max-width: 40rem; margin: var(--s-8) auto 0; text-align: center; }
+      .part h2, .look-title { margin: var(--s-10) 0 var(--s-5); font-family: var(--font-display); font-weight: 800; font-size: var(--t-2xl); text-align: center; }
+      .dials { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+      .dials li { background: var(--surface); border-radius: 24px; border-top: 4px solid #f86860; padding: var(--s-5); }
+      .dials h3 { margin: 0 0 var(--s-2); font-family: var(--font-display); font-weight: 700; font-size: var(--t-xl); }
+      .dials p { margin: 0; color: var(--muted); }
+      .shots img { border-radius: 18px; border: 1px solid var(--line); }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Dockdial</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="stage" aria-labelledby="name">
+        <h1 id="name">Dockdial</h1>
+        <p class="tagline">Turn your charging phone into a desk clock: flip and analog faces, dim at night.</p>
+        <div class="actions">
+              <a class="btn btn-primary" href="https://github.com/halumz/halumz.github.io/releases/download/dockdial-v1.0.0-beta/dockdial-1.0.0-1-testads.apk" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+                Download test APK
+              </a>
+          <a class="btn btn-quiet" href="privacy/">Privacy policy</a>
+        </div>
+            <p class="install-note rise rise-3">
+              Test version 1.0.0, 5.6 MB, with Google's test ads. Before you install the Google Play
+              version later, back up your data in the app and uninstall this one.
+            </p>
+        <div class="stand">
+          <div class="phone"><img src="clock.jpg" width="960" height="432" alt="The Flip face at 10:42 with the next alarm, the battery level and the date" /></div>
+          <div class="shelf" aria-hidden="true"></div>
+        </div>
+        <div class="stage-end"></div>
+      </section>
+      <div class="page">
+        <ul class="cards">
+          <li>Free, with ads</li>
+          <li>Works offline</li>
+          <li>No account</li>
+          <li>Android 8.0 and up</li>
+          <li>7 languages</li>
+        </ul>
+        <div class="intro">
+          <p>Your phone sits on its charger every night. Dockdial turns it into a calm desk clock or bedside clock: a flip clock, an analog clock or big digits you can read from across the room, with your next alarm and the battery at a glance.</p>
+          <p class="muted">Free with ads. One payment of Go Ad-Free + Pro removes ads and adds the Big Digits, Scale and Column faces, 4 more colours and custom layouts, where Google Play offers it. Available in English, Japanese, Korean, Hindi, Spanish, Portuguese and French.</p>
+        </div>
+        <section class="part" aria-labelledby="does">
+          <h2 id="does">What it does</h2>
+          <ul class="dials">
+            <li><h3>Starts when you charge</h3><p>Set Dockdial as your phone’s screen saver and the clock appears whenever the phone is charging and the screen would turn off. No screen saver setting? Start dock mode, and the clock fills the screen until you leave. A short guide shows you where the setting is.</p></li>
+            <li><h3>Faces for a desk or a nightstand</h3><p>Free: a flip clock whose cards turn each minute, a calm analog dial and a minimal face, in a warm coral glow or soft ivory, with 12-hour or 24-hour time and seconds if you like.</p></li>
+            <li><h3>A night clock that stays dim</h3><p>Night mode turns the clock dim red or dim amber on pure black when the room goes dark, or on a schedule. The face moves a few pixels every minute, so a clock left on all night doesn’t mark your screen.</p></li>
+            <li><h3>Everything at a glance</h3><p>Your next alarm, read from your clock app (which still rings it), the battery level and charging state, with the time to full where your phone reports it, and the date in your language.</p></li>
+            <li><h3>Private and offline</h3><p>No account. Your alarm time and battery level are read on your phone and never leave it. Works without internet. Ads appear only in the face gallery and in settings, never on the clock.</p></li>
+          </ul>
+        </section>
+      </div>
+      <section aria-labelledby="look">
+        <h2 class="look-title" id="look" style="margin: var(--s-10) auto var(--s-4); font-family: var(--font-display); text-align: center;">A look inside</h2>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots">
+            <li><img src="screens/01-flip.jpg" width="540" height="960" loading="lazy" alt="Your charging phone is a desk clock" /></li>
+            <li><img src="screens/02-faces.jpg" width="540" height="960" loading="lazy" alt="Analog or minimal" /></li>
+            <li><img src="screens/03-night.jpg" width="540" height="960" loading="lazy" alt="Dim at night, on pure black" /></li>
+            <li><img src="screens/04-alarm.jpg" width="540" height="960" loading="lazy" alt="Next alarm and battery at a glance" /></li>
+            <li><img src="screens/05-gallery.jpg" width="540" height="960" loading="lazy" alt="Pick a face and a colour" /></li>
+            <li><img src="screens/06-screen-saver.jpg" width="540" height="960" loading="lazy" alt="Starts when you charge, as your screen saver" /></li>
+            <li><img src="screens/07-night-mode.jpg" width="540" height="960" loading="lazy" alt="Night mode by light or by time" /></li>
+            <li><img src="screens/08-big-digits.jpg" width="540" height="960" loading="lazy" alt="Big digits you can read across the room" /></li>
+          </ul>
+        </div>
+      </section>
+      <div class="page">
+        <section class="part" aria-labelledby="help">
+          <h2 id="help">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="privacy/">
+                <div><strong>Privacy policy</strong><span>What stays on your phone, and what the ads collect.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Dockdial">
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="https://github.com/halumz/halumz.github.io/releases/download/dockdial-v1.0.0-beta/dockdial-1.0.0-1-testads.apk" rel="noopener">
+                <div><strong>Test APK</strong><span>Download version 1.0.0 (5.6 MB) to try it early.</span></div>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>&copy; 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Dockdial">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
