@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stonepost: Flashcards &amp; Review</title>
+    <meta name="description" content="Make flashcards and review them with quick swipes." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/stonepost/" />
+    <link rel="icon" type="image/png" href="/apps/android/stonepost/icon.png" />
+    <meta name="theme-color" content="#ecfffc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141e1a" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Stonepost: Flashcards &amp; Review" />
+    <meta property="og:description" content="Make flashcards and review them with quick swipes." />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/stonepost/" />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/stonepost/feature.png" />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      @font-face { font-family: 'Waypost'; src: url('/apps/android/stonepost/fonts/asap_condensed_semibold.ttf') format('truetype'); font-weight: 400 600; font-display: swap; }
+      @font-face { font-family: 'Waypost'; src: url('/apps/android/stonepost/fonts/asap_condensed_bold.ttf') format('truetype'); font-weight: 700 800; font-display: swap; }
+      @font-face { font-family: 'Waytext'; src: url('/apps/android/stonepost/fonts/inclusive_sans_regular.ttf') format('truetype'); font-weight: 400 500; font-display: swap; }
+      @font-face { font-family: 'Waytext'; src: url('/apps/android/stonepost/fonts/inclusive_sans_semibold.ttf') format('truetype'); font-weight: 600 700; font-display: swap; }
+      :root {
+        --bg: #ecfffc; --surface: #ffffff; --surface-2: #e0f3f0; --ink: #141c1c; --muted: #3d4949; --line: #bccaca;
+        --accent: #d00830; --on-accent: #ffffff; --accent-soft: #ffdad8; --on-accent-soft: #40000b; --link: #a80025;
+        --glow: rgba(20, 28, 28, 0.14); --post: #46535b; --primer: #ffffff; --trail: #687676;
+        --font-display: 'Waypost', 'Noto Sans Devanagari', 'Noto Sans JP', 'Noto Sans KR', system-ui, sans-serif;
+        --font-body: 'Waytext', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141e1a; --surface: #212b27; --surface-2: #313b37; --ink: #dde6e2; --muted: #bac8c3; --line: #3b4744;
+          --accent: #c8e868; --on-accent: #263300; --accent-soft: #3b4e00; --on-accent-soft: #dcf6a2; --link: #c8e868;
+          --glow: rgba(0, 0, 0, 0.5); --post: #8a989f; --primer: #eef6f3; --trail: #7f8d88;
+        }
+      }
+      /* A walking route: a waymark post by the name, then each part of the app as a stop along a dashed trail. */
+      .way { max-width: 64rem; margin: 0 auto; padding: 0 var(--s-5); }
+      .start { display: grid; gap: var(--s-8); padding: var(--s-10) 0 var(--s-8); align-items: center; }
+      .start .mark { display: flex; align-items: center; gap: var(--s-4); }
+      .start .mark img { width: 72px; height: 72px; border-radius: 18px; }
+      .way h1 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.75rem, 12vw, 5rem); line-height: 1; overflow-wrap: anywhere; }
+      .way .kind { margin: var(--s-3) 0 0; color: var(--muted); font-size: var(--t-lg); }
+      .way .call { margin: var(--s-6) 0 0; font-family: var(--font-display); font-size: var(--t-2xl); line-height: 1.2; }
+      .way .say { margin: var(--s-3) 0 0; max-width: 32rem; font-size: var(--t-lg); }
+      .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-6); }
+      .facts { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-6) 0 0; padding: 0; list-style: none; }
+      .facts li { padding: var(--s-1) var(--s-3); border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--surface); font-size: var(--t-sm); }
+      .view { display: flex; align-items: flex-end; justify-content: center; gap: var(--s-4); }
+      .view svg { width: 56px; height: 150px; flex: none; }
+      .view img { width: min(260px, 70%); border-radius: 24px; border: 1px solid var(--line); box-shadow: 0 24px 48px -28px var(--glow); }
+      .ground { border-top: 3px dashed var(--trail); }
+      @media (min-width: 860px) { .start { grid-template-columns: 1.2fr 1fr; } }
+      .route { margin: var(--s-4) 0 0; padding: 0; list-style: none; }
+      .route li { position: relative; margin: 0; padding: 0 0 var(--s-8) 56px; }
+      .route li::before { content: ''; position: absolute; left: 15px; top: 44px; bottom: 0; border-left: 3px dashed var(--trail); }
+      .route li:last-child::before { display: none; }
+      .route li::after { content: ''; position: absolute; left: 6px; top: 0; width: 21px; height: 40px; border-radius: 11px 11px 3px 3px;
+        background: linear-gradient(var(--post) 0 9px, var(--primer) 9px 13px, var(--accent) 13px 19px, var(--primer) 19px 23px, var(--post) 23px); }
+      .route h3 { margin: 0 0 var(--s-1); font-family: var(--font-display); font-weight: 700; font-size: var(--t-xl); }
+      .route p { margin: 0; color: var(--muted); max-width: 40rem; }
+      .way h2, .look-title { margin: var(--s-10) 0 var(--s-4); font-family: var(--font-display); font-weight: 700; font-size: var(--t-2xl); }
+      .look-title { max-width: 64rem; margin-left: auto; margin-right: auto; padding: 0 var(--s-5); }
+      .way:last-child { padding-bottom: var(--s-10); }
+      .shots img { border-radius: 18px; border: 1px solid var(--line); }
+      @media (max-width: 640px) { .actions .btn, .actions .soon { flex: 1 1 100%; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Stonepost</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <div class="way">
+        <section class="start" aria-labelledby="name">
+          <div>
+            <div class="mark">
+              <img src="icon.png" width="256" height="256" alt="" />
+              <h1 id="name">Stonepost</h1>
+            </div>
+            <p class="kind">Flashcards and review for Android</p>
+            <p class="call">A few minutes a day, right on cue.</p>
+            <p class="say">Make flashcards and review them with quick swipes.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://github.com/halumz/halumz.github.io/releases/download/stonepost-v1.0.0-beta/stonepost-1.0.0-1-testads.apk" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+                Download test APK
+              </a>
+              <a class="btn btn-quiet" href="privacy/">Privacy policy</a>
+            </div>
+            <p class="install-note rise rise-3">
+              Test version 1.0.0, 5.3 MB, with Google's test ads. Before you install the Google Play
+              version later, back up your data in the app and uninstall this one.
+            </p>
+            <ul class="facts">
+              <li>Free, with ads</li>
+              <li>Works offline</li>
+              <li>No account</li>
+              <li>Android 8.0 and up</li>
+              <li>7 languages</li>
+            </ul>
+          </div>
+          <div class="view">
+            <svg viewBox="0 0 56 150" aria-hidden="true"><path d="M8 150V30a20 20 0 0 1 40 0v120Z" style="fill:var(--post)"/><rect x="14" y="40" width="28" height="36" rx="3" style="fill:var(--primer)"/><rect x="14" y="52" width="28" height="12" style="fill:var(--accent)"/></svg>
+            <img src="screens/03-grades.jpg" width="540" height="960" alt="A card with its back shown and the three answer buttons" />
+          </div>
+        </section>
+        <div class="ground" role="presentation"></div>
+        <section aria-labelledby="does">
+          <h2 id="does">Along the way</h2>
+          <ol class="route">
+            <li><h3>Review with a swipe</h3><p>Tap a card to see the back, then swipe right if you got it, left to see it again soon, or up if it was hard. Buttons do the same, each shows when the card comes back, and you can undo any answer in a session.</p></li>
+            <li><h3>Cards come back on a schedule</h3><p>Stonepost schedules every card with FSRS, an open spaced repetition method that adjusts to your answers. Today’s due count and your streak are the first thing you see, and one daily reminder is there if you want it.</p></li>
+            <li><h3>Make cards your way</h3><p>Type a front and a back, add a picture to either side, add tags and search. Bring a deck in from a CSV file, export your cards to CSV, or start with two sample decks: world capitals and the first 20 elements.</p></li>
+            <li><h3>Yours, and offline</h3><p>No account and no cloud. Cards, pictures and reviews stay on your phone. Back up everything to a file you keep.</p></li>
+            <li><h3>Free, with one optional purchase</h3><p>Free with ads, with 5 decks of unlimited cards. Where it is offered, one payment of Go Ad-Free + Pro removes ads and adds unlimited decks, statistics, your own retention target and 3 more themes.</p></li>
+          </ol>
+          <p class="muted">Available in English, Japanese, Korean, Hindi, Spanish, Portuguese and French.</p>
+        </section>
+      </div>
+      <section aria-labelledby="look">
+        <h2 class="look-title" id="look">A look inside</h2>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots">
+            <li><img src="screens/01-today.jpg" width="540" height="960" loading="lazy" alt="A few minutes a day" /></li>
+            <li><img src="screens/02-front.jpg" width="540" height="960" loading="lazy" alt="Think, then turn the card" /></li>
+            <li><img src="screens/03-grades.jpg" width="540" height="960" loading="lazy" alt="Swipe to say how it went" /></li>
+            <li><img src="screens/04-summary.jpg" width="540" height="960" loading="lazy" alt="See how the session went" /></li>
+            <li><img src="screens/05-cards.jpg" width="540" height="960" loading="lazy" alt="Search and sort your cards" /></li>
+            <li><img src="screens/06-editor.jpg" width="540" height="960" loading="lazy" alt="Write cards with pictures and tags" /></li>
+            <li><img src="screens/07-import.jpg" width="540" height="960" loading="lazy" alt="Bring a deck in from CSV" /></li>
+            <li><img src="screens/08-night.jpg" width="540" height="960" loading="lazy" alt="A dark trail for late evenings" /></li>
+          </ul>
+        </div>
+      </section>
+      <div class="way">
+        <section aria-labelledby="help">
+          <h2 id="help">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="privacy/">
+                <div><strong>Privacy policy</strong><span>What stays on your phone, and what the ads collect.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Stonepost">
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="https://github.com/halumz/halumz.github.io/releases/download/stonepost-v1.0.0-beta/stonepost-1.0.0-1-testads.apk" rel="noopener">
+                <div><strong>Test APK</strong><span>Download version 1.0.0 (5.3 MB) to try it early.</span></div>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>&copy; 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="/apps/android/stonepost/privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Stonepost">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
