@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dotstamp: QR Code Maker</title>
+    <meta name="description" content="Make custom QR codes that scan, print posters, and see where links really go." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/dotstamp/" />
+    <link rel="icon" href="icon.png" />
+    <meta name="theme-color" content="#fffed0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1420" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Dotstamp: QR Code Maker" />
+    <meta property="og:description" content="Make custom QR codes that scan, print posters, and see where links really go." />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/dotstamp/" />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/dotstamp/feature.png" />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      @font-face { font-family: 'Stamp'; src: url('fonts/rammetto_one_regular.ttf') format('truetype'); font-weight: 400 900; font-display: swap; }
+      @font-face { font-family: 'Stamp Text'; src: url('fonts/golos_text_variable.ttf') format('truetype'); font-weight: 400 900; font-display: swap; }
+      :root {
+        --bg: #fffed0; --surface: #ffffff; --surface-2: #f4f3c7; --ink: #1c1a22; --muted: #48454e; --line: #cbc5cc;
+        --accent: #c4005c; --on-accent: #ffffff; --accent-soft: #cbebfa; --on-accent-soft: #002a3e; --link: #a8004f;
+        --glow: rgba(0, 106, 153, 0.25); --second: #40d0f8;
+        --font-display: 'Stamp', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', system-ui, sans-serif;
+        --font-body: 'Stamp Text', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1420; --surface: #161c28; --surface-2: #1b222d; --ink: #e9e6ec; --muted: #c8c4cd; --line: #44424a;
+          --accent: #44d4fe; --on-accent: #00344a; --accent-soft: #86003e; --on-accent-soft: #ffd9e5; --link: #44d4fe;
+          --glow: rgba(255, 141, 182, 0.2); --second: #ff8db6;
+        }
+      }
+      .stage { padding: var(--s-10) var(--s-5) var(--s-8); text-align: center; }
+      .stage h1 { margin: 0; font-family: var(--font-display); font-size: clamp(2.5rem, 12vw, 6rem); line-height: 1.2; text-shadow: 0.06em 0.06em 0 var(--second); }
+      .stage .tagline { margin: var(--s-3) auto 0; max-width: 32rem; font-size: var(--t-xl); }
+      .stage .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s-3); margin-top: var(--s-6); }
+      .press { max-width: 40rem; margin: var(--s-8) auto 0; }
+      .press img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 8px 8px 0 var(--second); }
+      .page { max-width: 60rem; margin: 0 auto; padding: 0 var(--s-5); }
+      .cards { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-4); margin: var(--s-8) 0 0; padding: 0; list-style: none; }
+      .cards li { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; box-shadow: 4px 4px 0 var(--second); padding: var(--s-3) var(--s-4); }
+      .intro { max-width: 40rem; margin: var(--s-8) auto 0; text-align: center; }
+      .part h2, .look-title { margin: var(--s-10) 0 var(--s-5); font-family: var(--font-display); font-size: var(--t-2xl); text-align: center; }
+      .inks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+      .inks li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 6px 6px 0 var(--second); padding: var(--s-5); }
+      .inks h3 { margin: 0 0 var(--s-2); font-family: var(--font-display); font-size: var(--t-lg); }
+      .inks p { margin: 0; color: var(--muted); }
+      .shots img { border-radius: 8px; border: 1px solid var(--line); }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Dotstamp</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="stage" aria-labelledby="name">
+        <h1 id="name">Dotstamp</h1>
+        <p class="tagline">Make custom QR codes that scan, print posters, and see where links really go.</p>
+        <div class="actions">
+              <a class="btn btn-primary" href="https://github.com/halumz/halumz.github.io/releases/download/dotstamp-v1.0.0-beta/dotstamp-1.0.0-1-testads.apk" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+                Download test APK
+              </a>
+          <a class="btn btn-quiet" href="privacy/">Privacy policy</a>
+        </div>
+            <p class="install-note rise rise-3">
+              Test version 1.0.0, 27.3 MB, with Google's test ads. Before you install the Google Play
+              version later, back up your data in the app and uninstall this one.
+            </p>
+        <div class="press"><img src="feature.png" width="1024" height="500" alt="Dotstamp: designer codes, printable posters and a scanner" /></div>
+      </section>
+      <div class="page">
+        <ul class="cards">
+          <li>Free, with ads</li>
+          <li>Works offline</li>
+          <li>No account</li>
+          <li>Android 8.0 and up</li>
+          <li>7 languages</li>
+        </ul>
+        <div class="intro">
+          <p>Make QR codes that look like yours, check that they scan, and print them as posters and table tents. Dotstamp is a QR code maker, a QR code generator for print and a QR scanner in one app, and nothing opens until you choose.</p>
+          <p class="muted">Free with ads. One payment of Go Ad-Free + Pro removes ads and adds your logo in the center of a code, SVG export, 6 more poster templates and batch export, where Google Play offers it. Available in English, Japanese, Korean, Hindi, Spanish, Portuguese and French.</p>
+        </div>
+        <section class="part" aria-labelledby="does">
+          <h2 id="does">What it does</h2>
+          <ul class="inks">
+            <li><h3>Your colors and shapes</h3><p>Links, text, Wi-Fi, contact cards, email, SMS and phone numbers, with your colors, dot shapes, corner shapes and a frame like “Scan me”.</p></li>
+            <li><h3>Checked before it is printed</h3><p>Every design is scanned on your phone before you can save or share it. Colors that are too pale for scanners are turned down, with the reason.</p></li>
+            <li><h3>Posters and table tents</h3><p>Posters in A4, US Letter or 4×6 in, table tents in A4 or US Letter. Add a title, then save a PDF or send it to your printer.</p></li>
+            <li><h3>Scan with care</h3><p>Nothing opens by itself. Links show the full address and the real site, with warnings for risky signs such as short links, numeric addresses and look-alike letters.</p></li>
+            <li><h3>Private and offline</h3><p>No account. Making and scanning work offline, the camera only reads codes, and your codes and scans stay on your phone.</p></li>
+          </ul>
+        </section>
+      </div>
+      <section aria-labelledby="look">
+        <h2 class="look-title" id="look" style="margin: var(--s-10) auto var(--s-4); font-family: var(--font-display); text-align: center;">A look inside</h2>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots">
+            <li><img src="screens/01-designer.jpg" width="540" height="960" loading="lazy" alt="Make codes that look like yours" /></li>
+            <li><img src="screens/02-poster.jpg" width="540" height="960" loading="lazy" alt="Posters ready to print" /></li>
+            <li><img src="screens/03-result.jpg" width="540" height="960" loading="lazy" alt="See where a link really goes" /></li>
+            <li><img src="screens/04-wifi.jpg" width="540" height="960" loading="lazy" alt="Guests join your Wi-Fi with one scan" /></li>
+            <li><img src="screens/05-tent.jpg" width="540" height="960" loading="lazy" alt="Fold a table tent for every table" /></li>
+            <li><img src="screens/06-make.jpg" width="540" height="960" loading="lazy" alt="Links, Wi-Fi, contacts and more" /></li>
+            <li><img src="screens/07-history.jpg" width="540" height="960" loading="lazy" alt="Your codes stay on your phone" /></li>
+            <li><img src="screens/08-contact.jpg" width="540" height="960" loading="lazy" alt="Scan a card, save the contact" /></li>
+          </ul>
+        </div>
+      </section>
+      <div class="page">
+        <section class="part" aria-labelledby="help">
+          <h2 id="help">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="privacy/">
+                <div><strong>Privacy policy</strong><span>What stays on your phone, and what the ads collect.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Dotstamp">
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="https://github.com/halumz/halumz.github.io/releases/download/dotstamp-v1.0.0-beta/dotstamp-1.0.0-1-testads.apk" rel="noopener">
+                <div><strong>Test APK</strong><span>Download version 1.0.0 (27.3 MB) to try it early.</span></div>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>&copy; 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Dotstamp">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
