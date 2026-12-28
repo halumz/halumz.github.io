@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meshtide: Gradient Wallpapers for Android</title>
+    <meta name="description" content="Shuffle mesh gradient wallpapers, take colours from a photo, set in one tap." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/meshtide/" />
+    <link rel="icon" type="image/png" href="/apps/android/meshtide/icon.png" />
+    <meta name="theme-color" content="#e4f6fe" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#232327" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/meshtide/" />
+    <meta property="og:title" content="Meshtide: Gradient Wallpapers for Android" />
+    <meta property="og:description" content="Shuffle mesh gradient wallpapers, take colours from a photo, set in one tap." />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/meshtide/feature.png" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      @font-face { font-family: 'Sono'; src: url('/apps/android/meshtide/fonts/sono.ttf') format('truetype'); font-weight: 200 800; font-display: swap; }
+      @font-face { font-family: 'Gabarito'; src: url('/apps/android/meshtide/fonts/gabarito.ttf') format('truetype'); font-weight: 400 900; font-display: swap; }
+      :root {
+        --bg: #e4f6fe; --surface: #f8fdff; --surface-2: #dff0f8; --ink: #2a0c50; --muted: #4a3f62;
+        --line: #c4d9e4; --accent: #9010f0; --on-accent: #ffffff; --accent-soft: #eedcff;
+        --on-accent-soft: #2a0c50; --link: #7409c4; --glow: rgba(42, 12, 80, 0.2);
+        --font-display: 'Gabarito', 'Noto Sans Devanagari', 'Noto Sans JP', 'Noto Sans KR', system-ui, sans-serif;
+        --font-body: 'Sono', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #232327; --surface: #2f2f33; --surface-2: #3f3f44; --ink: #eceaf2; --muted: #c4c2cc;
+          --line: #4a4a50; --accent: #00bfa0; --on-accent: #00251e; --accent-soft: #005143;
+          --on-accent-soft: #d5fff3; --link: #35d9bb; --glow: rgba(0, 0, 0, 0.5);
+        }
+      }
+      .doc { overflow-wrap: anywhere; }
+
+      /* The hero is the product: a soft colour field with mesh pins, and the words on a card over its foot. */
+      .field { position: relative; height: clamp(280px, 46vw, 480px); overflow: hidden;
+        background:
+          radial-gradient(60% 75% at 12% 18%, #8e3cff 0%, transparent 70%),
+          radial-gradient(55% 70% at 78% 12%, #2fd6b4 0%, transparent 70%),
+          radial-gradient(60% 80% at 88% 82%, #ffb547 0%, transparent 70%),
+          radial-gradient(70% 90% at 30% 90%, #ff5c9a 0%, transparent 72%),
+          #b79cf0; }
+      .field svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .field path { fill: none; stroke: rgba(255,255,255,.75); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+      .pin { position: absolute; width: 16px; height: 16px; margin: -8px; border-radius: 50%;
+        border: 3px solid #fff; box-shadow: 0 0 0 1.5px rgba(0,0,0,.55); }
+      .lead { position: relative; margin-top: -88px; }
+      .lead-card { background: var(--surface); border: 1px solid var(--line); border-radius: 32px;
+        box-shadow: 0 32px 64px -40px var(--glow); padding: var(--s-8); }
+      .lead-card .icon { width: 80px; height: 80px; border-radius: 22px; }
+      .lead-card h1 { font-family: var(--font-display); font-size: var(--t-3xl); font-weight: 700; margin: var(--s-4) 0 0; letter-spacing: -0.02em; }
+      .lead-card .tagline { font-size: var(--t-xl); line-height: 1.45; color: var(--muted); max-width: 36rem; margin: var(--s-2) 0 0; }
+      .lead-card .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+      @media (max-width: 599px) { .lead-card { padding: var(--s-6) var(--s-5); } .lead { margin-top: -56px; } }
+      .moves { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4);
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+      .moves li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+      .moves .swatch { height: 72px; }
+      .moves .one { background: linear-gradient(100deg, #8e3cff, #ff5c9a 45%, #ffb547); }
+      .moves .two { background: radial-gradient(120% 160% at 20% 30%, #2fd6b4, #3a7bd5 55%, #2a0c50); }
+      .moves .three { background: repeating-linear-gradient(115deg, #ffb547 0 28px, #ff5c9a 28px 52px, #8e3cff 52px 84px); }
+      .moves h3 { font-family: var(--font-display); font-size: var(--t-xl); margin: var(--s-4) var(--s-5) 0; }
+      .moves p { margin: var(--s-2) var(--s-5) var(--s-5); color: var(--muted); }
+      .keeps { display: grid; gap: var(--s-6) var(--s-10); margin: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+      .keeps dt { font-family: var(--font-display); font-weight: 700; font-size: var(--t-lg); display: flex; gap: var(--s-3); align-items: center; }
+      .keeps dt::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--muted); flex: none; }
+      .keeps dd { margin: var(--s-2) 0 0 var(--s-6); color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Meshtide</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="field" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M8 30 L36 16 L68 26 L92 14 M18 62 L50 48 L80 60 M8 30 L18 62 M36 16 L50 48 M68 26 L80 60"/></svg>
+        <span class="pin" style="left:8%;top:30%;background:#8e3cff"></span><span class="pin" style="left:36%;top:16%;background:#a47be8"></span><span class="pin" style="left:68%;top:26%;background:#2fd6b4"></span><span class="pin" style="left:92%;top:14%;background:#57c7c0"></span><span class="pin" style="left:18%;top:62%;background:#ff5c9a"></span><span class="pin" style="left:50%;top:48%;background:#e77fb0"></span><span class="pin" style="left:80%;top:60%;background:#ffb547"></span>
+      </div>
+
+      <section class="wrap lead">
+        <div class="lead-card">
+          <img class="icon" src="/apps/android/meshtide/icon.png" width="80" height="80" alt="Meshtide icon" />
+          <h1>Meshtide</h1>
+          <p class="tagline">Make your own wallpapers on your phone: shuffle a new one, bend it, set it.</p>
+          <div class="actions">
+              <a class="btn btn-primary" href="https://github.com/halumz/halumz.github.io/releases/download/meshtide-v1.0.0-beta/meshtide-1.0.0-1-testads.apk" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+                Download test APK
+              </a>
+            <a class="btn btn-quiet" href="/apps/android/meshtide/privacy/">Privacy policy</a>
+          </div>
+            <p class="install-note rise rise-3">
+              Test version 1.0.0, 5.2 MB, with Google's test ads. Before you install the Google Play
+              version later, back up your data in the app and uninstall this one.
+            </p>
+          <ul class="facts" aria-label="At a glance">
+            <li>Free, with ads</li>
+            <li>Works offline</li>
+            <li>No account</li>
+            <li>Android 8.0 and up</li>
+            <li>7 languages</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="moves-title">
+        <div class="wrap">
+          <h2 id="moves-title">Three moves to a wallpaper</h2>
+          <ol class="moves">
+            <li><div class="swatch one"></div><h3>Shuffle</h3><p>A mesh gradient, a linear or radial blend, or a geometric pattern, painted from a random seed. Lock the colours you love and shuffle the rest.</p></li>
+            <li><div class="swatch two"></div><h3>Tune</h3><p>Drag the pins to bend a mesh, adjust warp, softness, flow and grain, or take the colours from one of your photos.</p></li>
+            <li><div class="swatch three"></div><h3>Set</h3><p>Put it on your home screen, your lock screen or both, sized for your phone, tablet or foldable.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="shots-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="shots-title">A look inside</h2>
+        </div>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots, scroll sideways for more">
+            <li><img src="/apps/android/meshtide/screens/01-create.jpg" width="540" height="960" alt="A new wallpaper with every Shuffle" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/meshtide/screens/02-patterns.jpg" width="540" height="960" alt="Soft gradients and geometric patterns" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/meshtide/screens/03-pins.jpg" width="540" height="960" alt="Drag the pins to bend the colours" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/meshtide/screens/04-colour.jpg" width="540" height="960" alt="Lock and fine-tune every colour" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/meshtide/screens/05-set.jpg" width="540" height="960" alt="Home screen, lock screen or both" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/meshtide/screens/06-library.jpg" width="540" height="960" alt="Keep your favourites as tiny recipes" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/meshtide/screens/07-daily.jpg" width="540" height="960" alt="A new one every morning" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/meshtide/screens/08-grain.jpg" width="540" height="960" alt="Grain, dots and colours from your photos" loading="lazy" decoding="async" /></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="keeps-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="keeps-title">Yours, and it stays with you</h2>
+          <dl class="keeps">
+            <div><dt>Tiny recipes</dt><dd>Every wallpaper is kept as a small recipe, so a favourite can be made again exactly, at any size. Your library holds your favourites and the last 30 you set.</dd></div>
+            <div><dt>Photos stay private</dt><dd>Pick a photo and its colours are worked out on your phone. The photo is never uploaded and never kept.</dd></div>
+            <div><dt>Save and share</dt><dd>Save a picture at screen size or in 4K, or share it with the app you choose.</dd></div>
+            <div><dt>A new one every day</dt><dd>Daily change sets a fresh wallpaper from your favourites or from a mood, without internet.</dd></div>
+            <div><dt>Private and offline</dt><dd>No account. Wallpapers are made on your phone, and you can back up your library to a file.</dd></div>
+            <div><dt>Seven languages</dt><dd>English, Japanese, Korean, Hindi, Spanish, Portuguese and French, in light and dark.</dd></div>
+          </dl>
+          <p class="note">
+            Free with ads. Where available, one payment of Go Ad-Free + Pro removes ads and adds 4K saves, Daily
+            change and 2 more themes.
+          </p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="help-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="help-title">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="/apps/android/meshtide/privacy/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>
+                <div><strong>Privacy policy</strong><span>What stays on your phone, ads and your choices. In 7 languages.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Meshtide">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="https://github.com/halumz/halumz.github.io/releases/download/meshtide-v1.0.0-beta/meshtide-1.0.0-1-testads.apk" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+                <div><strong>Test APK</strong><span>Download version 1.0.0 (5.2 MB) to try it early.</span></div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="/apps/android/meshtide/privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Meshtide">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
