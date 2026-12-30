@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fastlamp: Fasting Timer</title>
+    <meta name="description" content="Intermittent fasting timer with a glow ring, an end alert and a home widget." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/fastlamp/" />
+    <link rel="icon" href="icon.png" />
+    <meta name="theme-color" content="#fef2ca" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#181430" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Fastlamp: Fasting Timer" />
+    <meta property="og:description" content="Intermittent fasting timer with a glow ring, an end alert and a home widget." />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/fastlamp/" />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/fastlamp/feature.png" />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      @font-face { font-family: 'Wick'; src: url('fonts/lora_variable.ttf') format('truetype'); font-weight: 400 700; font-display: swap; }
+      @font-face { font-family: 'Wick Text'; src: url('fonts/readex_pro_variable.ttf') format('truetype'); font-weight: 200 700; font-display: swap; }
+      :root {
+        --bg: #fef2ca; --surface: #fffcf4; --surface-2: #f3e7c2; --ink: #1c1d2a; --muted: #4a4752; --line: #ddd0a8;
+        --accent: #846834; --on-accent: #ffffff; --accent-soft: #dfe3f4; --on-accent-soft: #121a38; --link: #6a5220;
+        --glow: rgba(255, 196, 64, 0.45);
+        --font-display: 'Wick', 'Noto Serif JP', 'Noto Serif KR', 'Noto Serif Devanagari', Georgia, serif;
+        --font-body: 'Wick Text', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #181430; --surface: #221e3c; --surface-2: #2a2646; --ink: #eee8da; --muted: #cbc5d4; --line: #46425e;
+          --accent: #f0ec50; --on-accent: #2a2800; --accent-soft: #293255; --on-accent-soft: #dee3fc; --link: #f0ec50;
+          --glow: rgba(255, 214, 90, 0.22);
+        }
+      }
+      .stage { padding: var(--s-10) var(--s-5) var(--s-8); text-align: center; background: radial-gradient(60% 60% at 50% 30%, var(--glow), transparent 70%); }
+      .stage img.mark { display: block; margin: 0 auto; width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 0 var(--s-12) var(--glow); }
+      .stage h1 { margin: var(--s-5) 0 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(2.75rem, 12vw, 6rem); line-height: 1.1; }
+      .stage .tagline { margin: var(--s-3) auto 0; max-width: 32rem; font-size: var(--t-xl); font-family: var(--font-display); }
+      .stage .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s-3); margin-top: var(--s-6); }
+      .press { max-width: 40rem; margin: var(--s-8) auto 0; }
+      .press img { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+      .page { max-width: 60rem; margin: 0 auto; padding: 0 var(--s-5); }
+      .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin: var(--s-8) 0 0; padding: 0; list-style: none; }
+      .facts li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-pill); padding: var(--s-2) var(--s-4); }
+      .intro { max-width: 40rem; margin: var(--s-8) auto 0; text-align: center; }
+      .part h2, .look-title { margin: var(--s-10) 0 var(--s-5); font-family: var(--font-display); font-weight: 500; font-size: var(--t-2xl); text-align: center; }
+      .lit { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+      .lit li { background: linear-gradient(180deg, var(--surface), var(--surface-2)); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-5); }
+      .lit h3 { margin: 0 0 var(--s-2); font-family: var(--font-display); font-weight: 600; font-size: var(--t-lg); }
+      .lit p { margin: 0; color: var(--muted); }
+      .shots img { border-radius: var(--r-sm); border: 1px solid var(--line); }
+      .read { max-width: 40rem; margin: var(--s-8) auto 0; padding: var(--s-5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Fastlamp</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="stage">
+        <img class="mark" src="icon.png" width="256" height="256" alt="" />
+        <h1>Fastlamp</h1>
+        <p class="tagline">A calm lamp for your fasting hours.</p>
+        <p class="muted">Intermittent fasting timer with a glow ring, an end alert and a home widget.</p>
+        <div class="actions">
+          <span class="soon">Coming soon</span>
+        </div>
+        <div class="press"><img src="feature.png" width="1024" height="500" alt="Fastlamp: a brass lamp inside a glow ring" /></div>
+      </section>
+      <div class="page">
+        <ul class="facts">
+          <li>Free, with ads</li>
+          <li>Works offline</li>
+          <li>No account</li>
+          <li>For adults 18+</li>
+          <li>Android 8.0 and up</li>
+          <li>7 languages</li>
+        </ul>
+        <div class="intro">
+          <p>Pick your fasting schedule, tap Start, and a small brass lamp keeps time while you get on with your day. Its glow ring fills as the hours pass, so you can see how long you have fasted and how long is left.</p>
+          <p class="muted">Free with ads. One payment of Go Ad-Free + Pro removes ads and adds custom fasting lengths and presets, statistics and 2 more themes, where Google Play offers it. Available in English, Japanese, Korean, Hindi, Spanish, Portuguese and French.</p>
+        </div>
+        <section class="part" aria-labelledby="does">
+          <h2 id="does">What it does</h2>
+          <ul class="lit">
+            <li><h3>Pick a schedule</h3><p>Presets for 12:12, 14:10, 16:8, 18:6 and 20:4: your fasting hours, then your eating window. Started earlier than you meant? Edit the start time.</p></li>
+            <li><h3>Time left, everywhere</h3><p>The glow ring and a countdown on the timer, a quiet notification, one alert when your fast is complete and a home-screen widget.</p></li>
+            <li><h3>A plain record</h3><p>History of every fast with your total fasted hours and your streak of days. Edit or delete a past fast.</p></li>
+            <li><h3>Private and offline</h3><p>No account and no cloud. Your fasting history stays on your phone, and you can back it up to a file, free.</p></li>
+          </ul>
+        </section>
+        <div class="read"><p><strong>Please read.</strong> Fastlamp is a timer for the schedule you choose and gives no health advice. It is not for anyone under 18, pregnant or breastfeeding, or with an eating disorder. Fastlamp is not a medical device and does not diagnose, treat, cure, or prevent any medical condition. Consult a healthcare professional for medical advice, diagnosis, or treatment, and before you start fasting.</p></div>
+      </div>
+      <section aria-labelledby="look">
+        <h2 class="look-title" id="look" style="margin: var(--s-10) auto var(--s-4); font-family: var(--font-display); text-align: center;">A look inside</h2>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots">
+            <li><img src="screens/01-ring.jpg" width="540" height="960" loading="lazy" alt="Your fasting hours, at a glance" /></li>
+            <li><img src="screens/02-schedules.jpg" width="540" height="960" loading="lazy" alt="Pick a schedule, tap Start" /></li>
+            <li><img src="screens/03-notification.jpg" width="540" height="960" loading="lazy" alt="Time left, counting down" /></li>
+            <li><img src="screens/04-widget.jpg" width="540" height="960" loading="lazy" alt="The ring on your home screen" /></li>
+            <li><img src="screens/05-history.jpg" width="540" height="960" loading="lazy" alt="A plain record of every fast" /></li>
+            <li><img src="screens/06-done.jpg" width="540" height="960" loading="lazy" alt="One alert when you reach your goal" /></li>
+            <li><img src="screens/07-edit-start.jpg" width="540" height="960" loading="lazy" alt="Forgot to start? Edit the time" /></li>
+            <li><img src="screens/08-note.jpg" width="540" height="960" loading="lazy" alt="A timer, not medical advice" /></li>
+          </ul>
+        </div>
+      </section>
+      <div class="page">
+        <section class="part" aria-labelledby="help">
+          <h2 id="help">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="privacy/">
+                <div><strong>Privacy policy</strong><span>What stays on your phone, and what the ads collect.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Fastlamp">
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>&copy; 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Fastlamp">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
