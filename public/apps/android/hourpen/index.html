@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hourpen: Time Block Planner</title>
+    <meta name="description" content="Time blocking made simple: drag tasks from your Inbox onto the day." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/hourpen/" />
+    <link rel="icon" href="icon.png" />
+    <meta name="theme-color" content="#c7dbe0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#182224" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Hourpen: Time Block Planner" />
+    <meta property="og:description" content="Time blocking made simple: drag tasks from your Inbox onto the day." />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/hourpen/" />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/hourpen/feature.png" />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      @font-face { font-family: 'Film'; src: url('fonts/wix_madefor_text_regular.ttf') format('truetype'); font-weight: 400 500; font-display: swap; }
+      @font-face { font-family: 'Film'; src: url('fonts/wix_madefor_text_semibold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+      @font-face { font-family: 'Film'; src: url('fonts/wix_madefor_text_bold.ttf') format('truetype'); font-weight: 700 900; font-display: swap; }
+      @font-face { font-family: 'Scale'; src: url('fonts/azeret_mono_medium.ttf') format('truetype'); font-weight: 400 700; font-display: swap; }
+      :root {
+        --bg: #c7dbe0; --surface: #eaf1f3; --surface-2: #d8e6e9; --ink: #0f1a2b; --muted: #2c3a4a; --line: #9fb1b8;
+        --accent: #5037c6; --on-accent: #f1f6f7; --accent-soft: #dcd7f4; --on-accent-soft: #241959; --link: #3f2aa6;
+        --glow: rgba(80, 55, 198, 0.18); --scale: #4d5d68;
+        --font-display: 'Film', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', system-ui, sans-serif;
+        --font-body: 'Film', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #182224; --surface: #222c2e; --surface-2: #2a3436; --ink: #e3eef0; --muted: #b3c3c7; --line: #515b5d;
+          --accent: #18f7ad; --on-accent: #182224; --accent-soft: #187358; --on-accent-soft: #e8fff5; --link: #18f7ad;
+          --glow: rgba(24, 247, 173, 0.16); --scale: #95a3a6;
+        }
+      }
+      /* A strip of film: the hour scale along its foot, a registration cross beside the name. */
+      .film { padding: var(--s-10) var(--s-5) 0; text-align: center; }
+      .film h1 { display: inline-block; position: relative; margin: 0; font-size: clamp(3rem, 14vw, 6.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+      .film h1::after { content: '+'; position: absolute; top: -0.1em; right: -0.45em; font-family: 'Scale', monospace; font-size: 0.4em; color: var(--accent); }
+      .film .tagline { margin: var(--s-3) auto 0; max-width: 32rem; font-size: var(--t-xl); }
+      .film .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin-top: var(--s-6); }
+      .scale { height: 28px; margin: var(--s-8) calc(-1 * var(--s-5)) 0; border-bottom: 1px solid var(--scale);
+        background: repeating-linear-gradient(90deg, var(--scale) 0 2px, transparent 2px 64px) bottom / 100% 24px no-repeat,
+          repeating-linear-gradient(90deg, var(--scale) 0 1px, transparent 1px 16px) bottom / 100% 10px no-repeat; }
+      .plate { max-width: 40rem; margin: var(--s-8) auto 0; }
+      .plate img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 12px 32px var(--glow); }
+      .page { max-width: 60rem; margin: 0 auto; padding: 0 var(--s-5); }
+      .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin: var(--s-8) 0 0; padding: 0; list-style: none; font-family: 'Scale', var(--font-body); font-size: var(--t-sm, 0.875rem); }
+      .facts li { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: var(--s-2) var(--s-3); }
+      .intro { max-width: 40rem; margin: var(--s-8) auto 0; text-align: center; }
+      .part h2, .look-title { margin: var(--s-10) 0 var(--s-5); font-size: var(--t-2xl); font-weight: 700; text-align: center; }
+      .blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+      .blocks li { border: 2px solid var(--pen); background: var(--fill); color: var(--on-fill); border-radius: 6px; padding: var(--s-5); }
+      .blocks h3 { margin: 0 0 var(--s-2); font-size: var(--t-lg); font-weight: 700; }
+      .blocks p { margin: 0; }
+      .b1 { --fill: #d7d2ff; --pen: #5155ab; --on-fill: #252544; } .b2 { --fill: #a3e2e4; --pen: #02696c; --on-fill: #002d2f; }
+      .b3 { --fill: #c0e0bc; --pen: #2d6b2d; --on-fill: #172d16; } .b4 { --fill: #e7d6a8; --pen: #6f5d00; --on-fill: #302706; }
+      .b5 { --fill: #ffcdaf; --pen: #944a12; --on-fill: #3d210c; }
+      @media (prefers-color-scheme: dark) {
+        .b1 { --fill: #44426b; --pen: #b2adfe; --on-fill: #f1effb; } .b2 { --fill: #034f51; --pen: #49c7cb; --on-fill: #e6f3f4; }
+        .b3 { --fill: #324d30; --pen: #8ec389; --on-fill: #ebf3ea; } .b4 { --fill: #51461f; --pen: #ccb468; --on-fill: #f5f0e6; }
+        .b5 { --fill: #643e25; --pen: #f2a472; --on-fill: #fbeee7; }
+      }
+      .shots img { border-radius: 10px; border: 1px solid var(--line); }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Hourpen</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="film" aria-labelledby="name">
+        <h1 id="name">Hourpen</h1>
+        <p class="tagline">Time blocking made simple: drag tasks from your Inbox onto the day.</p>
+        <div class="actions">
+          <span class="soon">Coming soon</span>
+          <a class="btn btn-quiet" href="privacy/">Privacy policy</a>
+        </div>
+        <div class="scale" aria-hidden="true"></div>
+        <div class="plate"><img src="feature.png" width="1024" height="500" alt="Hourpen: three plotted blocks on a strip of film with an hour scale" /></div>
+      </section>
+      <div class="page">
+        <ul class="facts">
+          <li>Free, with ads</li>
+          <li>Works offline</li>
+          <li>No account</li>
+          <li>Android 8.0 and up</li>
+          <li>7 languages</li>
+        </ul>
+        <div class="intro">
+          <p>Hourpen is a time block planner for your phone. Give every task a time, see at a glance what fits in your day, and close the day calmly.</p>
+          <p class="muted">Free with ads. One payment of Go Ad-Free + Pro removes ads and adds unlimited routines, your phone's calendar events on your day (read-only) and 2 more themes, where Google Play offers it. Available in English, Japanese, Korean, Hindi, Spanish, Portuguese and French.</p>
+        </div>
+        <section class="part" aria-labelledby="does">
+          <h2 id="does">What it does</h2>
+          <ul class="blocks">
+            <li class="b1"><h3>Your day on a timeline</h3><p>Blocks in 15-minute steps. Tap a time to add one, drag to move it, pull its edge to make it longer. If a slot is taken, it slides to the nearest free time, with Undo.</p></li>
+            <li class="b2"><h3>Drag from the Inbox</h3><p>Jot down tasks without a time, then drag each onto a free slot, or tap Place and pick from the next free times. A screen reader and a keyboard work too.</p></li>
+            <li class="b3"><h3>Routines that repeat</h3><p>Lunch, a morning walk, a weekly class: set the days and the time once, and they appear on your planner by themselves.</p></li>
+            <li class="b4"><h3>Close the day</h3><p>Mark what got done, move the rest to tomorrow or drop it. No streaks and no guilt.</p></li>
+            <li class="b5"><h3>Reminders and a widget</h3><p>Optional reminders when a block starts, and a home-screen widget that shows what is on now and what is next. Your plans stay on your phone.</p></li>
+          </ul>
+        </section>
+      </div>
+      <section aria-labelledby="look">
+        <h2 class="look-title" id="look" style="margin: var(--s-10) auto var(--s-4); text-align: center;">A look inside</h2>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots">
+            <li><img src="screens/01-day.jpg" width="540" height="960" loading="lazy" alt="See your day as blocks of time" /></li>
+            <li><img src="screens/02-drag.jpg" width="540" height="960" loading="lazy" alt="Drag a task onto the day" /></li>
+            <li><img src="screens/03-place.jpg" width="540" height="960" loading="lazy" alt="Or tap to pick a free time" /></li>
+            <li><img src="screens/04-inbox.jpg" width="540" height="960" loading="lazy" alt="Catch every task in the Inbox" /></li>
+            <li><img src="screens/05-review.jpg" width="540" height="960" loading="lazy" alt="Close the day in a minute" /></li>
+            <li><img src="screens/06-routines.jpg" width="540" height="960" loading="lazy" alt="Routines fill themselves in" /></li>
+            <li><img src="screens/07-widget.jpg" width="540" height="960" loading="lazy" alt="What is next, on your home screen" /></li>
+            <li><img src="screens/08-lightbox.jpg" width="540" height="960" loading="lazy" alt="Calm and clear at night" /></li>
+          </ul>
+        </div>
+      </section>
+      <div class="page">
+        <section class="part" aria-labelledby="help">
+          <h2 id="help">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="privacy/">
+                <div><strong>Privacy policy</strong><span>What stays on your phone, the calendar, and what the ads collect.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Hourpen">
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>&copy; 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Hourpen">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
