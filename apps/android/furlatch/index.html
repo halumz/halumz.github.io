@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Furlatch: Pet Care Log for Android</title>
+    <meta name="description" content="Log walks, meals, vet visits and vaccines, with reminders and a photo diary." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/furlatch/" />
+    <link rel="icon" type="image/png" href="/apps/android/furlatch/icon.png" />
+    <meta name="theme-color" content="#f4ffeb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161b14" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/furlatch/" />
+    <meta property="og:title" content="Furlatch: Pet Care Log" />
+    <meta property="og:description" content="Log walks, meals, vet visits and vaccines, with reminders and a photo diary." />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/furlatch/feature.png" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      /* Furlatch: Gatepost and Evening yard (apps/furlatch/design) */
+      @font-face { font-family: "Bree Serif"; src: url("/apps/android/furlatch/fonts/bree_serif_regular.ttf"); font-display: swap; }
+      @font-face { font-family: "Cabin"; src: url("/apps/android/furlatch/fonts/cabin_regular.ttf"); font-display: swap; }
+      @font-face { font-family: "Cabin"; font-weight: 700; src: url("/apps/android/furlatch/fonts/cabin_bold.ttf"); font-display: swap; }
+      :root {
+        --bg: #f4ffeb; --surface: #ffffff; --surface-2: #e9f5de; --ink: #1a2216; --muted: #434f3d;
+        --line: #c3cdba; --accent: #4f6b40; --on-accent: #ffffff; --accent-soft: #d3e8c2;
+        --on-accent-soft: #172c0b; --link: #44602f; --glow: rgba(91, 122, 74, 0.18);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #161b14; --surface: #232821; --surface-2: #2c3229; --ink: #e1e8da; --muted: #bfc9b6;
+          --line: #41493c; --accent: #a6c950; --on-accent: #1a2600; --accent-soft: #2e4420;
+          --on-accent-soft: #cdeb9a; --link: #b5d670; --glow: rgba(0, 0, 0, 0.5);
+        }
+      }
+      body { font-family: "Cabin", system-ui, sans-serif; }
+      h1, h2, h3 { font-family: "Bree Serif", Georgia, serif; font-weight: 400; }
+      .yard { display: block; width: min(100% - 32px, 560px); height: auto; margin: 24px auto 0; }
+      /* Five cards fill their rows: 3 + 2 on a desktop, 2 + 2 + 1 wide between. */
+      @media (min-width: 600px) {
+        .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .feature:last-child { grid-column: 1 / -1; }
+      }
+      @media (min-width: 900px) {
+        .features { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        .feature { grid-column: span 2; }
+        .feature:nth-child(n + 4), .feature:last-child { grid-column: span 3; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Furlatch</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <img class="icon rise" src="/apps/android/furlatch/icon.png" width="128" height="128" alt="Furlatch icon" />
+          <div>
+            <h1 class="rise rise-2">Furlatch</h1>
+            <p class="tagline rise rise-2">Log walks, meals, vet visits and vaccines, with reminders and a photo diary.</p>
+            <div class="actions rise rise-3">
+              <a class="btn btn-primary" href="https://github.com/halumz/halumz.github.io/releases/download/furlatch-v1.0.0-beta/furlatch-1.0.0-1-testads.apk" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+                Download test APK
+              </a>
+              <a class="btn btn-quiet" href="/apps/android/furlatch/privacy/">Privacy policy</a>
+            </div>
+            <p class="install-note rise rise-3">
+              Test version 1.0.0, 5.6 MB, with Google's test ads. Before you install the Google Play
+              version later, back up your data in the app and uninstall this one.
+            </p>
+            <ul class="facts rise rise-3" aria-label="At a glance">
+              <li>Free, with ads</li>
+              <li>Works offline</li>
+              <li>No account</li>
+              <li>Android 8.0 and up</li>
+              <li>7 languages</li>
+            </ul>
+          </div>
+        </div>
+        <div class="yard-row"><svg class="yard rise rise-3" viewBox="0 0 600 190" role="img" aria-label="A garden gate with two pet doors, a dog and a cat"><rect x="0" y="156" width="600" height="34" rx="6" fill="#8aa873"/><rect x="40" y="24" width="40" height="132" rx="20" fill="#5B7A4A"/><rect x="92" y="24" width="40" height="132" rx="20" fill="#5B7A4A"/><rect x="144" y="24" width="40" height="132" rx="20" fill="#5B7A4A"/><rect x="196" y="24" width="40" height="132" rx="20" fill="#5B7A4A"/><rect x="248" y="24" width="40" height="132" rx="20" fill="#5B7A4A"/><rect x="300" y="24" width="40" height="132" rx="20" fill="#5B7A4A"/><rect x="352" y="24" width="40" height="132" rx="20" fill="#5B7A4A"/><rect x="404" y="24" width="40" height="132" rx="20" fill="#5B7A4A"/><rect x="456" y="24" width="40" height="132" rx="20" fill="#5B7A4A"/><rect x="508" y="24" width="40" height="132" rx="20" fill="#5B7A4A"/><rect x="28" y="50" width="544" height="9" fill="#475F3A"/><rect x="28" y="128" width="544" height="9" fill="#475F3A"/><path d="M96 156V112a30 30 0 0 1 60 0v44z" fill="#2c3b23"/><rect x="100" y="68" width="52" height="14" rx="3" fill="#F2D58A"/><circle cx="107" cy="75" r="2" fill="#765600"/><circle cx="145" cy="75" r="2" fill="#765600"/><path d="M444 156V112a30 30 0 0 1 60 0v44z" fill="#2c3b23"/><rect x="448" y="68" width="52" height="14" rx="3" fill="#F2D58A"/><circle cx="455" cy="75" r="2" fill="#765600"/><circle cx="493" cy="75" r="2" fill="#765600"/><g transform="translate(150 96)"><ellipse cx="34" cy="50" rx="24" ry="22" fill="#C98D52"/><ellipse cx="13" cy="22" rx="10" ry="19" fill="#8A5A33"/><ellipse cx="55" cy="22" rx="10" ry="19" fill="#8A5A33"/><circle cx="34" cy="28" r="23" fill="#C98D52"/><ellipse cx="34" cy="36" rx="13" ry="10" fill="#F6EBDD"/><circle cx="25" cy="23" r="3" fill="#23170F"/><circle cx="43" cy="23" r="3" fill="#23170F"/><ellipse cx="34" cy="32" rx="4" ry="3" fill="#23170F"/></g><g transform="translate(372 100)"><ellipse cx="32" cy="48" rx="22" ry="20" fill="#8C8F96"/><path d="M11 24L14 0l18 14zM53 24L50 0L32 14z" fill="#62656D"/><circle cx="32" cy="28" r="22" fill="#8C8F96"/><ellipse cx="32" cy="36" rx="12" ry="9" fill="#F6EBDD"/><circle cx="24" cy="24" r="3" fill="#23170F"/><circle cx="40" cy="24" r="3" fill="#23170F"/><path d="M29 32h6l-3 3z" fill="#23170F"/></g><g fill="#b9c2b0"><rect x="236" y="164" width="34" height="12" rx="6"/><rect x="282" y="170" width="34" height="12" rx="6"/><rect x="328" y="164" width="34" height="12" rx="6"/></g></svg></div>
+      </section>
+
+      <section class="block" aria-labelledby="about-title">
+        <div class="wrap">
+          <h2 id="about-title">A log for the pets you live with</h2>
+          <div class="about">
+            <p>Time a walk, note a meal, keep every vet visit and vaccine date in one place, and get reminders at the times you choose. For dogs, cats, rabbits, birds and every other pet you share a home with.</p>
+            <p class="muted">Furlatch keeps the records you enter and reminds you at the times you choose. It does not give veterinary advice; ask your vet about your pet’s care.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="shots-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="shots-title">A look inside</h2>
+        </div>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots">
+            <li><img src="/apps/android/furlatch/screens/01-pets.jpg" width="540" height="960" alt="Every walk, meal and vet visit" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/furlatch/screens/02-pet.jpg" width="540" height="960" alt="Today at a glance" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/furlatch/screens/03-diary.jpg" width="540" height="960" alt="A photo diary for your pet" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/furlatch/screens/04-reminders.jpg" width="540" height="960" alt="Reminders at your times" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/furlatch/screens/05-walk.jpg" width="540" height="960" alt="Time a walk. No GPS" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/furlatch/screens/06-care.jpg" width="540" height="960" alt="Vaccine dates you won’t lose" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/furlatch/screens/07-visits.jpg" width="540" height="960" alt="Vet visits, kept together" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/furlatch/screens/08-log.jpg" width="540" height="960" alt="It all stays on your phone" loading="lazy" decoding="async" /></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="features-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="features-title">What it does</h2>
+          <ul class="features">
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M10 2h4"/></svg></span>
+              <h3>Everyday care</h3>
+              <p>Start and stop a walk timer or enter the minutes later, with no GPS and no location access. Log meals from your own food list, and weight whenever you check it.</p>
+            </li>
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M12 11v6"/><path d="M9 14h6"/></svg></span>
+              <h3>Vet visits, vaccines and treatments</h3>
+              <p>Keep each visit with its date, reason, notes and cost. Record vaccines and treatments with the date given and the next date your vet gives you.</p>
+            </li>
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span>
+              <h3>Reminders that fit your routine</h3>
+              <p>Meal, walk and medicine reminders on the days you pick, and a heads-up before a date is due. Tap Given on a medicine reminder to log the dose.</p>
+            </li>
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg></span>
+              <h3>A photo diary for each pet</h3>
+              <p>Add dated photos with a short caption. Copies stay inside the app, “On this day” brings back earlier years, and you can share one photo at a time.</p>
+            </li>
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+              <h3>Private and offline</h3>
+              <p>No account and no cloud. Your pets’ records and photos stay on your phone. Back up to a file and move to a new phone, free.</p>
+            </li>
+          </ul>
+          <p class="note">Free with ads, for one pet. Where available, one payment of Go Ad-Free + Pro removes ads and adds unlimited pets, a weight chart, a vet summary PDF to share and 2 more themes.</p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="help-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="help-title">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="/apps/android/furlatch/privacy/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
+                <div><strong>Privacy policy</strong><span>What stays on your phone, ads and your choices. In 7 languages.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Furlatch">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="https://github.com/halumz/halumz.github.io/releases/download/furlatch-v1.0.0-beta/furlatch-1.0.0-1-testads.apk" rel="noopener">
+                <div><strong>Test APK</strong><span>Download version 1.0.0 (5.6 MB) to try it early.</span></div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="/apps/android/furlatch/privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Furlatch">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
