@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cribtally: Baby Feeding Log for Android</title>
+    <meta name="description" content="Baby feeding, sleep and diaper log with big one-thumb buttons for night feeds." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/cribtally/" />
+    <link rel="icon" type="image/png" href="/apps/android/cribtally/icon.png" />
+    <meta name="theme-color" content="#ffe7f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1319" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/cribtally/" />
+    <meta property="og:title" content="Cribtally: Baby Feeding Log" />
+    <meta property="og:description" content="Baby feeding, sleep and diaper log with big one-thumb buttons for night feeds." />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/cribtally/feature.png" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      /* Cribtally: the night nursery (apps/cribtally/design). Its own faces and a slat rail. */
+      @font-face { font-family: "Varela Round"; src: url(/apps/android/cribtally/fonts/varela_round.ttf); font-display: swap; }
+      @font-face { font-family: "Be Vietnam Pro"; src: url(/apps/android/cribtally/fonts/be_vietnam_pro_400.ttf); font-weight: 400; font-display: swap; }
+      @font-face { font-family: "Be Vietnam Pro"; src: url(/apps/android/cribtally/fonts/be_vietnam_pro_600.ttf); font-weight: 600 700; font-display: swap; }
+      :root {
+        --bg: #ffe7f7; --surface: #fff6fc; --surface-2: #f4ddec; --ink: #2a1f25; --muted: #5a4a53;
+        --line: #e6ccda; --accent: #b4387c; --on-accent: #ffffff; --accent-soft: #f4c6de;
+        --on-accent-soft: #3d0b2a; --link: #8e2a62; --glow: rgba(180, 56, 124, 0.16);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1c1319; --surface: #241b20; --surface-2: #31282c; --ink: #ede5d3; --muted: #cfc4c4;
+          --line: #43383f; --accent: #bfb64e; --on-accent: #262306; --accent-soft: #692650;
+          --on-accent-soft: #ffd8ea; --link: #f0a6cc; --glow: rgba(0, 0, 0, 0.5);
+        }
+      }
+      body { font-family: "Be Vietnam Pro", system-ui, sans-serif; }
+      h1, h2, h3 { font-family: "Varela Round", "Be Vietnam Pro", system-ui, sans-serif; }
+      .rail { height: 34px; margin: 0 auto; max-width: 68rem; border-top: 3px solid var(--muted);
+        background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 20px);
+        background-size: 100% 22px; background-repeat: no-repeat; opacity: 0.55; }
+      .night { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+      .night li { border-radius: 24px; padding: 20px 24px; background: var(--surface); border: 1px solid var(--line); }
+      .night li:nth-child(3n + 1) { border-left: 8px solid var(--accent); }
+      .night li:nth-child(3n + 2) { border-left: 8px solid var(--accent-soft); }
+      .night li:nth-child(3n) { border-left: 8px solid var(--muted); }
+      .night h3 { margin: 0 0 6px; }
+      .night p { margin: 0; color: var(--muted); }
+      @media (min-width: 760px) { .night { grid-template-columns: 1fr 1fr; } .night li:first-child { grid-column: 1 / -1; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Cribtally</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <img class="icon rise" src="/apps/android/cribtally/icon.png" width="128" height="128" alt="Cribtally icon" />
+          <div>
+            <h1 class="rise rise-2">Cribtally</h1>
+            <p class="tagline rise rise-2">Baby feeding, sleep and diaper log with big one-thumb buttons for night feeds.</p>
+            <div class="actions rise rise-3">
+              <a class="btn btn-primary" href="https://github.com/halumz/halumz.github.io/releases/download/cribtally-v1.0.0-beta/cribtally-1.0.0-1-testads.apk" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+                Download test APK
+              </a>
+              <a class="btn btn-quiet" href="/apps/android/cribtally/privacy/">Privacy policy</a>
+            </div>
+            <p class="install-note rise rise-3">
+              Test version 1.0.0, 5.5 MB, with Google's test ads. Before you install the Google Play
+              version later, back up your data in the app and uninstall this one.
+            </p>
+            <ul class="facts rise rise-3" aria-label="At a glance">
+              <li>Free, with ads</li>
+              <li>Works offline</li>
+              <li>No account</li>
+              <li>Android 8.0 and up</li>
+              <li>7 languages</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <div class="rail" aria-hidden="true"></div>
+
+      <section class="block" aria-labelledby="about-title">
+        <div class="wrap">
+          <h2 id="about-title">Made for night feeds</h2>
+          <div class="about">
+            <p>Cribtally is a baby tracker and feeding log made for the middle of the night. Big buttons sit at the bottom of the screen, so you can start a feed, a nap or a diaper change with one thumb while you hold your newborn.</p>
+            <p class="muted">It also keeps solids with a short note, weight, length and head size, notes, and milestones in your own words with a photo if you like. Forgot to tap Start? Log a past feed or sleep later.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="shots-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="shots-title">A look inside</h2>
+        </div>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots">
+            <li><img src="/apps/android/cribtally/screens/01-home.jpg" width="540" height="960" alt="Big buttons for one thumb" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/cribtally/screens/02-timer.jpg" width="540" height="960" alt="Time a feed, switch sides" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/cribtally/screens/03-night.jpg" width="540" height="960" alt="Night look for dim rooms" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/cribtally/screens/04-notification.jpg" width="540" height="960" alt="Stop it from the lock screen" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/cribtally/screens/05-diaper.jpg" width="540" height="960" alt="Diapers saved in one tap" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/cribtally/screens/06-sleep.jpg" width="540" height="960" alt="Naps and nights, start to finish" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/cribtally/screens/07-history.jpg" width="540" height="960" alt="Every day in History" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/cribtally/screens/08-share.jpg" width="540" height="960" alt="Send the day to your partner" loading="lazy" decoding="async" /></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="features-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="features-title">What it does</h2>
+          <ul class="night">
+            <li><h3>One thumb, even at 3 a.m.</h3><p>Tap Left or Right to start a breastfeeding timer, switch sides, pause for a burp, then stop. Tap Sleep, and Woke up to save it. Diapers are wet, dirty or both, saved with one tap.</p></li>
+            <li><h3>Last feed, at a glance</h3><p>“Last feed 2 h 14 min ago” sits at the top of the home screen with the side you used last, and today’s feeds, sleep and diapers below it.</p></li>
+            <li><h3>The timer keeps going</h3><p>Close the app or restart your phone. A quiet notification shows the timer, and you can switch sides or stop from your lock screen. Night look dims Cribtally and swaps bright white for warm colors.</p></li>
+            <li><h3>Share with your partner</h3><p>Send a day or week summary as text or PDF to anyone you choose, or copy the whole log to another phone with a backup file.</p></li>
+            <li><h3>Private and offline</h3><p>No account, no cloud, no sync. Your baby’s log stays on your phone. Backup to a file is free.</p></li>
+          </ul>
+          <p class="note">Free with ads. Where available, one payment of Go Ad-Free + Pro removes ads and adds more than one baby (twins too), charts of your own logs, a PIN lock for the app and 3 more themes.</p>
+          <p class="note">Cribtally keeps a record of what you enter. It gives no advice and does not compare your baby with anyone else. Cribtally is not a medical device and does not diagnose, treat, cure, or prevent any medical condition. Consult a doctor or pediatrician for medical advice, diagnosis, or treatment, and with any question about your baby's health.</p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="help-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="help-title">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="/apps/android/cribtally/privacy/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
+                <div><strong>Privacy policy</strong><span>What stays on your phone, ads and your choices. In 7 languages.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Cribtally">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="https://github.com/halumz/halumz.github.io/releases/download/cribtally-v1.0.0-beta/cribtally-1.0.0-1-testads.apk" rel="noopener">
+                <div><strong>Test APK</strong><span>Download version 1.0.0 (5.5 MB) to try it early.</span></div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="/apps/android/cribtally/privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Cribtally">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
