@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cribtally privacy policy</title>
+    <meta name="description" content="How Cribtally: Baby Feeding Log handles your data: an offline log, ads, purchases and your choices." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/cribtally/privacy/" />
+    <link rel="icon" type="image/png" href="/apps/android/cribtally/icon.png" />
+    <meta name="theme-color" content="#ffe7f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1319" media="(prefers-color-scheme: dark)" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      /* Cribtally: the night nursery (apps/cribtally/design). Its own faces and a slat rail. */
+      @font-face { font-family: "Varela Round"; src: url(/apps/android/cribtally/fonts/varela_round.ttf); font-display: swap; }
+      @font-face { font-family: "Be Vietnam Pro"; src: url(/apps/android/cribtally/fonts/be_vietnam_pro_400.ttf); font-weight: 400; font-display: swap; }
+      @font-face { font-family: "Be Vietnam Pro"; src: url(/apps/android/cribtally/fonts/be_vietnam_pro_600.ttf); font-weight: 600 700; font-display: swap; }
+      :root {
+        --bg: #ffe7f7; --surface: #fff6fc; --surface-2: #f4ddec; --ink: #2a1f25; --muted: #5a4a53;
+        --line: #e6ccda; --accent: #b4387c; --on-accent: #ffffff; --accent-soft: #f4c6de;
+        --on-accent-soft: #3d0b2a; --link: #8e2a62; --glow: rgba(180, 56, 124, 0.16);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1c1319; --surface: #241b20; --surface-2: #31282c; --ink: #ede5d3; --muted: #cfc4c4;
+          --line: #43383f; --accent: #bfb64e; --on-accent: #262306; --accent-soft: #692650;
+          --on-accent-soft: #ffd8ea; --link: #f0a6cc; --glow: rgba(0, 0, 0, 0.5);
+        }
+      }
+      body { font-family: "Be Vietnam Pro", system-ui, sans-serif; }
+      h1, h2, h3 { font-family: "Varela Round", "Be Vietnam Pro", system-ui, sans-serif; }
+      .rail { height: 34px; margin: 0 auto; max-width: 68rem; border-top: 3px solid var(--muted);
+        background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 20px);
+        background-size: 100% 22px; background-repeat: no-repeat; opacity: 0.55; }
+      .night { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+      .night li { border-radius: 24px; padding: 20px 24px; background: var(--surface); border: 1px solid var(--line); }
+      .night li:nth-child(3n + 1) { border-left: 8px solid var(--accent); }
+      .night li:nth-child(3n + 2) { border-left: 8px solid var(--accent-soft); }
+      .night li:nth-child(3n) { border-left: 8px solid var(--muted); }
+      .night h3 { margin: 0 0 6px; }
+      .night p { margin: 0; color: var(--muted); }
+      @media (min-width: 760px) { .night { grid-template-columns: 1fr 1fr; } .night li:first-child { grid-column: 1 / -1; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><a href="/apps/android/cribtally/">Cribtally</a></li>
+            <li><span aria-current="page">Privacy policy</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="doc">
+      <h1>Cribtally privacy policy</h1>
+      <p class="muted">Cribtally: Baby Feeding Log (io.github.halumz.cribtally)</p>
+      <nav class="lang" aria-label="Language">
+        <a href="#en" hreflang="en" lang="en">English</a>
+        <a href="#ja" hreflang="ja" lang="ja">日本語</a>
+        <a href="#ko" hreflang="ko" lang="ko">한국어</a>
+        <a href="#hi" hreflang="hi" lang="hi">हिन्दी</a>
+        <a href="#es" hreflang="es-419" lang="es-419">Español (Latinoamérica)</a>
+        <a href="#pt" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+        <a href="#fr" hreflang="fr-CA" lang="fr-CA">Français (Canada)</a>
+      </nav>
+
+      <article id="en" lang="en">
+        <p class="muted">Last updated: 31 December 2026</p>
+        <h2>Summary</h2>
+        <p>Cribtally is a feeding, sleep and diaper log for parents that works offline. There is no account and we run no servers. What you enter about your baby stays on your phone; we never receive it. The free version shows ads from Google AdMob, which collects some device data as described below. Purchases go through Google Play.</p>
+        <h2>Who we are</h2>
+        <p>Cribtally: Baby Feeding Log (io.github.halumz.cribtally) is made by halumz, an independent developer ("we", "us"). Contact: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>.</p>
+        <h2>What is stored on your phone</h2>
+        <ul>
+          <li>Babies: name or nickname, birth date (both optional) and colour.</li>
+          <li>Entries: breast and bottle feeds, solids, sleep, diapers, weight, length and head size, notes and milestones, with their dates, times and time zones.</li>
+          <li>Milestone photos that you pick. The app keeps its own copy, without the location and other details stored in the original file.</li>
+          <li>Running timers, settings, the App lock PIN (only as a scrambled check value), whether you own Go Ad-Free + Pro, when an ad-free day or a video unlock ends and your privacy choices.</li>
+        </ul>
+        <p>None of this is sent to us or to anyone else by the app. There is no cloud copy and no sync.</p>
+        <h2>Notifications, sharing, backups and email</h2>
+        <ul>
+          <li>While a timer runs, a notification shows it. On a locked screen that hides private content it says only that a timer is running; otherwise it can show the baby's name (when you have more than one) and the times. With App lock on, the name is left out.</li>
+          <li>Summaries (text or PDF) leave your phone only when you share or save them, to the app or person you choose.</li>
+          <li>Export in Backup and restore writes one file with names, birth dates, entries and photos to a place you pick. The file is not encrypted: anyone who has it can read it. We never receive it.</li>
+          <li>Android cloud backup is turned off for Cribtally. When you set up a new phone, Android may copy the app's data directly from your old phone.</li>
+          <li>If you email support, we receive your address and message. The draft lists the app version, phone model and Android version and, only if you turn it on, a short list of what the app did recently. You can read it all before you send it. We use it only to answer you.</li>
+        </ul>
+        <h2>Ads (free version)</h2>
+        <p>The free version shows a banner at the bottom of History and, after a new milestone is saved, sometimes a full-screen ad (at most one every 3 minutes, never in the first 24 hours after install and never while a timer runs). A rewarded video plays only when you ask for one. Ads come from Google AdMob (the Google Mobile Ads SDK), which collects and processes:</p>
+        <ul>
+          <li>your IP address, which can be used to estimate your general location;</li>
+          <li>your Android advertising ID and app set ID;</li>
+          <li>interactions with ads and the app, such as app launches, taps and video views;</li>
+          <li>technical information about how the app and the SDK perform, including crash logs.</li>
+        </ul>
+        <p>Google handles this data as an independent controller, and it is encrypted in transit: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> and <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>. Nothing you enter about your baby, and no photo, is passed to the ads SDK. You can reset or delete your advertising ID in your phone's settings. While you own Go Ad-Free + Pro, the app does not load ads.</p>
+        <h2>Privacy messages</h2>
+        <p>Where the law requires it, the app shows Google's privacy message before any ad loads: a consent message in Switzerland, and in US states with privacy laws a message that lets you opt out of the sale or sharing of personal information for targeted advertising. You can change your choice in Settings, Privacy choices.</p>
+        <h2>Purchases and Google Play</h2>
+        <p>Go Ad-Free + Pro is a one-time purchase handled by Google Play; we never see your card details. The app receives only whether you own it and a purchase token, which goes back to Google Play to confirm it. The app may also use Google Play to check for updates, ask for a rating or show our other apps.</p>
+        <h2>Crash reports and usage</h2>
+        <p>We run no crash-reporting or analytics server, and the app sends us nothing about how you use it. It keeps a short note of recent app events and of the last crash on your phone; they leave it only if you include them in a support email. They hold no names, entries, notes or photos. If your phone is set to share usage and technical data, Google Play may give us anonymous crash and performance reports.</p>
+        <h2>Permissions</h2>
+        <ul>
+          <li>Notifications: the running-timer notification, asked when you first start a timer. Timers work without it.</li>
+          <li>Run at startup: to put a running timer's notification back after a restart.</li>
+          <li>Vibration: a light tap when you save.</li>
+          <li>Biometrics: optional unlock of App lock with your phone's own fingerprint or face.</li>
+          <li>Internet and network state: for ads, purchases and update checks. Logging works offline.</li>
+          <li>Advertising ID and ad services: used by the ads SDK.</li>
+          <li>Billing: for Go Ad-Free + Pro.</li>
+          <li>Keep awake and foreground service: declared by an Android library the app uses to tidy shared files; Cribtally runs no service of its own for timers.</li>
+        </ul>
+        <p>The app does not ask for your location, contacts, camera, microphone, storage or media files, health app data or accounts. A photo is picked with Android's own photo picker, which gives the app only that photo.</p>
+        <h2>Not medical advice</h2>
+        <p>Cribtally records what you enter. It is not a medical device and does not diagnose, treat, cure, or prevent any medical condition. Consult a doctor or pediatrician with any question about your baby's health.</p>
+        <h2>Adults only</h2>
+        <p>Cribtally is meant for parents and carers aged 18 and over. It is not directed at children, and we do not knowingly collect personal information from them.</p>
+        <h2>Keeping and deleting your data</h2>
+        <ul>
+          <li>Data on your phone stays until you delete it: delete entries or a baby in the app, clear the app's storage in your phone's settings, or uninstall the app. We hold no copy.</li>
+          <li>Shared summaries and backup files stay where you sent or saved them until you delete them there.</li>
+          <li>Ad data collected by Google is kept under Google's policies. You can manage ad settings at <a href="https://myadcenter.google.com">myadcenter.google.com</a>.</li>
+          <li>Support emails are deleted once your question is resolved, or when you ask.</li>
+        </ul>
+        <h2>Security</h2>
+        <p>Data on your phone is protected by Android's app sandbox and, if you turn it on, App lock. The ads and billing libraries encrypt their network traffic.</p>
+        <h2>Notice for US residents</h2>
+        <p>Under the privacy laws of states such as California, Colorado, Connecticut, Virginia, Utah, Texas and Oregon:</p>
+        <ul>
+          <li>We do not sell personal information for money.</li>
+          <li>Through Google AdMob, identifiers, interactions with ads and the app and approximate location are available to Google for advertising, measurement, analytics and fraud prevention. Some laws call this a "sale", "sharing" or "targeted advertising". To opt out, use Settings, Privacy choices, or delete your advertising ID.</li>
+          <li>You may ask to know, access, correct or delete personal information and may appeal our answer: write to <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a> and we reply within 45 days. We will not discriminate against you for using these rights.</li>
+        </ul>
+        <h2>Notice for users in Switzerland</h2>
+        <ul>
+          <li>Controller: halumz (contact above). Before personalised ads are shown the app asks for your consent, which you can withdraw in Settings, Privacy choices.</li>
+          <li>Google may process ad data in other countries, including the United States, relying on the Swiss-US Data Privacy Framework and standard contractual clauses.</li>
+          <li>You may request information, correction and deletion, object to the use of your data and complain to the Federal Data Protection and Information Commissioner (FDPIC).</li>
+        </ul>
+        <h2>Changes and contact</h2>
+        <p>If the app or this policy changes, we update this page and the date above. Contact: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>.</p>
+      </article>
+
+      <article id="ja" lang="ja">
+        <p class="muted">最終更新日:2026年12月31日</p>
+        <h2>概要</h2>
+        <p>Cribtallyは、オフラインで使える保護者向けの授乳・睡眠・おむつの記録アプリです。アカウントはなく、当方はサーバーを運用していません。赤ちゃんについて入力した内容はスマートフォンに保存され、当方が受け取ることはありません。無料版にはGoogle AdMobの広告が表示され、AdMobは下記の端末データを収集します。購入はGoogle Playを通じて行われます。</p>
+        <h2>運営者</h2>
+        <p>Cribtally: Baby Feeding Log(io.github.halumz.cribtally)は個人開発者halumz(以下「当方」)が作成しています。連絡先:<a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a></p>
+        <h2>スマートフォンに保存されるもの</h2>
+        <ul>
+          <li>赤ちゃん:名前またはニックネーム、生年月日(どちらも任意)、色。</li>
+          <li>記録:母乳と哺乳びんの授乳、離乳食、睡眠、おむつ、体重・身長・頭囲、メモと記念日。それぞれの日付、時刻、タイムゾーン。</li>
+          <li>選んだ記念日の写真。アプリはコピーを保存し、元のファイルの位置情報などの付加情報は含めません。</li>
+          <li>動作中のタイマー、設定、アプリロックのPIN(照合用に変換した値のみ)、Go Ad-Free + Proの購入状況、広告なしの日や動画で解除した機能の期限、プライバシーの選択。</li>
+        </ul>
+        <p>これらをアプリが当方や第三者に送ることはありません。クラウドへの保存や同期もありません。</p>
+        <h2>通知、共有、バックアップ、メール</h2>
+        <ul>
+          <li>タイマーの動作中は通知が表示されます。内容を隠す設定のロック画面では、タイマーが動作中であることだけを表示します。それ以外では、赤ちゃんが2人以上の場合の名前と時間が表示されることがあります。アプリロックがオンの場合、名前は表示しません。</li>
+          <li>まとめ(テキストまたはPDF)は、共有や保存をしたときに限り、選んだアプリや相手に送られます。</li>
+          <li>「バックアップと復元」のエクスポートは、名前、生年月日、記録、写真を含むファイルを指定の場所に作成します。ファイルは暗号化されないため、入手した人は内容を読めます。当方が受け取ることはありません。</li>
+          <li>Androidのクラウドバックアップはオフにしています。新しいスマートフォンの設定時に、Androidが古い端末からアプリのデータを直接コピーする場合があります。</li>
+          <li>サポートにメールを送ると、当方はアドレスと本文を受け取ります。下書きにはアプリのバージョン、機種、Androidのバージョンが入り、オンにした場合のみアプリの最近の動作の短い一覧も入ります。送信前にすべて確認できます。返信にのみ使います。</li>
+        </ul>
+        <h2>広告(無料版)</h2>
+        <p>無料版では、履歴の下部にバナー広告が表示され、新しい記念日を保存した後に全画面広告が表示されることがあります(3分に1回まで、インストールから24時間以内とタイマー動作中は表示しません)。リワード動画は、ご自分で選んだ場合のみ再生されます。広告はGoogle AdMob(Google Mobile Ads SDK)によるもので、次の情報を収集・処理します。</p>
+        <ul>
+          <li>IPアドレス(おおよその位置の推定に使われることがあります)</li>
+          <li>Androidの広告IDとアプリセットID</li>
+          <li>広告とアプリの操作(起動、タップ、動画の視聴など)</li>
+          <li>アプリとSDKの動作に関する技術情報(クラッシュログを含む)</li>
+        </ul>
+        <p>Googleはこのデータを独立した管理者として扱い、通信は暗号化されます:<a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>、<a href="https://policies.google.com/privacy">policies.google.com/privacy</a>。赤ちゃんについて入力した内容や写真が広告SDKに渡ることはありません。広告IDは端末の設定でリセットまたは削除できます。Go Ad-Free + Proをお持ちの間は広告を読み込みません。</p>
+        <h2>プライバシーに関するメッセージ</h2>
+        <p>法律で必要な地域では、広告の読み込み前にGoogleのプライバシーメッセージを表示します。スイスでは同意の確認、プライバシー法のある米国の州ではターゲティング広告のための個人情報の販売や共有を拒否できる画面です。選択は設定の「プライバシーの選択」で変更できます。</p>
+        <h2>購入とGoogle Play</h2>
+        <p>Go Ad-Free + ProはGoogle Playが処理する買い切りの購入で、当方がカード情報を見ることはありません。アプリが受け取るのは購入の有無と購入トークンのみで、確認のためGoogle Playに送られます。更新の確認、評価の依頼、当方の他のアプリの表示にもGoogle Playを使うことがあります。</p>
+        <h2>クラッシュレポートと利用状況</h2>
+        <p>当方はクラッシュレポートや分析のサーバーを運用しておらず、アプリが利用状況を当方に送ることはありません。最近の動作と直近のクラッシュの短い記録は端末内に保存され、サポートのメールに含めた場合にのみ外に出ます。名前、記録、メモ、写真は含まれません。端末で使用状況と診断情報の共有をオンにしている場合、Google Playから匿名のクラッシュ・性能レポートが当方に提供されることがあります。</p>
+        <h2>権限</h2>
+        <ul>
+          <li>通知:タイマーの通知。最初にタイマーを開始したときに確認します。許可しなくてもタイマーは使えます。</li>
+          <li>起動時の実行:再起動後にタイマーの通知を戻すため。</li>
+          <li>バイブレーション:保存したときの軽い振動。</li>
+          <li>生体認証:端末の指紋や顔でアプリロックを解除する場合(任意)。</li>
+          <li>インターネットとネットワークの状態:広告、購入、更新の確認のため。記録はオフラインで使えます。</li>
+          <li>広告IDと広告サービス:広告SDKが使います。</li>
+          <li>課金:Go Ad-Free + Proのため。</li>
+          <li>スリープの防止とフォアグラウンドサービス:共有ファイルの整理に使うAndroidのライブラリが宣言しています。Cribtallyはタイマーのためのサービスを実行しません。</li>
+        </ul>
+        <p>位置情報、連絡先、カメラ、マイク、ストレージやメディア、ヘルスケアアプリのデータ、アカウントは要求しません。写真はAndroidの写真選択ツールで選び、アプリが受け取るのはその写真だけです。</p>
+        <h2>医療上の助言ではありません</h2>
+        <p>Cribtallyは入力した内容を記録するアプリです。医療機器ではなく、病気や症状の診断、治療、治癒、予防を行うものではありません。赤ちゃんの健康について気になることは、医師または小児科医にご相談ください。</p>
+        <h2>対象は大人の方</h2>
+        <p>Cribtallyは18歳以上の保護者や養育者向けです。子ども向けではなく、子どもの個人情報を意図的に収集することはありません。</p>
+        <h2>データの保存と削除</h2>
+        <ul>
+          <li>端末内のデータは削除するまで残ります。アプリで記録や赤ちゃんを削除する、端末の設定でアプリのストレージを消去する、またはアンインストールしてください。当方にコピーはありません。</li>
+          <li>共有したまとめやバックアップファイルは、送信先や保存先で削除するまで残ります。</li>
+          <li>Googleが収集した広告データはGoogleのポリシーに従って保存されます。広告の設定は<a href="https://myadcenter.google.com">myadcenter.google.com</a>で管理できます。</li>
+          <li>サポートのメールは、解決後またはご依頼により削除します。</li>
+        </ul>
+        <h2>セキュリティ</h2>
+        <p>端末内のデータはAndroidのアプリサンドボックスと、オンにした場合はアプリロックで保護されます。広告と課金のライブラリは通信を暗号化します。</p>
+        <h2>米国にお住まいの方へ</h2>
+        <p>カリフォルニア、コロラド、コネチカット、バージニア、ユタ、テキサス、オレゴンなどの州法に基づくお知らせです。</p>
+        <ul>
+          <li>当方は個人情報を金銭と引き換えに販売しません。</li>
+          <li>Google AdMobを通じて、識別子、広告とアプリの操作、おおよその位置が、広告、測定、分析、不正防止のためGoogleに提供されます。法律によっては「販売」「共有」「ターゲティング広告」にあたります。拒否するには設定の「プライバシーの選択」を使うか、広告IDを削除してください。</li>
+          <li>個人情報の開示、訂正、削除を求め、当方の回答に不服を申し立てることができます。<a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>にご連絡ください。45日以内に回答します。権利の行使を理由に不利益な扱いはしません。</li>
+        </ul>
+        <h2>スイスの利用者の方へ</h2>
+        <ul>
+          <li>管理者:halumz(上記の連絡先)。パーソナライズ広告の前に同意を確認します。同意は設定の「プライバシーの選択」で撤回できます。</li>
+          <li>Googleはスイス・米国データプライバシー枠組みと標準契約条項に基づき、米国を含む国外で広告データを処理することがあります。</li>
+          <li>情報の開示、訂正、削除の請求、利用への異議、連邦データ保護情報コミッショナー(FDPIC)への申し立てができます。</li>
+        </ul>
+        <h2>変更と連絡先</h2>
+        <p>アプリや本ポリシーを変更した場合は、このページと日付を更新します。連絡先:<a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a></p>
+      </article>
+
+      <article id="ko" lang="ko">
+        <p class="muted">최종 업데이트: 2026년 12월 31일</p>
+        <h2>요약</h2>
+        <p>Cribtally는 오프라인에서 쓰는 보호자용 수유·수면·기저귀 기록 앱입니다. 계정이 없고 저희는 서버를 운영하지 않습니다. 아기에 대해 입력한 내용은 휴대전화에 저장되며 저희는 받지 않습니다. 무료 버전에는 Google AdMob 광고가 표시되며 아래와 같이 일부 기기 데이터를 수집합니다. 구매는 Google Play를 통해 이루어집니다.</p>
+        <h2>운영자</h2>
+        <p>Cribtally: Baby Feeding Log(io.github.halumz.cribtally)는 개인 개발자 halumz("저희")가 만듭니다. 연락처: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a></p>
+        <h2>휴대전화에 저장되는 정보</h2>
+        <ul>
+          <li>아기: 이름 또는 애칭, 생년월일(둘 다 선택 사항), 색상.</li>
+          <li>기록: 모유 수유와 젖병 수유, 이유식, 수면, 기저귀, 몸무게·키·머리둘레, 메모와 기념일, 각 기록의 날짜·시간·시간대.</li>
+          <li>직접 고른 기념일 사진. 앱은 사본을 보관하며 원본 파일의 위치 등 부가 정보는 담지 않습니다.</li>
+          <li>실행 중인 타이머, 설정, 앱 잠금 PIN(확인용으로 변환한 값만), Go Ad-Free + Pro 보유 여부, 광고 없는 날이나 동영상으로 연 기능의 만료 시각, 개인정보 선택.</li>
+        </ul>
+        <p>앱은 이 정보를 저희나 다른 누구에게도 보내지 않습니다. 클라우드 사본이나 동기화는 없습니다.</p>
+        <h2>알림, 공유, 백업, 이메일</h2>
+        <ul>
+          <li>타이머가 실행되는 동안 알림이 표시됩니다. 내용을 숨기는 잠금 화면에는 타이머가 실행 중이라고만 표시됩니다. 그 밖에는 아기가 둘 이상일 때의 이름과 시간이 보일 수 있습니다. 앱 잠금이 켜져 있으면 이름은 표시하지 않습니다.</li>
+          <li>요약(텍스트 또는 PDF)은 공유하거나 저장할 때에만 선택한 앱이나 사람에게 전달됩니다.</li>
+          <li>백업 및 복원의 내보내기는 이름, 생년월일, 기록, 사진이 담긴 파일을 지정한 위치에 만듭니다. 파일은 암호화되지 않아 파일을 가진 사람은 읽을 수 있습니다. 저희는 받지 않습니다.</li>
+          <li>Android 클라우드 백업은 꺼져 있습니다. 새 휴대전화를 설정할 때 Android가 이전 기기에서 앱 데이터를 직접 복사할 수 있습니다.</li>
+          <li>지원 이메일을 보내면 저희는 주소와 내용을 받습니다. 초안에는 앱 버전, 휴대전화 모델, Android 버전이 들어가며, 켠 경우에만 최근 앱 동작의 짧은 목록이 들어갑니다. 보내기 전에 모두 확인할 수 있고, 답변에만 사용합니다.</li>
+        </ul>
+        <h2>광고(무료 버전)</h2>
+        <p>무료 버전은 기록 화면 아래에 배너를 표시하고, 새 기념일을 저장한 뒤 가끔 전면 광고를 표시합니다(3분에 한 번 이하, 설치 후 24시간 이내와 타이머 실행 중에는 표시하지 않음). 보상형 동영상은 직접 선택할 때만 재생됩니다. 광고는 Google AdMob(Google Mobile Ads SDK)이 제공하며 다음을 수집·처리합니다.</p>
+        <ul>
+          <li>IP 주소(대략적인 위치 추정에 쓰일 수 있음)</li>
+          <li>Android 광고 ID와 앱 세트 ID</li>
+          <li>광고 및 앱 상호작용(앱 실행, 탭, 동영상 시청 등)</li>
+          <li>앱과 SDK의 동작에 관한 기술 정보(비정상 종료 로그 포함)</li>
+        </ul>
+        <p>Google은 이 데이터를 독립된 관리자로서 처리하며 전송 중 암호화됩니다: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>, <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>. 아기에 대해 입력한 내용과 사진은 광고 SDK에 전달되지 않습니다. 광고 ID는 휴대전화 설정에서 재설정하거나 삭제할 수 있습니다. Go Ad-Free + Pro를 보유한 동안에는 광고를 불러오지 않습니다.</p>
+        <h2>개인정보 메시지</h2>
+        <p>법에서 요구하는 지역에서는 광고를 불러오기 전에 Google의 개인정보 메시지를 표시합니다. 스위스에서는 동의 메시지, 개인정보 보호법이 있는 미국 주에서는 맞춤 광고를 위한 개인정보 판매·공유를 거부하는 메시지입니다. 설정의 개인정보 선택에서 바꿀 수 있습니다.</p>
+        <h2>구매와 Google Play</h2>
+        <p>Go Ad-Free + Pro는 Google Play가 처리하는 일회성 구매이며 저희는 카드 정보를 보지 않습니다. 앱은 보유 여부와 구매 토큰만 받고, 확인을 위해 Google Play에 다시 보냅니다. 업데이트 확인, 평가 요청, 저희의 다른 앱 보기에도 Google Play를 사용할 수 있습니다.</p>
+        <h2>비정상 종료 보고와 사용 정보</h2>
+        <p>저희는 비정상 종료 보고나 분석 서버를 운영하지 않으며, 앱은 사용 방식에 대한 어떤 것도 저희에게 보내지 않습니다. 최근 앱 동작과 마지막 비정상 종료의 짧은 기록을 휴대전화에 보관하며, 지원 이메일에 포함할 때에만 전달됩니다. 이름, 기록, 메모, 사진은 담기지 않습니다. 사용·진단 데이터 공유를 켠 휴대전화에서는 Google Play가 익명의 비정상 종료·성능 보고서를 저희에게 제공할 수 있습니다.</p>
+        <h2>권한</h2>
+        <ul>
+          <li>알림: 타이머 알림. 처음 타이머를 시작할 때 묻습니다. 허용하지 않아도 타이머는 작동합니다.</li>
+          <li>시작 시 실행: 다시 시작한 뒤 타이머 알림을 복원합니다.</li>
+          <li>진동: 저장할 때의 가벼운 진동.</li>
+          <li>생체 인식: 휴대전화의 지문이나 얼굴로 앱 잠금 해제(선택).</li>
+          <li>인터넷 및 네트워크 상태: 광고, 구매, 업데이트 확인. 기록은 오프라인에서 됩니다.</li>
+          <li>광고 ID와 광고 서비스: 광고 SDK가 사용합니다.</li>
+          <li>결제: Go Ad-Free + Pro.</li>
+          <li>절전 모드 방지와 포그라운드 서비스: 공유 파일 정리에 쓰는 Android 라이브러리가 선언한 것입니다. Cribtally는 타이머용 서비스를 실행하지 않습니다.</li>
+        </ul>
+        <p>위치, 연락처, 카메라, 마이크, 저장공간이나 미디어 파일, 건강 앱 데이터, 계정은 요청하지 않습니다. 사진은 Android 사진 선택 도구로 고르며 앱은 그 사진만 받습니다.</p>
+        <h2>의학적 조언이 아닙니다</h2>
+        <p>Cribtally는 입력한 내용을 기록합니다. 의료기기가 아니며 어떤 질환도 진단, 치료, 완치 또는 예방하지 않습니다. 아기의 건강이 궁금하면 의사나 소아과 의사와 상담하세요.</p>
+        <h2>성인 전용</h2>
+        <p>Cribtally는 18세 이상의 부모와 보호자를 위한 앱입니다. 어린이를 대상으로 하지 않으며 어린이의 개인정보를 알면서 수집하지 않습니다.</p>
+        <h2>데이터 보관과 삭제</h2>
+        <ul>
+          <li>휴대전화의 데이터는 삭제할 때까지 남습니다. 앱에서 기록이나 아기를 삭제하거나, 설정에서 앱 저장공간을 지우거나, 앱을 삭제하세요. 저희는 사본이 없습니다.</li>
+          <li>공유한 요약과 백업 파일은 보낸 곳이나 저장한 곳에서 삭제할 때까지 남습니다.</li>
+          <li>Google이 수집한 광고 데이터는 Google 정책에 따라 보관됩니다. 광고 설정은 <a href="https://myadcenter.google.com">myadcenter.google.com</a>에서 관리할 수 있습니다.</li>
+          <li>지원 이메일은 문제가 해결되거나 요청하시면 삭제합니다.</li>
+        </ul>
+        <h2>보안</h2>
+        <p>휴대전화의 데이터는 Android 앱 샌드박스와, 켠 경우 앱 잠금으로 보호됩니다. 광고 및 결제 라이브러리는 통신을 암호화합니다.</p>
+        <h2>미국 거주자 안내</h2>
+        <p>캘리포니아, 콜로라도, 코네티컷, 버지니아, 유타, 텍사스, 오리건 등의 개인정보 보호법에 따른 안내입니다.</p>
+        <ul>
+          <li>저희는 돈을 받고 개인정보를 판매하지 않습니다.</li>
+          <li>Google AdMob을 통해 식별자, 광고 및 앱 상호작용, 대략적인 위치가 광고, 측정, 분석, 부정행위 방지를 위해 Google에 제공됩니다. 일부 법은 이를 "판매", "공유" 또는 "맞춤 광고"라고 부릅니다. 거부하려면 설정의 개인정보 선택을 사용하거나 광고 ID를 삭제하세요.</li>
+          <li>개인정보의 열람, 정정, 삭제를 요청하고 저희 답변에 이의를 제기할 수 있습니다. <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>로 보내 주시면 45일 안에 답합니다. 권리 행사를 이유로 차별하지 않습니다.</li>
+        </ul>
+        <h2>스위스 이용자 안내</h2>
+        <ul>
+          <li>관리자: halumz(위의 연락처). 맞춤 광고 전에 동의를 묻고, 설정의 개인정보 선택에서 철회할 수 있습니다.</li>
+          <li>Google은 스위스-미국 데이터 프라이버시 프레임워크와 표준 계약 조항에 따라 미국 등 다른 나라에서 광고 데이터를 처리할 수 있습니다.</li>
+          <li>정보의 열람, 정정, 삭제를 요청하고 이용에 반대하며 연방 데이터 보호 정보 위원(FDPIC)에게 진정할 수 있습니다.</li>
+        </ul>
+        <h2>변경과 연락처</h2>
+        <p>앱이나 이 방침이 바뀌면 이 페이지와 날짜를 갱신합니다. 연락처: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a></p>
+      </article>
+
+      <article id="hi" lang="hi">
+        <p class="muted">आख़िरी अपडेट: 31 दिसंबर 2026</p>
+        <h2>सार</h2>
+        <p>Cribtally माता-पिता के लिए फ़ीड, नींद और डायपर का लॉग है जो ऑफ़लाइन चलता है। कोई खाता नहीं है और हम कोई सर्वर नहीं चलाते। बेबी के बारे में आप जो दर्ज करते हैं वह आपके फ़ोन पर रहता है; वह हम तक कभी नहीं आता। मुफ़्त संस्करण Google AdMob के विज्ञापन दिखाता है, जो नीचे बताए अनुसार फ़ोन का कुछ डेटा लेता है। ख़रीद Google Play से होती है।</p>
+        <h2>हम कौन हैं</h2>
+        <p>Cribtally: Baby Feeding Log (io.github.halumz.cribtally) स्वतंत्र डेवलपर halumz ("हम") का बनाया ऐप है। संपर्क: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a></p>
+        <h2>आपके फ़ोन पर क्या रहता है</h2>
+        <ul>
+          <li>बेबी: नाम या निकनेम, जन्म तारीख़ (दोनों वैकल्पिक) और रंग।</li>
+          <li>एंट्री: ब्रेस्ट और बोतल फ़ीड, ठोस आहार, नींद, डायपर, वज़न, लंबाई और सिर का नाप, नोट और खास पल, उनकी तारीख़, समय और टाइम ज़ोन के साथ।</li>
+          <li>खास पल की वे फ़ोटो जो आप चुनते हैं। ऐप अपनी कॉपी रखता है, मूल फ़ाइल की लोकेशन और दूसरी जानकारी के बिना।</li>
+          <li>चल रहे टाइमर, सेटिंग, ऐप लॉक का PIN (सिर्फ़ जाँच के लिए बदले हुए रूप में), Go Ad-Free + Pro आपके पास है या नहीं, बिना विज्ञापन वाले दिन या वीडियो से खुली सुविधा कब ख़त्म होगी और आपके प्राइवेसी विकल्प।</li>
+        </ul>
+        <p>ऐप इनमें से कुछ भी हमें या किसी और को नहीं भेजता। कोई क्लाउड कॉपी या सिंक नहीं है।</p>
+        <h2>नोटिफ़िकेशन, शेयर, बैकअप और ईमेल</h2>
+        <ul>
+          <li>टाइमर चलते समय एक नोटिफ़िकेशन दिखता है। निजी सामग्री छिपाने वाली लॉक स्क्रीन पर वह सिर्फ़ बताता है कि टाइमर चल रहा है; बाकी जगह बेबी का नाम (जब एक से ज़्यादा हों) और समय दिख सकते हैं। ऐप लॉक चालू होने पर नाम नहीं दिखता।</li>
+          <li>सार (टेक्स्ट या PDF) फ़ोन से तभी बाहर जाता है जब आप उसे अपने चुने ऐप या व्यक्ति को शेयर या सेव करते हैं।</li>
+          <li>बैकअप और रिस्टोर का एक्सपोर्ट नाम, जन्म तारीख़, एंट्री और फ़ोटो वाली एक फ़ाइल आपकी चुनी जगह पर बनाता है। फ़ाइल एन्क्रिप्ट नहीं होती: जिसके पास फ़ाइल हो वह उसे पढ़ सकता है। वह हमें नहीं मिलती।</li>
+          <li>Cribtally के लिए Android क्लाउड बैकअप बंद है। नया फ़ोन सेट करते समय Android पुराने फ़ोन से ऐप का डेटा सीधे कॉपी कर सकता है।</li>
+          <li>सपोर्ट को ईमेल करने पर हमें आपका पता और संदेश मिलता है। ड्राफ़्ट में ऐप संस्करण, फ़ोन मॉडल और Android संस्करण होते हैं, और आप चालू करें तभी ऐप की हाल की गतिविधि की छोटी सूची। भेजने से पहले आप सब पढ़ सकते हैं। इसका उपयोग सिर्फ़ जवाब देने के लिए होता है।</li>
+        </ul>
+        <h2>विज्ञापन (मुफ़्त संस्करण)</h2>
+        <p>मुफ़्त संस्करण हिस्ट्री के नीचे एक बैनर और नया खास पल सेव करने के बाद कभी-कभी पूरी स्क्रीन का विज्ञापन दिखाता है (3 मिनट में ज़्यादा से ज़्यादा एक, इंस्टॉल के पहले 24 घंटों में और टाइमर चलते समय कभी नहीं)। इनाम वाला वीडियो तभी चलता है जब आप माँगें। विज्ञापन Google AdMob (Google Mobile Ads SDK) से आते हैं, जो यह लेता और प्रोसेस करता है:</p>
+        <ul>
+          <li>आपका IP पता, जिससे अनुमानित जगह पता चल सकती है;</li>
+          <li>आपका Android विज्ञापन ID और ऐप सेट ID;</li>
+          <li>विज्ञापनों और ऐप के साथ आपकी क्रियाएँ, जैसे ऐप खोलना, टैप और वीडियो देखना;</li>
+          <li>ऐप और SDK के काम करने की तकनीकी जानकारी, क्रैश लॉग समेत।</li>
+        </ul>
+        <p>Google इस डेटा को स्वतंत्र नियंत्रक के रूप में संभालता है और यह भेजते समय एन्क्रिप्ट होता है: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> और <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>। बेबी के बारे में दर्ज कोई बात और कोई फ़ोटो विज्ञापन SDK को नहीं दी जाती। आप फ़ोन की सेटिंग में विज्ञापन ID रीसेट या डिलीट कर सकते हैं। Go Ad-Free + Pro होने पर ऐप विज्ञापन लोड नहीं करता।</p>
+        <h2>प्राइवेसी संदेश</h2>
+        <p>जहाँ कानून माँगता है, वहाँ ऐप पहले विज्ञापन से पहले Google का प्राइवेसी संदेश दिखाता है: स्विट्ज़रलैंड में सहमति का संदेश, और प्राइवेसी कानून वाले अमेरिकी राज्यों में लक्षित विज्ञापन के लिए निजी जानकारी की बिक्री या साझेदारी से मना करने का संदेश। आप सेटिंग के प्राइवेसी विकल्प में अपनी पसंद बदल सकते हैं।</p>
+        <h2>ख़रीद और Google Play</h2>
+        <p>Go Ad-Free + Pro एक बार की ख़रीद है जिसे Google Play संभालता है; आपके कार्ड की जानकारी हम कभी नहीं देखते। ऐप को सिर्फ़ यह पता चलता है कि ख़रीद आपके पास है और एक ख़रीद टोकन मिलता है, जो पुष्टि के लिए Google Play को लौटाया जाता है। ऐप अपडेट जाँचने, रेटिंग माँगने या हमारे दूसरे ऐप दिखाने के लिए भी Google Play का उपयोग कर सकता है।</p>
+        <h2>क्रैश रिपोर्ट और उपयोग</h2>
+        <p>हम क्रैश रिपोर्ट या एनालिटिक्स का कोई सर्वर नहीं चलाते और ऐप आपके उपयोग के बारे में हमें कुछ नहीं भेजता। वह हाल की घटनाओं और आख़िरी क्रैश का छोटा नोट आपके फ़ोन पर रखता है; वह तभी बाहर जाता है जब आप उसे सपोर्ट ईमेल में शामिल करें। उसमें नाम, एंट्री, नोट या फ़ोटो नहीं होते। अगर आपका फ़ोन उपयोग और तकनीकी डेटा साझा करने पर सेट है, तो Google Play हमें गुमनाम क्रैश और प्रदर्शन रिपोर्ट दे सकता है।</p>
+        <h2>अनुमतियाँ</h2>
+        <ul>
+          <li>नोटिफ़िकेशन: टाइमर का नोटिफ़िकेशन, पहली बार टाइमर शुरू करने पर पूछा जाता है। इसके बिना भी टाइमर चलते हैं।</li>
+          <li>स्टार्टअप पर चलना: फ़ोन रीस्टार्ट होने पर टाइमर का नोटिफ़िकेशन वापस लाने के लिए।</li>
+          <li>वाइब्रेशन: सेव करने पर हल्का कंपन।</li>
+          <li>बायोमेट्रिक्स: फ़ोन के फ़िंगरप्रिंट या चेहरे से ऐप लॉक खोलना (वैकल्पिक)।</li>
+          <li>इंटरनेट और नेटवर्क की स्थिति: विज्ञापन, ख़रीद और अपडेट जाँच के लिए। लॉग करना ऑफ़लाइन चलता है।</li>
+          <li>विज्ञापन ID और विज्ञापन सेवाएँ: विज्ञापन SDK के लिए।</li>
+          <li>बिलिंग: Go Ad-Free + Pro के लिए।</li>
+          <li>फ़ोन जगाए रखना और फ़ोरग्राउंड सेवा: शेयर की गई फ़ाइलें साफ़ करने वाली Android लाइब्रेरी इन्हें घोषित करती है; Cribtally टाइमर के लिए अपनी कोई सेवा नहीं चलाता।</li>
+        </ul>
+        <p>ऐप आपकी लोकेशन, संपर्क, कैमरा, माइक्रोफ़ोन, स्टोरेज या मीडिया फ़ाइलें, हेल्थ ऐप का डेटा या खाते नहीं माँगता। फ़ोटो Android के फ़ोटो पिकर से चुनी जाती है, जो ऐप को सिर्फ़ वही फ़ोटो देता है।</p>
+        <h2>मेडिकल सलाह नहीं</h2>
+        <p>Cribtally आपकी दर्ज बातें रखता है। यह मेडिकल डिवाइस नहीं है और किसी भी बीमारी या स्थिति का निदान, उपचार, इलाज या रोकथाम नहीं करता। बेबी की सेहत से जुड़े सवाल के लिए डॉक्टर या शिशु रोग विशेषज्ञ से सलाह लें।</p>
+        <h2>सिर्फ़ वयस्कों के लिए</h2>
+        <p>Cribtally 18 साल या उससे बड़े माता-पिता और देखभाल करने वालों के लिए है। यह बच्चों के लिए नहीं बना है और हम जानबूझकर उनकी निजी जानकारी नहीं लेते।</p>
+        <h2>डेटा रखना और हटाना</h2>
+        <ul>
+          <li>फ़ोन पर डेटा तब तक रहता है जब तक आप न हटाएँ: ऐप में एंट्री या बेबी डिलीट करें, सेटिंग में ऐप का स्टोरेज साफ़ करें, या ऐप अनइंस्टॉल करें। हमारे पास कोई कॉपी नहीं है।</li>
+          <li>शेयर किए गए सार और बैकअप फ़ाइलें वहीं रहती हैं जहाँ आपने भेजी या सेव की हैं, जब तक आप उन्हें वहाँ से न हटाएँ।</li>
+          <li>Google का लिया विज्ञापन डेटा Google की नीतियों के अनुसार रखा जाता है। विज्ञापन सेटिंग <a href="https://myadcenter.google.com">myadcenter.google.com</a> पर बदली जा सकती हैं।</li>
+          <li>सवाल हल होने पर या आपके कहने पर सपोर्ट ईमेल हटा दिए जाते हैं।</li>
+        </ul>
+        <h2>सुरक्षा</h2>
+        <p>फ़ोन का डेटा Android के ऐप सैंडबॉक्स से और चालू करने पर ऐप लॉक से सुरक्षित रहता है। विज्ञापन और बिलिंग लाइब्रेरी अपना नेटवर्क ट्रैफ़िक एन्क्रिप्ट करती हैं।</p>
+        <h2>अमेरिकी निवासियों के लिए सूचना</h2>
+        <p>कैलिफ़ोर्निया, कोलोराडो, कनेक्टिकट, वर्जीनिया, यूटा, टेक्सस और ओरेगन जैसे राज्यों के प्राइवेसी कानूनों के तहत:</p>
+        <ul>
+          <li>हम पैसे के बदले निजी जानकारी नहीं बेचते।</li>
+          <li>Google AdMob के ज़रिए पहचानकर्ता, विज्ञापनों और ऐप के साथ क्रियाएँ और अनुमानित जगह विज्ञापन, माप, विश्लेषण और धोखाधड़ी रोकने के लिए Google को मिलती हैं। कुछ कानून इसे "बिक्री", "साझेदारी" या "लक्षित विज्ञापन" कहते हैं। मना करने के लिए सेटिंग के प्राइवेसी विकल्प का उपयोग करें या विज्ञापन ID डिलीट करें।</li>
+          <li>आप अपनी निजी जानकारी जानने, देखने, सुधारने या हटाने का अनुरोध और हमारे जवाब पर अपील कर सकते हैं: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a> पर लिखें, हम 45 दिनों में जवाब देंगे। इन अधिकारों के उपयोग पर हम भेदभाव नहीं करेंगे।</li>
+        </ul>
+        <h2>स्विट्ज़रलैंड के उपयोगकर्ताओं के लिए सूचना</h2>
+        <ul>
+          <li>नियंत्रक: halumz (ऊपर दिया संपर्क)। निजी विज्ञापन से पहले ऐप आपकी सहमति पूछता है, जिसे आप सेटिंग के प्राइवेसी विकल्प में वापस ले सकते हैं।</li>
+          <li>Google स्विस-अमेरिकी डेटा प्राइवेसी फ़्रेमवर्क और मानक अनुबंध शर्तों के आधार पर अमेरिका सहित दूसरे देशों में विज्ञापन डेटा प्रोसेस कर सकता है।</li>
+          <li>आप जानकारी, सुधार और हटाने का अनुरोध, डेटा के उपयोग पर आपत्ति और संघीय डेटा संरक्षण और सूचना आयुक्त (FDPIC) से शिकायत कर सकते हैं।</li>
+        </ul>
+        <h2>बदलाव और संपर्क</h2>
+        <p>ऐप या यह नीति बदलने पर हम यह पेज और ऊपर की तारीख़ अपडेट करेंगे। संपर्क: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a></p>
+      </article>
+
+      <article id="es" lang="es-419">
+        <p class="muted">Última actualización: 31 de diciembre de 2026</p>
+        <h2>Resumen</h2>
+        <p>Cribtally es un registro de tomas, sueño y pañales para padres que funciona sin conexión. No hay cuenta y no tenemos servidores. Lo que anotas sobre tu bebé se queda en tu teléfono; nunca lo recibimos. La versión gratuita muestra anuncios de Google AdMob, que recopila algunos datos del dispositivo, como se describe abajo. Las compras se hacen por Google Play.</p>
+        <h2>Quiénes somos</h2>
+        <p>Cribtally: Baby Feeding Log (io.github.halumz.cribtally) es obra de halumz, un desarrollador independiente ("nosotros"). Contacto: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>.</p>
+        <h2>Qué se guarda en tu teléfono</h2>
+        <ul>
+          <li>Bebés: nombre o apodo, fecha de nacimiento (ambos opcionales) y color.</li>
+          <li>Registros: tomas de pecho y biberón, sólidos, sueño, pañales, peso, talla y perímetro de la cabeza, notas y momentos especiales, con sus fechas, horas y zonas horarias.</li>
+          <li>Fotos de momentos que tú eliges. La app guarda su propia copia, sin la ubicación ni otros datos del archivo original.</li>
+          <li>Cronómetros en curso, ajustes, el PIN del bloqueo (solo como valor de comprobación cifrado), si tienes Go Ad-Free + Pro, cuándo termina un día sin anuncios o un desbloqueo por video y tus opciones de privacidad.</li>
+        </ul>
+        <p>La app no nos envía nada de esto ni lo envía a nadie más. No hay copia en la nube ni sincronización.</p>
+        <h2>Notificaciones, compartir, copias y correo</h2>
+        <ul>
+          <li>Mientras corre un cronómetro, lo muestra una notificación. En una pantalla bloqueada que oculta el contenido privado solo dice que hay un cronómetro en curso; si no, puede mostrar el nombre del bebé (cuando hay más de uno) y las horas. Con el bloqueo de la app activado, se omite el nombre.</li>
+          <li>Los resúmenes (texto o PDF) salen de tu teléfono solo cuando los compartes o guardas, hacia la app o persona que elijas.</li>
+          <li>Exportar en Copia y restauración crea un archivo con nombres, fechas de nacimiento, registros y fotos donde tú elijas. El archivo no está cifrado: quien lo tenga puede leerlo. Nunca lo recibimos.</li>
+          <li>La copia en la nube de Android está desactivada para Cribtally. Al configurar un teléfono nuevo, Android puede copiar los datos de la app directamente del anterior.</li>
+          <li>Si escribes a soporte, recibimos tu dirección y tu mensaje. El borrador incluye la versión de la app, el modelo del teléfono y la versión de Android y, solo si lo activas, una lista breve de lo que hizo la app últimamente. Puedes leerlo todo antes de enviarlo. Lo usamos solo para responderte.</li>
+        </ul>
+        <h2>Anuncios (versión gratuita)</h2>
+        <p>La versión gratuita muestra un banner al pie del Historial y, después de guardar un momento nuevo, a veces un anuncio a pantalla completa (como máximo uno cada 3 minutos, nunca en las primeras 24 horas tras la instalación ni mientras corre un cronómetro). Un video con recompensa se reproduce solo cuando lo pides. Los anuncios vienen de Google AdMob (el SDK de Google Mobile Ads), que recopila y procesa:</p>
+        <ul>
+          <li>tu dirección IP, que permite estimar tu ubicación general;</li>
+          <li>tu ID de publicidad de Android y el ID de conjunto de apps;</li>
+          <li>tus interacciones con los anuncios y la app, como aperturas, toques y videos vistos;</li>
+          <li>información técnica sobre el funcionamiento de la app y del SDK, incluidos registros de fallos.</li>
+        </ul>
+        <p>Google trata estos datos como responsable independiente y se cifran en tránsito: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> y <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>. Nada de lo que anotas sobre tu bebé, ni ninguna foto, se entrega al SDK de anuncios. Puedes restablecer o borrar tu ID de publicidad en los ajustes del teléfono. Mientras tengas Go Ad-Free + Pro, la app no carga anuncios.</p>
+        <h2>Mensajes de privacidad</h2>
+        <p>Donde la ley lo exige, la app muestra el mensaje de privacidad de Google antes de cargar anuncios: de consentimiento en Suiza, y en estados de EE. UU. con leyes de privacidad, uno que permite rechazar la venta o el intercambio de datos personales para publicidad dirigida. Puedes cambiar tu elección en Ajustes, Opciones de privacidad.</p>
+        <h2>Compras y Google Play</h2>
+        <p>Go Ad-Free + Pro es una compra única que gestiona Google Play; nunca vemos los datos de tu tarjeta. La app solo recibe si la tienes y un token de compra, que devuelve a Google Play para confirmarla. La app también puede usar Google Play para buscar actualizaciones, pedir una calificación o mostrar nuestras otras apps.</p>
+        <h2>Informes de fallos y uso</h2>
+        <p>No tenemos servidores de informes de fallos ni de analítica, y la app no nos envía nada sobre cómo la usas. Guarda en tu teléfono una nota breve de eventos recientes y del último fallo; solo sale si la incluyes en un correo a soporte. No contiene nombres, registros, notas ni fotos. Si tu teléfono comparte datos de uso y técnicos, Google Play puede darnos informes anónimos de fallos y rendimiento.</p>
+        <h2>Permisos</h2>
+        <ul>
+          <li>Notificaciones: la del cronómetro, que se pide al iniciar el primero. Los cronómetros funcionan sin ella.</li>
+          <li>Ejecutarse al inicio: para recuperar la notificación de un cronómetro tras reiniciar.</li>
+          <li>Vibración: un toque suave al guardar.</li>
+          <li>Biometría: desbloqueo opcional con la huella o el rostro de tu teléfono.</li>
+          <li>Internet y estado de la red: para anuncios, compras y actualizaciones. Registrar funciona sin conexión.</li>
+          <li>ID de publicidad y servicios de anuncios: los usa el SDK de anuncios.</li>
+          <li>Facturación: para Go Ad-Free + Pro.</li>
+          <li>Mantener activo y servicio en primer plano: los declara una biblioteca de Android que ordena los archivos compartidos; Cribtally no ejecuta ningún servicio propio para los cronómetros.</li>
+        </ul>
+        <p>La app no pide ubicación, contactos, cámara, micrófono, almacenamiento o archivos multimedia, datos de apps de salud ni cuentas. Las fotos se eligen con el selector de fotos de Android, que entrega a la app solo esa foto.</p>
+        <h2>No es consejo médico</h2>
+        <p>Cribtally registra lo que anotas. No es un dispositivo médico y no diagnostica, trata, cura ni previene ninguna afección médica. Consulta a un médico o pediatra ante cualquier duda sobre la salud de tu bebé.</p>
+        <h2>Solo para adultos</h2>
+        <p>Cribtally es para madres, padres y cuidadores de 18 años o más. No está dirigida a niños y no recopilamos a sabiendas sus datos personales.</p>
+        <h2>Conservar y borrar tus datos</h2>
+        <ul>
+          <li>Los datos del teléfono permanecen hasta que los borres: elimina registros o un bebé en la app, borra el almacenamiento de la app en los ajustes o desinstálala. No tenemos copia.</li>
+          <li>Los resúmenes y archivos de copia siguen donde los enviaste o guardaste hasta que los borres allí.</li>
+          <li>Los datos publicitarios que recopila Google se conservan según sus políticas. Puedes gestionar los anuncios en <a href="https://myadcenter.google.com">myadcenter.google.com</a>.</li>
+          <li>Los correos de soporte se borran cuando se resuelve tu consulta o cuando lo pidas.</li>
+        </ul>
+        <h2>Seguridad</h2>
+        <p>Los datos del teléfono están protegidos por el aislamiento de apps de Android y, si lo activas, por el bloqueo de la app. Las bibliotecas de anuncios y facturación cifran su tráfico.</p>
+        <h2>Aviso para residentes de EE. UU.</h2>
+        <p>Según las leyes de privacidad de estados como California, Colorado, Connecticut, Virginia, Utah, Texas y Oregón:</p>
+        <ul>
+          <li>No vendemos datos personales a cambio de dinero.</li>
+          <li>Mediante Google AdMob, los identificadores, las interacciones con anuncios y la app y la ubicación aproximada quedan a disposición de Google para publicidad, medición, analítica y prevención del fraude. Algunas leyes lo llaman "venta", "intercambio" o "publicidad dirigida". Para rechazarlo, usa Ajustes, Opciones de privacidad, o borra tu ID de publicidad.</li>
+          <li>Puedes pedir saber, acceder, corregir o borrar tus datos personales y apelar nuestra respuesta: escribe a <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a> y contestaremos en 45 días. No te discriminaremos por ejercer estos derechos.</li>
+        </ul>
+        <h2>Aviso para usuarios en Suiza</h2>
+        <ul>
+          <li>Responsable: halumz (contacto arriba). Antes de mostrar anuncios personalizados, la app pide tu consentimiento, que puedes retirar en Ajustes, Opciones de privacidad.</li>
+          <li>Google puede tratar datos publicitarios en otros países, incluido Estados Unidos, conforme al Marco de Privacidad de Datos Suiza-EE. UU. y a cláusulas contractuales tipo.</li>
+          <li>Puedes pedir información, rectificación y supresión, oponerte al uso de tus datos y reclamar ante el Comisionado Federal de Protección de Datos e Información (PFPDT).</li>
+        </ul>
+        <h2>Cambios y contacto</h2>
+        <p>Si la app o esta política cambian, actualizaremos esta página y la fecha. Contacto: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>.</p>
+      </article>
+
+      <article id="pt" lang="pt-BR">
+        <p class="muted">Última atualização: 31 de dezembro de 2026</p>
+        <h2>Resumo</h2>
+        <p>O Cribtally é um registro de mamadas, sono e fraldas para pais que funciona offline. Não há conta e não temos servidores. O que você anota sobre o bebê fica no seu celular; nunca recebemos. A versão gratuita mostra anúncios do Google AdMob, que coleta alguns dados do aparelho, como descrito abaixo. As compras são feitas pelo Google Play.</p>
+        <h2>Quem somos</h2>
+        <p>O Cribtally: Baby Feeding Log (io.github.halumz.cribtally) é feito por halumz, um desenvolvedor independente ("nós"). Contato: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>.</p>
+        <h2>O que fica no seu celular</h2>
+        <ul>
+          <li>Bebês: nome ou apelido, data de nascimento (ambos opcionais) e cor.</li>
+          <li>Registros: mamadas no peito e na mamadeira, sólidos, sono, fraldas, peso, comprimento e perímetro da cabeça, anotações e momentos especiais, com datas, horários e fusos.</li>
+          <li>Fotos de momentos que você escolhe. O app guarda uma cópia própria, sem a localização nem outros dados do arquivo original.</li>
+          <li>Cronômetros em andamento, ajustes, o PIN do bloqueio (apenas como valor de verificação embaralhado), se você tem o Go Ad-Free + Pro, quando termina um dia sem anúncios ou um desbloqueio por vídeo e suas escolhas de privacidade.</li>
+        </ul>
+        <p>O app não envia nada disso para nós nem para ninguém. Não há cópia na nuvem nem sincronização.</p>
+        <h2>Notificações, compartilhamento, backup e e-mail</h2>
+        <ul>
+          <li>Enquanto um cronômetro roda, uma notificação o mostra. Numa tela bloqueada que oculta conteúdo privado, ela diz apenas que há um cronômetro em andamento; caso contrário, pode mostrar o nome do bebê (quando há mais de um) e os horários. Com o bloqueio do app ativado, o nome fica de fora.</li>
+          <li>Os resumos (texto ou PDF) saem do celular somente quando você os compartilha ou salva, para o app ou a pessoa que escolher.</li>
+          <li>Exportar em Backup e restauração cria um arquivo com nomes, datas de nascimento, registros e fotos no local que você escolher. O arquivo não é criptografado: quem o tiver pode lê-lo. Nunca o recebemos.</li>
+          <li>O backup na nuvem do Android está desativado para o Cribtally. Ao configurar um celular novo, o Android pode copiar os dados do app diretamente do antigo.</li>
+          <li>Se você escrever para o suporte, recebemos seu endereço e sua mensagem. O rascunho traz a versão do app, o modelo do celular e a versão do Android e, somente se você ativar, uma lista curta do que o app fez recentemente. Você pode ler tudo antes de enviar. Usamos apenas para responder.</li>
+        </ul>
+        <h2>Anúncios (versão gratuita)</h2>
+        <p>A versão gratuita mostra um banner na parte de baixo do Histórico e, depois de salvar um momento novo, às vezes um anúncio em tela cheia (no máximo um a cada 3 minutos, nunca nas primeiras 24 horas após a instalação nem enquanto um cronômetro roda). Um vídeo premiado só é exibido quando você pede. Os anúncios vêm do Google AdMob (SDK Google Mobile Ads), que coleta e processa:</p>
+        <ul>
+          <li>seu endereço IP, que permite estimar sua localização geral;</li>
+          <li>seu ID de publicidade do Android e o ID de conjunto de apps;</li>
+          <li>interações com os anúncios e o app, como aberturas, toques e vídeos assistidos;</li>
+          <li>informações técnicas sobre o funcionamento do app e do SDK, inclusive registros de falhas.</li>
+        </ul>
+        <p>O Google trata esses dados como controlador independente, e eles são criptografados em trânsito: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> e <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>. Nada do que você anota sobre o bebê, nem foto alguma, é passado ao SDK de anúncios. Você pode redefinir ou excluir o ID de publicidade nas configurações do celular. Enquanto tiver o Go Ad-Free + Pro, o app não carrega anúncios.</p>
+        <h2>Mensagens de privacidade</h2>
+        <p>Onde a lei exige, o app mostra a mensagem de privacidade do Google antes de carregar anúncios: de consentimento na Suíça e, em estados dos EUA com leis de privacidade, uma que permite recusar a venda ou o compartilhamento de dados pessoais para publicidade direcionada. Você pode mudar sua escolha em Configurações, Opções de privacidade.</p>
+        <h2>Compras e Google Play</h2>
+        <p>O Go Ad-Free + Pro é uma compra única processada pelo Google Play; nunca vemos os dados do seu cartão. O app recebe apenas se você o possui e um token de compra, que volta ao Google Play para confirmação. O app também pode usar o Google Play para verificar atualizações, pedir uma avaliação ou mostrar nossos outros apps.</p>
+        <h2>Relatórios de falhas e uso</h2>
+        <p>Não temos servidor de relatórios de falhas nem de análise, e o app não nos envia nada sobre o seu uso. Ele guarda no celular uma nota curta de eventos recentes e da última falha; ela só sai se você a incluir num e-mail ao suporte. Não contém nomes, registros, anotações nem fotos. Se o seu celular compartilha dados de uso e técnicos, o Google Play pode nos fornecer relatórios anônimos de falhas e desempenho.</p>
+        <h2>Permissões</h2>
+        <ul>
+          <li>Notificações: a do cronômetro, pedida quando você inicia o primeiro. Os cronômetros funcionam sem ela.</li>
+          <li>Executar na inicialização: para recolocar a notificação de um cronômetro após reiniciar.</li>
+          <li>Vibração: um toque leve ao salvar.</li>
+          <li>Biometria: desbloqueio opcional com a digital ou o rosto do celular.</li>
+          <li>Internet e estado da rede: para anúncios, compras e atualizações. Registrar funciona offline.</li>
+          <li>ID de publicidade e serviços de anúncios: usados pelo SDK de anúncios.</li>
+          <li>Faturamento: para o Go Ad-Free + Pro.</li>
+          <li>Manter ativo e serviço em primeiro plano: declarados por uma biblioteca do Android que organiza arquivos compartilhados; o Cribtally não executa serviço próprio para os cronômetros.</li>
+        </ul>
+        <p>O app não pede localização, contatos, câmera, microfone, armazenamento ou arquivos de mídia, dados de apps de saúde nem contas. A foto é escolhida no seletor de fotos do Android, que entrega ao app apenas essa foto.</p>
+        <h2>Não é orientação médica</h2>
+        <p>O Cribtally registra o que você anota. Não é um dispositivo médico e não diagnostica, trata, cura nem previne nenhuma condição médica. Consulte um médico ou pediatra em caso de dúvida sobre a saúde do bebê.</p>
+        <h2>Somente para adultos</h2>
+        <p>O Cribtally é para mães, pais e cuidadores a partir de 18 anos. Não é direcionado a crianças e não coletamos conscientemente dados pessoais delas.</p>
+        <h2>Guardar e excluir seus dados</h2>
+        <ul>
+          <li>Os dados no celular permanecem até você excluí-los: apague registros ou um bebê no app, limpe o armazenamento do app nas configurações ou desinstale-o. Não temos cópia.</li>
+          <li>Resumos e arquivos de backup ficam onde você os enviou ou salvou até serem apagados lá.</li>
+          <li>Os dados de anúncios coletados pelo Google são mantidos conforme as políticas dele. Gerencie os anúncios em <a href="https://myadcenter.google.com">myadcenter.google.com</a>.</li>
+          <li>E-mails de suporte são excluídos quando a questão é resolvida ou quando você pedir.</li>
+        </ul>
+        <h2>Segurança</h2>
+        <p>Os dados no celular são protegidos pelo isolamento de apps do Android e, se ativado, pelo bloqueio do app. As bibliotecas de anúncios e faturamento criptografam o tráfego.</p>
+        <h2>Aviso para residentes nos EUA</h2>
+        <p>Pelas leis de privacidade de estados como Califórnia, Colorado, Connecticut, Virgínia, Utah, Texas e Oregon:</p>
+        <ul>
+          <li>Não vendemos dados pessoais por dinheiro.</li>
+          <li>Por meio do Google AdMob, identificadores, interações com anúncios e o app e a localização aproximada ficam disponíveis ao Google para publicidade, medição, análise e prevenção de fraudes. Algumas leis chamam isso de "venda", "compartilhamento" ou "publicidade direcionada". Para recusar, use Configurações, Opções de privacidade, ou exclua o ID de publicidade.</li>
+          <li>Você pode pedir para saber, acessar, corrigir ou excluir dados pessoais e recorrer da resposta: escreva para <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a> e responderemos em até 45 dias. Não haverá discriminação por exercer esses direitos.</li>
+        </ul>
+        <h2>Aviso para usuários na Suíça</h2>
+        <ul>
+          <li>Controlador: halumz (contato acima). Antes de mostrar anúncios personalizados, o app pede seu consentimento, que pode ser retirado em Configurações, Opções de privacidade.</li>
+          <li>O Google pode tratar dados de anúncios em outros países, inclusive nos Estados Unidos, com base no Data Privacy Framework Suíça-EUA e em cláusulas contratuais padrão.</li>
+          <li>Você pode pedir informações, correção e exclusão, opor-se ao uso dos dados e reclamar ao Comissário Federal de Proteção de Dados e Informação (PFPDT).</li>
+        </ul>
+        <h2>Alterações e contato</h2>
+        <p>Se o app ou esta política mudarem, atualizaremos esta página e a data. Contato: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>.</p>
+      </article>
+
+      <article id="fr" lang="fr-CA">
+        <p class="muted">Dernière mise à jour : 31 décembre 2026</p>
+        <h2>Résumé</h2>
+        <p>Cribtally est un journal des boires, du sommeil et des couches pour les parents, qui fonctionne hors connexion. Il n’y a pas de compte et nous n’exploitons aucun serveur. Ce que vous notez au sujet de votre bébé reste sur votre téléphone; nous ne le recevons jamais. La version gratuite affiche des publicités Google AdMob, qui recueille certaines données de l’appareil, comme décrit ci-dessous. Les achats passent par Google Play.</p>
+        <h2>Qui nous sommes</h2>
+        <p>Cribtally: Baby Feeding Log (io.github.halumz.cribtally) est créée par halumz, un développeur indépendant (« nous »). Contact : <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>.</p>
+        <h2>Ce qui est conservé sur votre téléphone</h2>
+        <ul>
+          <li>Bébés : nom ou surnom, date de naissance (facultatifs) et couleur.</li>
+          <li>Entrées : boires au sein et au biberon, solides, sommeil, couches, poids, taille et tour de tête, notes et moments marquants, avec leurs dates, heures et fuseaux horaires.</li>
+          <li>Les photos de moments que vous choisissez. L’application en garde sa propre copie, sans l’emplacement ni les autres détails du fichier d’origine.</li>
+          <li>Les minuteries en cours, les réglages, le NIP du verrouillage (seulement sous forme de valeur de vérification brouillée), la possession de Go Ad-Free + Pro, la fin d’une journée sans publicité ou d’un déblocage par vidéo et vos choix de confidentialité.</li>
+        </ul>
+        <p>L’application n’envoie rien de cela, ni à nous ni à personne. Il n’y a ni copie infonuagique ni synchronisation.</p>
+        <h2>Notifications, partage, sauvegardes et courriel</h2>
+        <ul>
+          <li>Pendant qu’une minuterie tourne, une notification l’affiche. Sur un écran verrouillé qui masque le contenu privé, elle indique seulement qu’une minuterie est en cours; sinon, elle peut montrer le nom du bébé (s’il y en a plus d’un) et les heures. Si le verrouillage de l’application est activé, le nom est omis.</li>
+          <li>Les résumés (texte ou PDF) ne quittent votre téléphone que lorsque vous les partagez ou les enregistrez, vers l’application ou la personne de votre choix.</li>
+          <li>L’exportation dans Sauvegarde et restauration crée un fichier contenant les noms, dates de naissance, entrées et photos à l’endroit choisi. Le fichier n’est pas chiffré : toute personne qui le détient peut le lire. Nous ne le recevons jamais.</li>
+          <li>La sauvegarde infonuagique d’Android est désactivée pour Cribtally. Lors de la configuration d’un nouveau téléphone, Android peut copier les données de l’application directement de l’ancien.</li>
+          <li>Si vous écrivez au soutien, nous recevons votre adresse et votre message. Le brouillon indique la version de l’application, le modèle du téléphone et la version d’Android et, seulement si vous l’activez, une courte liste des actions récentes de l’application. Vous pouvez tout lire avant l’envoi. Nous ne l’utilisons que pour vous répondre.</li>
+        </ul>
+        <h2>Publicités (version gratuite)</h2>
+        <p>La version gratuite affiche une bannière au bas de l’Historique et, après l’enregistrement d’un nouveau moment, parfois une publicité plein écran (au plus une toutes les 3 minutes, jamais dans les 24 heures suivant l’installation ni pendant qu’une minuterie tourne). Une vidéo avec récompense ne joue qu’à votre demande. Les publicités proviennent de Google AdMob (le SDK Google Mobile Ads), qui recueille et traite :</p>
+        <ul>
+          <li>votre adresse IP, qui permet d’estimer votre emplacement général;</li>
+          <li>votre identifiant publicitaire Android et l’identifiant d’ensemble d’applications;</li>
+          <li>vos interactions avec les publicités et l’application, comme les ouvertures, les touches et les vidéos regardées;</li>
+          <li>des renseignements techniques sur le fonctionnement de l’application et du SDK, y compris les journaux de plantage.</li>
+        </ul>
+        <p>Google traite ces données à titre de responsable indépendant et elles sont chiffrées en transit : <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> et <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>. Rien de ce que vous notez au sujet de votre bébé, ni aucune photo, n’est transmis au SDK publicitaire. Vous pouvez réinitialiser ou supprimer votre identifiant publicitaire dans les réglages du téléphone. Tant que vous avez Go Ad-Free + Pro, l’application ne charge aucune publicité.</p>
+        <h2>Messages de confidentialité</h2>
+        <p>Là où la loi l’exige, l’application affiche le message de confidentialité de Google avant de charger des publicités : un message de consentement en Suisse et, dans les États américains dotés de lois sur la vie privée, un message permettant de refuser la vente ou le partage de renseignements personnels à des fins de publicité ciblée. Vous pouvez modifier votre choix dans Réglages, Choix de confidentialité.</p>
+        <h2>Achats et Google Play</h2>
+        <p>Go Ad-Free + Pro est un achat unique traité par Google Play; nous ne voyons jamais les données de votre carte. L’application reçoit seulement l’information que vous le possédez et un jeton d’achat, renvoyé à Google Play pour le confirmer. L’application peut aussi utiliser Google Play pour chercher des mises à jour, demander une évaluation ou présenter nos autres applications.</p>
+        <h2>Rapports de plantage et utilisation</h2>
+        <p>Nous n’exploitons aucun serveur de rapports de plantage ou d’analyse, et l’application ne nous envoie rien sur votre utilisation. Elle garde sur votre téléphone une courte note des événements récents et du dernier plantage; elle n’en sort que si vous la joignez à un courriel au soutien. Elle ne contient ni noms, ni entrées, ni notes, ni photos. Si votre téléphone partage les données d’utilisation et techniques, Google Play peut nous fournir des rapports anonymes de plantage et de performance.</p>
+        <h2>Autorisations</h2>
+        <ul>
+          <li>Notifications : celle de la minuterie, demandée à la première minuterie. Les minuteries fonctionnent sans elle.</li>
+          <li>Exécution au démarrage : pour rétablir la notification d’une minuterie après un redémarrage.</li>
+          <li>Vibration : une légère vibration à l’enregistrement.</li>
+          <li>Biométrie : déverrouillage facultatif avec l’empreinte ou le visage du téléphone.</li>
+          <li>Internet et état du réseau : pour les publicités, les achats et les mises à jour. La saisie fonctionne hors connexion.</li>
+          <li>Identifiant publicitaire et services publicitaires : utilisés par le SDK publicitaire.</li>
+          <li>Facturation : pour Go Ad-Free + Pro.</li>
+          <li>Maintien en éveil et service de premier plan : déclarés par une bibliothèque Android qui fait le ménage des fichiers partagés; Cribtally n’exécute aucun service pour les minuteries.</li>
+        </ul>
+        <p>L’application ne demande ni emplacement, ni contacts, ni appareil photo, ni micro, ni stockage ou fichiers multimédias, ni données d’applications de santé, ni comptes. Les photos se choisissent avec le sélecteur de photos d’Android, qui ne remet à l’application que la photo choisie.</p>
+        <h2>Pas un avis médical</h2>
+        <p>Cribtally enregistre ce que vous entrez. Ce n’est pas un dispositif médical : elle ne diagnostique, ne traite, ne guérit ni ne prévient aucun problème de santé. Consultez un médecin ou un pédiatre pour toute question sur la santé de votre bébé.</p>
+        <h2>Réservée aux adultes</h2>
+        <p>Cribtally s’adresse aux parents et aux proches aidants de 18 ans et plus. Elle ne vise pas les enfants et nous ne recueillons pas sciemment leurs renseignements personnels.</p>
+        <h2>Conservation et suppression</h2>
+        <ul>
+          <li>Les données du téléphone restent jusqu’à ce que vous les supprimiez : effacez des entrées ou un bébé dans l’application, videz le stockage de l’application dans les réglages ou désinstallez-la. Nous n’avons aucune copie.</li>
+          <li>Les résumés et fichiers de sauvegarde restent là où vous les avez envoyés ou enregistrés jusqu’à leur suppression à cet endroit.</li>
+          <li>Les données publicitaires recueillies par Google sont conservées selon ses politiques. Gérez les publicités sur <a href="https://myadcenter.google.com">myadcenter.google.com</a>.</li>
+          <li>Les courriels au soutien sont supprimés une fois la question réglée ou à votre demande.</li>
+        </ul>
+        <h2>Sécurité</h2>
+        <p>Les données du téléphone sont protégées par l’isolation des applications d’Android et, si vous l’activez, par le verrouillage de l’application. Les bibliothèques de publicité et de facturation chiffrent leur trafic.</p>
+        <h2>Avis aux résidents des États-Unis</h2>
+        <p>En vertu des lois sur la vie privée d’États comme la Californie, le Colorado, le Connecticut, la Virginie, l’Utah, le Texas et l’Oregon :</p>
+        <ul>
+          <li>Nous ne vendons pas de renseignements personnels contre de l’argent.</li>
+          <li>Par Google AdMob, les identifiants, les interactions avec les publicités et l’application et l’emplacement approximatif sont accessibles à Google à des fins de publicité, de mesure, d’analyse et de prévention de la fraude. Certaines lois parlent de « vente », de « partage » ou de « publicité ciblée ». Pour refuser, utilisez Réglages, Choix de confidentialité, ou supprimez votre identifiant publicitaire.</li>
+          <li>Vous pouvez demander à connaître, consulter, corriger ou supprimer vos renseignements et contester notre réponse : écrivez à <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a> et nous répondrons dans les 45 jours. Aucune discrimination ne découlera de l’exercice de ces droits.</li>
+        </ul>
+        <h2>Avis aux utilisateurs en Suisse</h2>
+        <ul>
+          <li>Responsable : halumz (coordonnées ci-dessus). Avant les publicités personnalisées, l’application demande votre consentement, que vous pouvez retirer dans Réglages, Choix de confidentialité.</li>
+          <li>Google peut traiter les données publicitaires dans d’autres pays, dont les États-Unis, selon le cadre de protection des données Suisse–États-Unis et des clauses contractuelles types.</li>
+          <li>Vous pouvez demander l’accès, la rectification et la suppression, vous opposer à l’utilisation de vos données et porter plainte auprès du Préposé fédéral à la protection des données et à la transparence (PFPDT).</li>
+        </ul>
+        <h2>Modifications et contact</h2>
+        <p>Si l’application ou cette politique change, nous mettrons à jour cette page et la date. Contact : <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>.</p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="/apps/android/cribtally/privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Cribtally">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
