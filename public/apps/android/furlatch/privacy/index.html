@@ -30,6 +30,16 @@
       body { font-family: "Cabin", system-ui, sans-serif; }
       h1, h2, h3 { font-family: "Bree Serif", Georgia, serif; font-weight: 400; }
       .yard { display: block; width: min(100% - 32px, 560px); height: auto; margin: 24px auto 0; }
+      /* Five cards fill their rows: 3 + 2 on a desktop, 2 + 2 + 1 wide between. */
+      @media (min-width: 600px) {
+        .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .feature:last-child { grid-column: 1 / -1; }
+      }
+      @media (min-width: 900px) {
+        .features { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        .feature { grid-column: span 2; }
+        .feature:nth-child(n + 4), .feature:last-child { grid-column: span 3; }
+      }
     </style>
   </head>
   <body>
