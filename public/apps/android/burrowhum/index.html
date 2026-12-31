@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Burrowhum: Sleep Sounds Mixer</title>
+    <meta name="description" content="Rain, wind and white, pink or brown noise, made on your phone. A sleep timer." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/burrowhum/" />
+    <link rel="icon" href="icon.png" />
+    <meta name="theme-color" content="#d3e7ff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#061424" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Burrowhum: Sleep Sounds Mixer" />
+    <meta property="og:description" content="Rain, wind and white, pink or brown noise, made on your phone. A sleep timer." />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/burrowhum/" />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/burrowhum/feature.png" />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      @font-face { font-family: 'Burrow Display'; src: url('fonts/quicksand.ttf') format('truetype'); font-weight: 300 700; font-display: swap; }
+      @font-face { font-family: 'Burrow Text'; src: url('fonts/mona_sans.ttf') format('truetype'); font-weight: 200 900; font-display: swap; }
+      :root {
+        --bg: #d3e7ff; --surface: #f5faff; --surface-2: #eaf3ff; --ink: #111a33; --muted: #3d4865; --line: #b1c2de;
+        --accent: #5451c7; --on-accent: #ffffff; --accent-soft: #dedcff; --on-accent-soft: #17135c; --link: #3f3cae;
+        --glow: rgba(84, 81, 199, 0.18);
+        --font-display: 'Burrow Display', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+        --font-body: 'Burrow Text', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #061424; --surface: #0d1b2b; --surface-2: #122030; --ink: #d5deee; --muted: #a3aec6; --line: #24324a;
+          --accent: #1f93fa; --on-accent: #00193f; --accent-soft: #0f3566; --on-accent-soft: #d3e4ff; --link: #6cb6ff;
+          --glow: rgba(31, 147, 250, 0.18);
+        }
+      }
+      h1, h2, h3 { font-family: var(--font-display); }
+      .hill { padding: var(--s-10) var(--s-5) var(--s-8); text-align: center; }
+      .hill h1 { margin: 0; font-size: clamp(3rem, 14vw, 6.5rem); line-height: 1.1; font-weight: 700; }
+      .hill .tagline { margin: var(--s-3) auto 0; max-width: 34rem; font-size: var(--t-xl); }
+      .hill .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s-3); margin-top: var(--s-6); }
+      .band { max-width: 48rem; margin: var(--s-8) auto 0; }
+      .band img { display: block; width: 100%; height: auto; border-radius: 28px; }
+      .page { max-width: 60rem; margin: 0 auto; padding: 0 var(--s-5); }
+      .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin: var(--s-8) 0 0; padding: 0; list-style: none; }
+      .facts li { background: var(--surface); border-radius: 999px 999px 10px 10px; padding: var(--s-3) var(--s-5); }
+      .intro { max-width: 40rem; margin: var(--s-8) auto 0; }
+      .part h2, .look-title { margin: var(--s-10) 0 var(--s-5); font-size: var(--t-2xl); text-align: center; font-weight: 700; }
+      .rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+      .rooms li { background: var(--surface); border-radius: 48px 48px 14px 14px; padding: var(--s-6) var(--s-5) var(--s-5); }
+      .rooms h3 { margin: 0 0 var(--s-2); font-size: var(--t-lg); }
+      .rooms p { margin: 0; color: var(--muted); }
+      .shots img { border-radius: 22px; }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Burrowhum</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hill" aria-labelledby="name">
+        <h1 id="name">Burrowhum</h1>
+        <p class="tagline">Rain, wind and white, pink or brown noise, made on your phone. A sleep timer.</p>
+        <div class="actions">
+              <a class="btn btn-primary" href="https://github.com/halumz/halumz.github.io/releases/download/burrowhum-v1.0.0-beta/burrowhum-1.0.0-1-testads.apk" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+                Download test APK
+              </a>
+          <a class="btn btn-quiet" href="privacy/">Privacy policy</a>
+        </div>
+            <p class="install-note rise rise-3">
+              Test version 1.0.0, 5.6 MB, with Google's test ads. Before you install the Google Play
+              version later, back up your data in the app and uninstall this one.
+            </p>
+        <div class="band"><img src="feature.png" width="1024" height="500" alt="Burrowhum: five glowing rooms under a hill" /></div>
+      </section>
+      <div class="page">
+        <ul class="facts">
+          <li>Free, with ads</li>
+          <li>Works offline</li>
+          <li>No account</li>
+          <li>Android 8.0 and up</li>
+          <li>7 languages</li>
+        </ul>
+        <div class="intro">
+          <p>Burrowhum makes sounds to relax and fall asleep to, right on your phone. Rain, wind, surf and white, pink or brown noise are created fresh as they play, so a mix never loops and the app stays small. Layer a few together, set a sleep timer, and the sound fades away slowly on its own.</p>
+          <p class="muted">Free with ads, and no ads while a mix plays or a timer runs. Where Google Play offers it, one payment of Go Ad-Free + Pro removes ads and adds every sound, 6 sounds per mix, unlimited saved mixes, long timers, a gentle start and 2 more themes. Burrowhum is not a medical device and does not diagnose, treat, cure, or prevent any medical condition. Available in English, Japanese, Korean, Hindi, Spanish, Portuguese and French.</p>
+        </div>
+        <section class="part" aria-labelledby="does">
+          <h2 id="does">What it does</h2>
+          <ul class="rooms">
+            <li><h3>Made as you listen</h3><p>Rain, wind, surf, a fan hum, a stream and white, pink or brown noise are generated on your phone. No recordings, no downloads.</p></li>
+            <li><h3>Your own mix</h3><p>Layer up to 3 sounds (6 with Pro), set the volume of each one, and save the mixes you like.</p></li>
+            <li><h3>A timer that fades out</h3><p>15, 30 or 60 minutes, and the sound fades away slowly. Pro adds longer timers and a time in the morning.</p></li>
+            <li><h3>Screen off is fine</h3><p>It keeps playing, with play, pause, timer and stop in the notification and on the lock screen. It pauses for calls and unplugged headphones.</p></li>
+            <li><h3>No account, offline</h3><p>No sign-up. Your mixes stay on your phone, and you can back them up to a file, free.</p></li>
+          </ul>
+        </section>
+      </div>
+      <section aria-labelledby="look">
+        <h2 class="look-title" id="look">A look inside</h2>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots">
+            <li><img src="screens/01-mix.jpg" width="540" height="960" loading="lazy" alt="Mix your own sounds" /></li>
+            <li><img src="screens/02-library.jpg" width="540" height="960" loading="lazy" alt="Tap a sound to hear it" /></li>
+            <li><img src="screens/03-timer.jpg" width="540" height="960" loading="lazy" alt="A sleep timer that fades out" /></li>
+            <li><img src="screens/04-levels.jpg" width="540" height="960" loading="lazy" alt="A volume for every sound" /></li>
+            <li><img src="screens/05-mixes.jpg" width="540" height="960" loading="lazy" alt="Save a mix, play it in one tap" /></li>
+            <li><img src="screens/06-noise.jpg" width="540" height="960" loading="lazy" alt="White, pink and brown noise" /></li>
+            <li><img src="screens/07-starters.jpg" width="540" height="960" loading="lazy" alt="Start with a ready mix" /></li>
+            <li><img src="screens/08-nature.jpg" width="540" height="960" loading="lazy" alt="Made on your phone, works offline" /></li>
+          </ul>
+        </div>
+      </section>
+      <div class="page">
+        <section class="part" aria-labelledby="help">
+          <h2 id="help">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="privacy/">
+                <div><strong>Privacy policy</strong><span>What stays on your phone, and what the ads collect.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Burrowhum">
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="https://github.com/halumz/halumz.github.io/releases/download/burrowhum-v1.0.0-beta/burrowhum-1.0.0-1-testads.apk" rel="noopener">
+                <div><strong>Test APK</strong><span>Download version 1.0.0 (5.6 MB) to try it early.</span></div>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>&copy; 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Burrowhum">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
