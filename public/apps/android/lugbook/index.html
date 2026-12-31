@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lugbook: Vehicle Service Log for Android</title>
+    <meta name="description" content="A service and fuel log for cars, motorbikes and scooters, with reminders by date or distance." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/lugbook/" />
+    <link rel="icon" type="image/png" href="/apps/android/lugbook/icon.png" />
+    <meta name="theme-color" content="#c6feff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171b1d" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/lugbook/" />
+    <meta property="og:title" content="Lugbook: Vehicle Service Log" />
+    <meta property="og:description" content="A service and fuel log for cars, motorbikes and scooters." />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/lugbook/feature.png" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      /* Lugbook: Shop day and Shop lamp (apps/lugbook/design) */
+      @font-face { font-family: "Barlow"; src: url("/apps/android/lugbook/fonts/barlow-regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+      @font-face { font-family: "Barlow Semi Condensed"; src: url("/apps/android/lugbook/fonts/barlow-semi-condensed-bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+      :root {
+        --bg: #c6feff; --surface: #ffffff; --surface-2: #bbf1f2; --ink: #16232a; --muted: #37494f;
+        --line: #9fd3d6; --accent: #a75c00; --on-accent: #ffffff; --accent-soft: #ffddb6;
+        --on-accent-soft: #3a1d00; --link: #8a4b00; --glow: rgba(22, 35, 42, 0.12);
+        --hole: rgba(22, 35, 42, 0.16); --wire: #5a6a70;
+        --font-body: "Barlow", system-ui, 'Noto Sans', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+        --font-display: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171b1d; --surface: #23292c; --surface-2: #2d3438; --ink: #ece8df; --muted: #c2c0b8;
+          --line: #3b4448; --accent: #f0a848; --on-accent: #2a1700; --accent-soft: #5a3600;
+          --on-accent-soft: #ffddb6; --link: #f5b263; --glow: rgba(0, 0, 0, 0.5);
+          --hole: rgba(240, 168, 72, 0.22); --wire: #8d979b;
+        }
+      }
+      body { background-image: radial-gradient(var(--hole) 2px, transparent 2.5px); background-size: 24px 24px; }
+      h1, h2, h3 { font-family: var(--font-display); }
+      body:has(main.doc) { background-image: none; }
+    </style>
+    <style>
+      .hero-board { display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 1fr); }
+      .hung { position: relative; margin-top: var(--s-6); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); box-shadow: 0 2px 8px var(--glow); border-top: 6px solid var(--accent); }
+      .hung::before, .hung::after { content: ""; position: absolute; top: -24px; width: 10px; height: 26px; border: 3px solid var(--wire); border-bottom: 0; border-radius: 8px 8px 0 0; }
+      .hung::before { left: 12%; } .hung::after { right: 12%; }
+      .intro { padding: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-6); align-items: center; }
+      .intro img { border-radius: 28px; }
+      .intro > div { flex: 1 1 16rem; min-width: 0; }
+      .intro h1 { font-size: var(--t-3xl); margin: 0; }
+      .drums { display: inline-flex; gap: 2px; padding: 4px; background: #1a1f1d; border-radius: 6px; margin-top: var(--s-3); }
+      .drums span { width: 24px; text-align: center; background: #2c3431; color: #f2f5f3; font: 700 var(--t-xl) / 1.5 var(--font-display); border-radius: 3px; }
+      .drums span:last-child { background: #f0a848; color: #241300; }
+      .soon { display: inline-block; margin: 0; padding: var(--s-3) var(--s-5); min-height: 48px; border: 2px dashed var(--accent); border-radius: var(--r-sm); font-weight: 700; }
+      .five { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr); }
+      .five li { padding: var(--s-5); }
+      @media (min-width: 52rem) {
+        .five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        .five li { grid-column: span 2; }
+        .five li:nth-child(4), .five li:nth-child(5) { grid-column: span 3; }
+      }
+      .lug { flex: none; }
+      .lug .rim { fill: none; stroke: var(--wire); stroke-width: 4; }
+      .lug .on { fill: var(--accent); } .lug .off { fill: none; stroke: var(--wire); stroke-width: 2; }
+      .strip { list-style: none; margin: 0; padding: var(--s-4); display: flex; gap: var(--s-4); overflow-x: auto; scroll-snap-type: x mandatory; }
+      .strip li { flex: 0 0 min(240px, 70vw); scroll-snap-align: start; }
+      .strip img { width: 100%; border-radius: var(--r-sm); border: 1px solid var(--line); }
+      .card-pad { padding: var(--s-5); }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Lugbook</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="block">
+        <div class="wrap hero-board">
+          <div class="hung intro">
+            <img src="/apps/android/lugbook/icon.png" width="128" height="128" alt="Lugbook icon" />
+            <div>
+              <h1>Lugbook</h1>
+              <p>A service and fuel log for your car, motorbike or scooter.</p>
+              <div class="drums" aria-label="An odometer reading 12,860" role="img"><span>0</span><span>1</span><span>2</span><span>8</span><span>6</span><span>0</span></div>
+            </div>
+            <div>
+              <p class="soon">Coming soon to Google Play</p>
+              <p><a href="/apps/android/lugbook/privacy/">Privacy policy</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="features-title">
+        <div class="wrap">
+          <h2 id="features-title">What it keeps for you</h2>
+          <ul class="five">
+            <li class="hung"><h3>Fuel use, full to full</h3><p>Mark each fill-up full or partial. Fuel use is worked out only between two full tanks, in km/l, l/100 km or mpg, or per kg for CNG.</p></li>
+            <li class="hung"><h3>Service by date or distance</h3><p>Set each service by months, by distance or both, with the intervals from your service book. A five-nut wheel fills as the next one comes closer.</p></li>
+            <li class="hung"><h3>Papers that run out</h3><p>Insurance, registration, pollution certificate and license dates, with one reminder in the morning at the time you choose.</p></li>
+            <li class="hung"><h3>Two-wheelers included</h3><p>Scooters and motorbikes get their own service types, and sit on the same board as your car.</p></li>
+            <li class="hung"><h3>Private and offline</h3><p>No account and no cloud. Vehicles, costs and bill photos stay on your phone. Back up to a file and move to a new phone, free.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="shots-title">
+        <div class="wrap">
+          <h2 id="shots-title">A look inside</h2>
+          <ul class="strip" tabindex="0" aria-label="Screenshots">
+            <li><img src="/apps/android/lugbook/screens/01-vehicles.jpg" width="540" height="960" alt="Cars and two-wheelers on one board" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/lugbook/screens/02-fillup.jpg" width="540" height="960" alt="Log a fill-up in a few numbers" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/lugbook/screens/03-log.jpg" width="540" height="960" alt="Fuel and service in one log" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/lugbook/screens/04-plans.jpg" width="540" height="960" alt="Service due by date or distance" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/lugbook/screens/05-due.jpg" width="540" height="960" alt="See what is coming up" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/lugbook/screens/06-document.jpg" width="540" height="960" alt="Insurance and paper expiry dates" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/lugbook/screens/07-bill.jpg" width="540" height="960" alt="Keep the bill with the service" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/lugbook/screens/08-numbers.jpg" width="540" height="960" alt="Fuel use and spending, on your phone" loading="lazy" decoding="async" /></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="wrap">
+          <div class="hung card-pad intro">
+            <svg class="lug" width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+              <circle class="rim" cx="48" cy="48" r="44"/><circle class="rim" cx="48" cy="48" r="8"/>
+              <circle class="on" cx="48" cy="22" r="7"/><circle class="on" cx="72.7" cy="40" r="7"/><circle class="on" cx="63.3" cy="69" r="7"/>
+              <circle class="on" cx="32.7" cy="69" r="7"/><circle class="off" cx="23.3" cy="40" r="7"/>
+            </svg>
+            <div>
+              <p>Free with ads, for two vehicles. Where available, one payment of Go Ad-Free + Pro removes ads and adds unlimited vehicles, fuel and cost charts, a PDF service history, CSV export and more themes.</p>
+              <p>Lugbook keeps the records you enter and gives no repair advice. Never use Lugbook while driving.</p>
+              <p>English, Japanese, Korean, Hindi, Spanish, Portuguese and French. Android 8.0 and up.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap"><p>© 2026 halumz</p></div>
+    </footer>
+  </body>
+</html>
