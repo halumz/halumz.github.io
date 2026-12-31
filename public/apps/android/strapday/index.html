@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Strapday: Packing Checklist for Android</title>
+    <meta name="description" content="Packing lists by trip type, sorted into pockets, with ready templates and an unpack mode." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/strapday/" />
+    <link rel="icon" type="image/png" href="/apps/android/strapday/icon.png" />
+    <meta name="theme-color" content="#e6d9c1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1b1811" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/strapday/" />
+    <meta property="og:title" content="Strapday: Packing Checklist" />
+    <meta property="og:description" content="Packing lists by trip type, sorted into pockets, with ready templates and an unpack mode." />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/strapday/feature.png" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      /* Strapday: raw and waxed canvas, Oswald and Questrial (apps/strapday/design) */
+      @font-face { font-family: 'Oswald'; src: url('/apps/android/strapday/fonts/oswald.ttf') format('truetype'); font-weight: 200 700; font-display: swap; }
+      @font-face { font-family: 'Questrial'; src: url('/apps/android/strapday/fonts/questrial.ttf') format('truetype'); font-display: swap; }
+      :root {
+        --bg: #e6d9c1; --surface: #f4eee3; --surface-2: #dfd2bb; --ink: #201e12; --muted: #4e4a36;
+        --line: #b9b193; --accent: #3f3702; --on-accent: #ffffff; --accent-soft: #e0dba8;
+        --on-accent-soft: #232000; --link: #3f3702; --glow: rgba(63, 55, 2, 0.16);
+        --font-display: 'Oswald', 'Hiragino Sans', 'Apple SD Gothic Neo', sans-serif;
+        --font-body: 'Questrial', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1b1811; --surface: #232019; --surface-2: #302d24; --ink: #ece7d3; --muted: #cbc5ac;
+          --line: #5a5647; --accent: #cbc782; --on-accent: #2b2800; --accent-soft: #48441c;
+          --on-accent-soft: #e9e4a8; --link: #cbc782; --glow: rgba(0, 0, 0, 0.5);
+        }
+      }
+      h1, h2, h3 { font-family: var(--font-display); font-weight: 500; }
+      /* A closed zip between the parts of the page, and a running stitch on every patch. */
+      .zip { height: 14px; margin: 0 auto var(--s-6); width: min(100% - 2 * var(--s-4), 68rem); border-radius: 4px;
+        background:
+          repeating-linear-gradient(90deg, var(--accent) 0 5px, transparent 5px 10px) 0 2px / 100% 4px no-repeat,
+          repeating-linear-gradient(90deg, var(--accent) 0 5px, transparent 5px 10px) 5px 8px / 100% 4px no-repeat,
+          var(--surface-2); }
+      .feature, .link-card { outline: 1.5px dashed var(--line); outline-offset: -7px; }
+      @media (min-width: 720px) {
+        .features { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        .features > .feature { grid-column: span 2; }
+        .features > .feature:nth-child(n + 4) { grid-column: span 3; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Strapday</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <img class="icon rise" src="/apps/android/strapday/icon.png" width="128" height="128" alt="Strapday icon" />
+          <div>
+            <h1 class="rise rise-2">Strapday</h1>
+            <p class="tagline rise rise-2">Packing lists by trip type, sorted into pockets, with ready templates and an unpack mode.</p>
+            <div class="actions rise rise-3">
+              <span class="soon">Coming soon</span>
+              <a class="btn btn-quiet" href="/apps/android/strapday/privacy/">Privacy policy</a>
+            </div>
+            <ul class="facts rise rise-3" aria-label="At a glance">
+              <li>Free, with ads</li>
+              <li>Works offline</li>
+              <li>No account</li>
+              <li>Android 8.0 and up</li>
+              <li>7 languages</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="zip" aria-hidden="true"></div>
+
+      <section class="block" aria-labelledby="about-title">
+        <div class="wrap">
+          <h2 id="about-title">Every trip packed, pocket by pocket</h2>
+          <div class="about">
+            <p>Strapday is a packing checklist for every trip: beach vacations, business trips, trekking, weekends away and family holidays. Sort what you pack into pockets and tick things off as they go in the bag.</p>
+            <p class="muted">When you are home, switch to unpack mode to empty your luggage. Fill a travel checklist in once and use it again.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="shots-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="shots-title">A look inside</h2>
+        </div>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots">
+            <li><img src="/apps/android/strapday/screens/01-lists.jpg" width="540" height="960" alt="Every trip packed, pocket by pocket" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/strapday/screens/02-ready.jpg" width="540" height="960" alt="Start from a ready list" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/strapday/screens/03-pack.jpg" width="540" height="960" alt="Tick things off as you pack" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/strapday/screens/04-packed.jpg" width="540" height="960" alt="Zip it up, all packed" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/strapday/screens/05-unpack.jpg" width="540" height="960" alt="Unpack and see what’s missing" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/strapday/screens/06-remind.jpg" width="540" height="960" alt="A reminder to start packing" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/strapday/screens/07-templates.jpg" width="540" height="960" alt="Keep your own templates" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/strapday/screens/08-dark.jpg" width="540" height="960" alt="Your lists stay on your phone" loading="lazy" decoding="async" /></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="features-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="features-title">What it does</h2>
+          <ul class="features">
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M4 11h16"/><path d="M9 7V5h6v2"/></svg></span>
+              <h3>Lists in pockets</h3>
+              <p>Group items into pockets such as Clothes, Toiletries and Documents, note how many of each you need, and hide what is already packed.</p>
+            </li>
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span>
+              <h3>Ready templates</h3>
+              <p>Beach, business trip, trekking, weekend away and family trip. Start in one tap, then save your own list as a template.</p>
+            </li>
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M7 9v6"/><path d="M11 9v6"/><path d="M15 9v6"/><rect x="17" y="9" width="3" height="6" rx="1"/></svg></span>
+              <h3>Pack, then unpack</h3>
+              <p>A zip on every list closes as you pack. At home, unpack mode shows only what you took.</p>
+            </li>
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span>
+              <h3>Days to go</h3>
+              <p>A stitched patch counts down to your trip, and an optional reminder says when to start packing.</p>
+            </li>
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+              <h3>Private and offline</h3>
+              <p>No account and no cloud. Your lists stay on your phone, and you can back them up to a file, free.</p>
+            </li>
+          </ul>
+          <p class="note">Free with ads, with 3 active trip lists and 2 saved templates. Where available, one payment of Go Ad-Free + Pro removes ads and adds unlimited lists and templates, sharing a list as text or PDF, and 2 more themes.</p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="help-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="help-title">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="/apps/android/strapday/privacy/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
+                <div><strong>Privacy policy</strong><span>What stays on your phone, ads and your choices. In 7 languages.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Strapday">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="/apps/android/strapday/privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Strapday">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
