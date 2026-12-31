@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sandnote: Voice Notes to Text</title>
+    <meta name="description" content="Voice notes that stay on your phone, with speech to text where your phone supports it." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/sandnote/" />
+    <link rel="icon" href="icon.png" />
+    <meta name="theme-color" content="#e9cfbe" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#200a26" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Sandnote: Voice Notes to Text" />
+    <meta property="og:description" content="Voice notes that stay on your phone, with speech to text where your phone supports it." />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/sandnote/" />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/sandnote/feature.png" />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      @font-face { font-family: 'Sandnote Display'; src: url('fonts/petrona.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
+      @font-face { font-family: 'Sandnote Text'; src: url('fonts/commissioner.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
+      :root {
+        --bg: #e9cfbe; --surface: #f8f1ec; --surface-2: #f0dfd4; --ink: #271c1e; --muted: #54434a; --line: #c3a9a6;
+        --accent: #700080; --on-accent: #ffffff; --accent-soft: #f5daf7; --on-accent-soft: #33003d; --link: #700080;
+        --glow: rgba(112, 0, 128, 0.18);
+        --font-display: 'Sandnote Display', 'Noto Serif JP', 'Noto Serif KR', 'Noto Serif Devanagari', Georgia, serif;
+        --font-body: 'Sandnote Text', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #200a26; --surface: #2e1833; --surface-2: #35203a; --ink: #f2e2ec; --muted: #d4bed0; --line: #4d3a4f;
+          --accent: #fc92ca; --on-accent: #4c0d30; --accent-soft: #5a1868; --on-accent-soft: #ffd7f7; --link: #fc92ca;
+          --glow: rgba(252, 146, 202, 0.18);
+        }
+      }
+      h1, h2, h3 { font-family: var(--font-display); }
+      .shore { padding: var(--s-10) var(--s-5) var(--s-8); text-align: center; }
+      .shore h1 { margin: 0; font-size: clamp(3rem, 14vw, 6.5rem); line-height: 1.1; font-weight: 600; }
+      .shore .tagline { margin: var(--s-3) auto 0; max-width: 34rem; font-size: var(--t-xl); }
+      .shore .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s-3); margin-top: var(--s-6); }
+      .shell-card { max-width: 40rem; margin: var(--s-8) auto 0; }
+      .shell-card img { display: block; width: 100%; height: auto; border-radius: 32px 8px 8px 8px; }
+      .page { max-width: 60rem; margin: 0 auto; padding: 0 var(--s-5); }
+      .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin: var(--s-8) 0 0; padding: 0; list-style: none; }
+      .facts li { background: var(--surface); border-radius: 16px 4px 4px 4px; padding: var(--s-3) var(--s-4); }
+      .intro { max-width: 40rem; margin: var(--s-8) auto 0; }
+      .part h2, .look-title { margin: var(--s-10) 0 var(--s-5); font-size: var(--t-2xl); text-align: center; font-weight: 600; }
+      .grains { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+      .grains li { background: var(--surface); border-radius: 32px 8px 8px 8px; padding: var(--s-5); }
+      .grains h3 { margin: 0 0 var(--s-2); font-size: var(--t-lg); }
+      .grains p { margin: 0; color: var(--muted); }
+      .shots img { border-radius: 24px 8px 8px 8px; }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Sandnote</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="shore" aria-labelledby="name">
+        <h1 id="name">Sandnote</h1>
+        <p class="tagline">Voice notes that stay on your phone, with speech to text where your phone supports it.</p>
+        <div class="actions">
+              <a class="btn btn-primary" href="https://github.com/halumz/halumz.github.io/releases/download/sandnote-v1.0.0-beta/sandnote-1.0.0-1-testads.apk" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
+                Download test APK
+              </a>
+          <a class="btn btn-quiet" href="privacy/">Privacy policy</a>
+        </div>
+            <p class="install-note rise rise-3">
+              Test version 1.0.0, 5.6 MB, with Google's test ads. Before you install the Google Play
+              version later, back up your data in the app and uninstall this one.
+            </p>
+        <div class="shell-card"><img src="feature.png" width="1024" height="500" alt="Sandnote: a spiral shell on a dune beside two lines of words" /></div>
+      </section>
+      <div class="page">
+        <ul class="facts">
+          <li>Free, with ads</li>
+          <li>Records offline</li>
+          <li>No account</li>
+          <li>Android 8.0 and up</li>
+          <li>7 languages</li>
+        </ul>
+        <div class="intro">
+          <p>Sandnote is a voice recorder for your notes: lectures, meetings, ideas on a walk. Where your phone has its own on-device speech recognition for your language, it also turns the words into text, without sending anything anywhere. Please ask people before you record them.</p>
+          <p class="muted">Free with ads, and free notes can be up to 10 minutes each. Where Google Play offers it, one payment of Go Ad-Free + Pro removes ads, allows recordings up to 3 hours, exports all your notes at once and adds 2 themes. Available in English, Japanese, Korean, Hindi, Spanish, Portuguese and French.</p>
+        </div>
+        <section class="part" aria-labelledby="does">
+          <h2 id="does">What it does</h2>
+          <ul class="grains">
+            <li><h3>One tap to record</h3><p>Pause and resume when you like. Recording goes on with the screen off, with Pause and Stop in the notification.</p></li>
+            <li><h3>Text on your phone, where it can</h3><p>On Android 13 and newer, with your language ready on the phone, words appear as you speak or when you transcribe later. Elsewhere your notes stay audio.</p></li>
+            <li><h3>Find it again</h3><p>Titles, tags and text are searchable. Edit the text, and tap a paragraph's time to hear that moment.</p></li>
+            <li><h3>Share what you choose</h3><p>Send the audio, the text or both to any app. Back up everything to a file you keep.</p></li>
+            <li><h3>No account, no upload</h3><p>Sandnote runs no server. Your audio and text stay on your phone unless you share them.</p></li>
+          </ul>
+        </section>
+      </div>
+      <section aria-labelledby="look">
+        <h2 class="look-title" id="look">A look inside</h2>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots">
+            <li><img src="screens/01-notes.jpg" width="540" height="960" loading="lazy" alt="Your voice notes, kept tidy" /></li>
+            <li><img src="screens/02-record.jpg" width="540" height="960" loading="lazy" alt="Speech to text on supported phones" /></li>
+            <li><img src="screens/03-note.jpg" width="540" height="960" loading="lazy" alt="Tap a paragraph to hear it again" /></li>
+            <li><img src="screens/04-search.jpg" width="540" height="960" loading="lazy" alt="Search titles, tags and text" /></li>
+            <li><img src="screens/05-tags.jpg" width="540" height="960" loading="lazy" alt="Tag notes your way" /></li>
+            <li><img src="screens/06-languages.jpg" width="540" height="960" loading="lazy" alt="Choose the language you speak" /></li>
+            <li><img src="screens/07-dark.jpg" width="540" height="960" loading="lazy" alt="Easy on the eyes at night" /></li>
+            <li><img src="screens/08-private.jpg" width="540" height="960" loading="lazy" alt="No account. Nothing uploaded." /></li>
+          </ul>
+        </div>
+      </section>
+      <div class="page">
+        <section class="part" aria-labelledby="help">
+          <h2 id="help">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="privacy/">
+                <div><strong>Privacy policy</strong><span>What stays on your phone, and what the ads collect.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Sandnote">
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="https://github.com/halumz/halumz.github.io/releases/download/sandnote-v1.0.0-beta/sandnote-1.0.0-1-testads.apk" rel="noopener">
+                <div><strong>Test APK</strong><span>Download version 1.0.0 (5.6 MB) to try it early.</span></div>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>&copy; 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Sandnote">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
