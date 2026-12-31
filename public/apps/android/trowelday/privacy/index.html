@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trowelday privacy policy</title>
+    <meta name="description" content="How Trowelday: Plant Watering handles your data: an offline plant log with photos, ads, purchases and your choices." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/trowelday/privacy/" />
+    <link rel="icon" type="image/png" href="/apps/android/trowelday/icon.png" />
+    <meta name="theme-color" content="#d0fee9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#091613" media="(prefers-color-scheme: dark)" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      /* Trowelday: Potting bench and Potting shed (apps/trowelday/design) */
+      @font-face { font-family: 'Domine'; font-weight: 400 700; font-display: swap; src: url('/apps/android/trowelday/fonts/domine.ttf') format('truetype'); }
+      @font-face { font-family: 'Sen'; font-weight: 400 800; font-display: swap; src: url('/apps/android/trowelday/fonts/sen.ttf') format('truetype'); }
+      :root {
+        --bg: #d0fee9; --surface: #ffffff; --surface-2: #c0eeda; --ink: #10201b; --muted: #37584d;
+        --line: #a9d6c3; --accent: #037b68; --on-accent: #ffffff; --accent-soft: #f4dfcd;
+        --on-accent-soft: #2e1c0e; --link: #026353; --glow: rgba(3, 123, 104, 0.18);
+        --font-display: 'Domine', ui-serif, Georgia, 'Noto Serif', serif;
+        --font-body: 'Sen', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      }
+      /* Five cards fill their rows: 3 + 2 on a desktop, 2 + 2 + 1 wide between. */
+      @media (min-width: 600px) {
+        .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .feature:last-child { grid-column: 1 / -1; }
+      }
+      @media (min-width: 900px) {
+        .features { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        .feature { grid-column: span 2; }
+        .feature:nth-child(n + 4), .feature:last-child { grid-column: span 3; }
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #091613; --surface: #12221e; --surface-2: #1d302b; --ink: #e4f2ec; --muted: #adc6bc;
+          --line: #2b423b; --accent: #73c88d; --on-accent: #00391f; --accent-soft: #5c4030;
+          --on-accent-soft: #ffe3cd; --link: #8fdaa7; --glow: rgba(0, 0, 0, 0.5);
+        }
+      }
+      .bench { display: block; width: min(100%, 26rem); height: auto; margin: var(--s-6) auto 0; }
+      /* Long words wrap rather than widen a 360 px page. */
+      .doc, .feature, .about { overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><a href="/apps/android/trowelday/">Trowelday</a></li>
+            <li><span aria-current="page">Privacy policy</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="doc">
+      <h1>Trowelday privacy policy</h1>
+      <p class="muted">Trowelday: Plant Watering (io.github.halumz.trowelday)</p>
+      <nav class="lang" aria-label="Language">
+        <a href="#en" hreflang="en">English</a>
+        <a href="#ja" hreflang="ja" lang="ja">日本語</a>
+        <a href="#ko" hreflang="ko" lang="ko">한국어</a>
+        <a href="#hi" hreflang="hi" lang="hi">हिन्दी</a>
+        <a href="#es" hreflang="es-419" lang="es-419">Español (Latinoamérica)</a>
+        <a href="#pt" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+        <a href="#fr" hreflang="fr-CA" lang="fr-CA">Français (Canada)</a>
+      </nav>
+
+      <article id="en" lang="en">
+        <p class="muted">Last updated: 31 December 2026</p>
+
+        <h2>Summary</h2>
+        <p>Trowelday is a plant watering reminder that works offline. There is no account, and we run no servers. Your plants, care history, photos and settings stay on your phone; we never receive them. The free version shows ads from Google AdMob, which collects some device data as described below. Purchases go through Google Play.</p>
+
+        <h2>Who we are</h2>
+        <p>Trowelday: Plant Watering (io.github.halumz.trowelday) is made by halumz, an independent developer ("we", "us"). Contact: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>. Website: <a href="https://halumz.github.io">https://halumz.github.io</a>.</p>
+
+        <h2>Data that stays on your phone</h2>
+        <ul>
+          <li>Plants: name, kind, place, pot size, watering and feeding intervals, and your notes.</li>
+          <li>Care history: the date, time and time zone of each watering and feeding, and whether it was marked in the app, the widget or the notification.</li>
+          <li>Photos: you pick them with Android’s photo picker, so the app sees only the ones you choose. It keeps its own copy, without the location and camera details of the original, with any date and caption you give it.</li>
+          <li>Settings and app state: hemisphere choice, season multipliers, reminder time, units, vibration, theme, whether you own Go Ad-Free + Pro (a saved copy of Google Play’s answer), when an ad-free day or a theme unlock ends and your privacy choices.</li>
+        </ul>
+        <p>For the seasons, the app reads your phone’s region setting to tell north from south. It never reads your location. None of this data is sent to us. There is no cloud copy and no sync.</p>
+
+        <h2>Notifications, widget, photos you share, backups and email</h2>
+        <ul>
+          <li>The daily reminder and the home-screen widget show plant names. Anyone who can see your screen, including the lock screen, can see them.</li>
+          <li>A picture leaves the app only when you share it or save it: a photo, a Then and now pair or a collage goes to the app you choose, or into your phone’s pictures.</li>
+          <li>Android cloud backup is turned off for Trowelday, so the system does not upload your data to your Google account. When you set up a new phone, Android may copy the app’s data directly from your old phone.</li>
+          <li>Export in Backup and restore writes one file, with your plants, history, photos and settings, to a place you pick. Import reads a file you choose. No storage permission is needed and we never receive the file. Anyone who has the file can read it.</li>
+          <li>If you email support, we receive your address and message. The email we prepare for you lists the app version, phone model and Android version and, only if you turn it on, a short list of what the app did recently. You can read it all before you send it. We use it only to answer you, and delete it once your question is resolved or when you ask.</li>
+        </ul>
+
+        <h2>Ads (free version)</h2>
+        <p>The free version shows a banner at the bottom of the Plants screen and, after you add a new plant, sometimes a full-screen ad (at most one every 3 minutes, never in the first 24 hours after install). A rewarded video plays only when you ask for one: for an ad-free day, or, where Go Ad-Free + Pro is not sold, to use one theme for 24 hours. There are never ads on the widget, notifications or the lock screen, and none load before you have made your privacy choice where one is required. Ads come from Google AdMob (the Google Mobile Ads SDK), which collects and processes:</p>
+        <ul>
+          <li>your IP address, which can be used to estimate your general location;</li>
+          <li>your Android advertising ID and app set ID;</li>
+          <li>interactions with ads and the app, such as app launches, taps and video views;</li>
+          <li>technical information about how the app and the SDK perform, including crash logs.</li>
+        </ul>
+        <p>Google handles this data as an independent controller, and it is encrypted in transit. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. Your plants, history, photos and notes are never passed to the ads SDK. You can reset or delete your advertising ID in your phone’s settings. While you own Go Ad-Free + Pro, the app does not load ads.</p>
+
+        <h2>Privacy messages</h2>
+        <p>Where the law requires it, the app shows Google’s privacy message before any ad loads: a consent message in Switzerland, and in US states with privacy laws a message that lets you opt out of the sale or sharing of personal information for targeted advertising. You can change your choice at any time in Settings &gt; Privacy choices.</p>
+
+        <h2>Purchases and Google Play</h2>
+        <p>Go Ad-Free + Pro is a one-time purchase through Google Play, which handles the payment; we never see your card details. The app receives only whether you own the purchase and a purchase token, which it sends back to Google Play to confirm it. The app may also use Google Play to check for updates or ask for a rating, and More from us opens our other apps there with a link that shows you came from Trowelday. <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a> applies to Google Play.</p>
+
+        <h2>Crash reports and usage</h2>
+        <p>We run no crash-reporting or analytics server, and the app sends us nothing about how you use it. It keeps a short note of recent app events and of the last crash on your phone; they leave it only if you include them in a support email. If your phone is set to share usage and technical data, Google Play may give us anonymous crash and performance reports. Plant names, notes and photos are not part of these.</p>
+
+        <h2>Permissions</h2>
+        <ul>
+          <li>Notifications: the daily reminder, asked when you turn it on.</li>
+          <li>Vibration: a short buzz when you mark a plant.</li>
+          <li>Run at startup: to set your reminder again after the phone restarts.</li>
+          <li>Keep awake and foreground service: used by Android’s background work library to refresh the widget. Trowelday shows no ongoing service of its own.</li>
+          <li>Internet and network state: for ads, purchases and update checks. Your plants and reminders work offline.</li>
+          <li>Advertising ID and ad services: used by the ads SDK.</li>
+          <li>Billing: for Go Ad-Free + Pro.</li>
+        </ul>
+        <p>The app does not ask for your location, contacts, camera, microphone, storage or media files, phone state, exact alarms or accounts.</p>
+
+        <h2>Children</h2>
+        <p>Trowelday is meant for people aged 13 and over and is not directed at children under 13. We do not knowingly collect personal information from children under 13. If you think a child under 13 has emailed us, contact us and we will delete the message.</p>
+
+        <h2>Keeping and deleting your data</h2>
+        <ul>
+          <li>Data on your phone stays until you delete it: delete plants or photos in the app, clear the app’s storage in your phone’s settings, or uninstall the app. We hold no copy.</li>
+          <li>Backup files, shared pictures and saved collages stay where they went until you delete them.</li>
+          <li>Ad data collected by Google is kept under Google’s policies. You can manage ad settings at <a href="https://myadcenter.google.com">myadcenter.google.com</a>.</li>
+          <li>Support emails are deleted once your question is resolved, or when you ask.</li>
+        </ul>
+
+        <h2>Security</h2>
+        <p>Data on your phone is protected by Android’s app sandbox. The ads SDK and the billing library encrypt their network traffic (TLS).</p>
+
+        <h2>Notice for US residents</h2>
+        <p>This applies to residents of US states with consumer privacy laws, such as California, Colorado, Connecticut, Virginia, Utah, Texas and Oregon.</p>
+        <ul>
+          <li>We do not sell personal information for money, and we do not collect sensitive personal information.</li>
+          <li>Through Google AdMob, the app makes identifiers (advertising ID, app set ID, IP address), interactions with ads and the app, and approximate location derived from the IP address available to Google for advertising, measurement, analytics and fraud prevention. Some state laws may call this a “sale”, “sharing” or “targeted advertising”.</li>
+          <li>To opt out, use Settings &gt; Privacy choices, or delete or reset your advertising ID.</li>
+          <li>You may have the right to know, access, correct and delete personal information, to opt out of its sale, sharing and use for targeted advertising, and to appeal our decision. You may use an authorised agent. Write to <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a> and we will reply within 45 days. We will not discriminate against you for using these rights.</li>
+        </ul>
+
+        <h2>Notice for users in Switzerland</h2>
+        <p>Under the Swiss Federal Act on Data Protection (FADP):</p>
+        <ul>
+          <li>Controller: halumz (contact above).</li>
+          <li>Before personalised ads are shown, the app asks for your consent through Google’s message. You can withdraw it at any time in Settings &gt; Privacy choices.</li>
+          <li>Google may process ad data in other countries, including the United States, relying on the Swiss-US Data Privacy Framework and standard contractual clauses.</li>
+          <li>You may request information, correction and deletion, object to the use of your data, and complain to the Federal Data Protection and Information Commissioner (FDPIC).</li>
+        </ul>
+
+        <h2>Changes</h2>
+        <p>If the app or this policy changes, we will update this page and the date above.</p>
+
+        <h2>Contact</h2>
+        <p><a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a></p>
+      </article>
+
+      <article id="ja" lang="ja">
+        <p class="muted">最終更新日：2026年12月31日</p>
+
+        <h2>概要</h2>
+        <p>Troweldayはオフラインで使える植物の水やりリマインダーです。アカウントはなく、サーバーも運営していません。植物、お世話の記録、写真、設定はスマートフォンの中に残り、私たちが受け取ることはありません。無料版にはGoogle AdMobの広告が表示され、下記のとおり一部の端末データが収集されます。購入はGoogle Playを通じて行われます。</p>
+
+        <h2>運営者</h2>
+        <p>Trowelday: Plant Watering（io.github.halumz.trowelday）は個人開発者のhalumz（以下「当方」）が提供しています。連絡先：<a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>。ウェブサイト：<a href="https://halumz.github.io">https://halumz.github.io</a>。</p>
+
+        <h2>スマートフォンに残るデータ</h2>
+        <ul>
+          <li>植物：名前、種類、置き場所、鉢のサイズ、水やりと肥料の間隔、メモ。</li>
+          <li>お世話の記録：水やりと肥料の日付、時刻、タイムゾーン、アプリ・ウィジェット・通知のどれで記録したか。</li>
+          <li>写真：Androidの写真選択ツールで選ぶため、アプリが見るのは選んだ写真だけです。元の写真の位置情報やカメラ情報を含まないコピーを、日付と説明文とともに保存します。</li>
+          <li>設定と状態：半球の選択、季節の倍率、通知の時刻、単位、振動、テーマ、Go Ad-Free + Proの購入状況（Google Playの回答の控え）、広告なしの日やテーマ解除の期限、プライバシーの選択。</li>
+        </ul>
+        <p>季節の判定には、スマートフォンの地域設定から北半球か南半球かを読み取ります。位置情報は読み取りません。これらのデータは当方に送られません。クラウドへのコピーや同期もありません。</p>
+
+        <h2>通知、ウィジェット、共有する写真、バックアップ、メール</h2>
+        <ul>
+          <li>毎日のお知らせとホーム画面のウィジェットには植物の名前が表示されます。ロック画面を含め、画面を見られる人には見えます。</li>
+          <li>画像がアプリの外に出るのは、共有または保存したときだけです。写真、「前と今」の組み合わせ、コラージュは、選んだアプリかスマートフォンの写真フォルダーに渡ります。</li>
+          <li>TroweldayはAndroidのクラウドバックアップをオフにしているため、データがGoogleアカウントにアップロードされることはありません。新しいスマートフォンの設定時に、Androidが古い端末から直接データを移すことがあります。</li>
+          <li>「バックアップと復元」の書き出しは、植物、記録、写真、設定を含む1つのファイルを指定の場所に保存します。読み込みは選んだファイルを読みます。ストレージ権限は不要で、当方はファイルを受け取りません。ファイルを持つ人は内容を読めます。</li>
+          <li>サポートにメールすると、アドレスと本文を受け取ります。下書きにはアプリのバージョン、機種名、Androidのバージョンが記載され、オンにした場合のみ最近の動作の短い一覧が加わります。送信前にすべて確認できます。回答のためだけに使い、解決後またはご依頼時に削除します。</li>
+        </ul>
+
+        <h2>広告（無料版）</h2>
+        <p>無料版では「植物」画面の下にバナーが表示され、新しい植物を追加したあとに全画面広告が表示されることがあります（3分に1回まで、インストール後24時間は表示しません）。リワード動画は希望したときだけ再生されます。広告なしの日のため、またはGo Ad-Free + Proを販売していない地域でテーマを24時間使うためです。ウィジェット、通知、ロック画面に広告は出ません。必要な地域では、プライバシーの選択の前に広告は読み込まれません。広告はGoogle AdMob（Google Mobile Ads SDK）が配信し、次の情報を収集・処理します。</p>
+        <ul>
+          <li>IPアドレス（おおよその位置の推定に使われることがあります）</li>
+          <li>Androidの広告IDとアプリセットID</li>
+          <li>広告やアプリの操作（起動、タップ、動画の再生など）</li>
+          <li>アプリとSDKの動作に関する技術情報（クラッシュログを含む）</li>
+        </ul>
+        <p>Googleはこれらのデータを独立した管理者として扱い、通信は暗号化されます。<a href="https://policies.google.com/technologies/partner-sites">Googleのサービスを使用するアプリから収集した情報のGoogleによる使用</a>と<a href="https://policies.google.com/privacy">Googleプライバシーポリシー</a>をご覧ください。植物、記録、写真、メモが広告SDKに渡ることはありません。広告IDはスマートフォンの設定でリセットや削除ができます。Go Ad-Free + Proを所有している間、アプリは広告を読み込みません。</p>
+
+        <h2>プライバシーメッセージ</h2>
+        <p>法律で求められる地域では、広告を読み込む前にGoogleのプライバシーメッセージを表示します。スイスでは同意の確認、プライバシー法のある米国の州ではターゲティング広告のための個人情報の販売・共有を拒否できるメッセージです。選択は「設定」&gt;「プライバシーの選択」でいつでも変更できます。</p>
+
+        <h2>購入とGoogle Play</h2>
+        <p>Go Ad-Free + ProはGoogle Playでの1回限りの購入で、支払いはGoogle Playが処理し、当方がカード情報を見ることはありません。アプリが受け取るのは購入の有無と購入トークンだけで、確認のためにGoogle Playへ送り返します。更新の確認や評価のお願いにGoogle Playを使うことがあり、「他のアプリ」はTroweldayから来たことがわかるリンクで当方のアプリを開きます。Google Playには<a href="https://policies.google.com/privacy">Googleプライバシーポリシー</a>が適用されます。</p>
+
+        <h2>クラッシュレポートと利用状況</h2>
+        <p>当方はクラッシュ報告や分析のサーバーを持たず、アプリは利用状況を当方に送りません。最近の動作と直前のクラッシュの短い記録を端末内に保持し、サポートメールに含めた場合にのみ外に出ます。使用状況と技術データの共有を有効にしている場合、Google Playが匿名のクラッシュ・性能レポートを提供することがあります。植物の名前、メモ、写真は含まれません。</p>
+
+        <h2>権限</h2>
+        <ul>
+          <li>通知：毎日のお知らせ用。オンにするときに確認します。</li>
+          <li>バイブレーション：植物を記録したときの短い振動。</li>
+          <li>起動時の実行：再起動後にお知らせを設定し直すため。</li>
+          <li>スリープ解除の維持とフォアグラウンドサービス：Androidのバックグラウンド処理ライブラリがウィジェットの更新に使います。Trowelday独自の常駐サービスは表示しません。</li>
+          <li>インターネットとネットワーク状態：広告、購入、更新の確認用。植物とお知らせはオフラインで使えます。</li>
+          <li>広告IDと広告サービス：広告SDKが使います。</li>
+          <li>課金：Go Ad-Free + Pro用。</li>
+        </ul>
+        <p>位置情報、連絡先、カメラ、マイク、ストレージやメディア、電話の状態、正確なアラーム、アカウントは要求しません。</p>
+
+        <h2>お子様について</h2>
+        <p>Troweldayは13歳以上向けで、13歳未満の子どもを対象としていません。13歳未満の子どもの個人情報を意図的に収集することはありません。13歳未満の子どもからメールがあったと思われる場合はご連絡ください。削除します。</p>
+
+        <h2>データの保存と削除</h2>
+        <ul>
+          <li>端末内のデータは削除するまで残ります。アプリで植物や写真を削除するか、設定でアプリのストレージを消去するか、アンインストールしてください。当方にコピーはありません。</li>
+          <li>バックアップファイル、共有した画像、保存したコラージュは、削除するまで保存先に残ります。</li>
+          <li>Googleが収集した広告データはGoogleのポリシーに従って保持されます。広告の設定は<a href="https://myadcenter.google.com">myadcenter.google.com</a>で管理できます。</li>
+          <li>サポートメールは解決後、またはご依頼時に削除します。</li>
+        </ul>
+
+        <h2>セキュリティ</h2>
+        <p>端末内のデータはAndroidのアプリサンドボックスで保護されます。広告SDKと課金ライブラリは通信を暗号化します（TLS）。</p>
+
+        <h2>米国にお住まいの方へ</h2>
+        <p>カリフォルニア、コロラド、コネチカット、バージニア、ユタ、テキサス、オレゴンなど、消費者プライバシー法のある州の住民に適用されます。</p>
+        <ul>
+          <li>当方は個人情報を金銭で販売せず、機微な個人情報を収集しません。</li>
+          <li>Google AdMobを通じて、識別子（広告ID、アプリセットID、IPアドレス）、広告とアプリの操作、IPアドレスから推定されるおおよその位置が、広告、効果測定、分析、不正防止のためにGoogleに提供されます。州法によっては「販売」「共有」「ターゲティング広告」にあたる場合があります。</li>
+          <li>拒否するには「設定」&gt;「プライバシーの選択」を使うか、広告IDを削除またはリセットしてください。</li>
+          <li>個人情報の確認、アクセス、訂正、削除、販売・共有・ターゲティング広告利用の拒否、当方の判断への不服申し立ての権利がある場合があります。代理人を利用できます。<a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>にご連絡ください。45日以内に回答します。権利の行使で不利益な扱いはしません。</li>
+        </ul>
+
+        <h2>スイスのユーザーの方へ</h2>
+        <p>スイス連邦データ保護法（FADP）に基づき：</p>
+        <ul>
+          <li>管理者：halumz（上記の連絡先）。</li>
+          <li>パーソナライズド広告の表示前に、Googleのメッセージで同意を確認します。同意は「設定」&gt;「プライバシーの選択」でいつでも撤回できます。</li>
+          <li>Googleは、スイス・米国データプライバシー枠組みと標準契約条項に基づき、米国を含む他国で広告データを処理することがあります。</li>
+          <li>情報の開示、訂正、削除を求め、利用に異議を唱え、連邦データ保護・情報コミッショナー（FDPIC）に苦情を申し立てることができます。</li>
+        </ul>
+
+        <h2>変更</h2>
+        <p>アプリまたはこのポリシーが変わる場合は、このページと上の日付を更新します。</p>
+
+        <h2>お問い合わせ</h2>
+        <p><a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a></p>
+      </article>
+
+      <article id="ko" lang="ko">
+        <p class="muted">최종 업데이트: 2026년 12월 31일</p>
+
+        <h2>요약</h2>
+        <p>Trowelday는 오프라인에서 작동하는 식물 물 주기 알림 앱입니다. 계정이 없고 서버를 운영하지 않습니다. 식물, 관리 기록, 사진, 설정은 휴대전화에 남으며 저희는 받지 않습니다. 무료 버전은 Google AdMob 광고를 표시하며, 아래와 같이 일부 기기 데이터가 수집됩니다. 구매는 Google Play를 통해 이루어집니다.</p>
+
+        <h2>운영자</h2>
+        <p>Trowelday: Plant Watering(io.github.halumz.trowelday)은 개인 개발자 halumz(이하 "저희")가 만듭니다. 연락처: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>. 웹사이트: <a href="https://halumz.github.io">https://halumz.github.io</a>.</p>
+
+        <h2>휴대전화에 남는 데이터</h2>
+        <ul>
+          <li>식물: 이름, 종류, 위치, 화분 크기, 물 주기와 비료 주기 간격, 메모.</li>
+          <li>관리 기록: 물과 비료를 준 날짜, 시각, 시간대, 앱·위젯·알림 중 어디에서 표시했는지.</li>
+          <li>사진: Android 사진 선택 도구로 고르므로 앱은 선택한 사진만 봅니다. 원본의 위치와 카메라 정보를 뺀 사본을 날짜, 설명과 함께 보관합니다.</li>
+          <li>설정과 앱 상태: 반구 선택, 계절 배수, 알림 시각, 단위, 진동, 테마, Go Ad-Free + Pro 보유 여부(Google Play 응답의 저장본), 광고 없는 날이나 테마 잠금 해제가 끝나는 시각, 개인정보 선택.</li>
+        </ul>
+        <p>계절을 위해 휴대전화의 지역 설정을 읽어 북반구인지 남반구인지 구분합니다. 위치는 읽지 않습니다. 이 데이터는 저희에게 전송되지 않으며 클라우드 사본이나 동기화도 없습니다.</p>
+
+        <h2>알림, 위젯, 공유한 사진, 백업, 이메일</h2>
+        <ul>
+          <li>매일 알림과 홈 화면 위젯에는 식물 이름이 표시됩니다. 잠금 화면을 포함해 화면을 볼 수 있는 사람은 볼 수 있습니다.</li>
+          <li>사진은 직접 공유하거나 저장할 때만 앱 밖으로 나갑니다. 사진, '그때와 지금' 비교 이미지, 콜라주는 선택한 앱이나 휴대전화 사진 폴더로 전달됩니다.</li>
+          <li>Trowelday는 Android 클라우드 백업을 끄므로 데이터가 Google 계정에 업로드되지 않습니다. 새 휴대전화를 설정할 때 Android가 이전 휴대전화에서 앱 데이터를 직접 옮길 수 있습니다.</li>
+          <li>백업 및 복원의 내보내기는 식물, 기록, 사진, 설정이 담긴 파일 하나를 선택한 위치에 저장합니다. 가져오기는 선택한 파일을 읽습니다. 저장공간 권한은 필요 없으며 저희는 파일을 받지 않습니다. 파일을 가진 사람은 읽을 수 있습니다.</li>
+          <li>지원 이메일을 보내면 주소와 내용을 받습니다. 초안에는 앱 버전, 휴대전화 모델, Android 버전이 적히며, 켠 경우에만 최근 동작의 짧은 목록이 추가됩니다. 보내기 전에 모두 확인할 수 있습니다. 답변에만 사용하고 해결되거나 요청하시면 삭제합니다.</li>
+        </ul>
+
+        <h2>광고(무료 버전)</h2>
+        <p>무료 버전은 식물 화면 아래에 배너를 표시하고, 새 식물을 추가한 뒤 가끔 전면 광고를 표시합니다(3분에 최대 1번, 설치 후 24시간 동안은 없음). 보상형 동영상은 요청할 때만 재생됩니다. 광고 없는 하루를 받거나, Go Ad-Free + Pro를 판매하지 않는 곳에서 테마 하나를 24시간 쓰기 위한 것입니다. 위젯, 알림, 잠금 화면에는 광고가 없으며, 필요한 곳에서는 개인정보 선택 전에 광고를 불러오지 않습니다. 광고는 Google AdMob(Google Mobile Ads SDK)이 제공하며 다음을 수집·처리합니다.</p>
+        <ul>
+          <li>IP 주소(대략적인 위치 추정에 쓰일 수 있음)</li>
+          <li>Android 광고 ID와 앱 세트 ID</li>
+          <li>앱 실행, 탭, 동영상 시청 등 광고 및 앱과의 상호작용</li>
+          <li>비정상 종료 로그를 포함한 앱과 SDK의 작동 기술 정보</li>
+        </ul>
+        <p>Google은 이 데이터를 독립 관리자로서 처리하며 전송 중 암호화됩니다. <a href="https://policies.google.com/technologies/partner-sites">Google 서비스를 사용하는 앱의 정보를 Google이 사용하는 방식</a>과 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>을 참고하세요. 식물, 기록, 사진, 메모는 광고 SDK에 전달되지 않습니다. 광고 ID는 휴대전화 설정에서 재설정하거나 삭제할 수 있습니다. Go Ad-Free + Pro를 보유하는 동안에는 광고를 불러오지 않습니다.</p>
+
+        <h2>개인정보 메시지</h2>
+        <p>법에서 요구하는 곳에서는 광고를 불러오기 전에 Google의 개인정보 메시지를 표시합니다. 스위스에서는 동의 메시지, 개인정보 보호법이 있는 미국 주에서는 맞춤 광고를 위한 개인정보 판매·공유를 거부할 수 있는 메시지입니다. 설정 &gt; 개인정보 선택에서 언제든 바꿀 수 있습니다.</p>
+
+        <h2>구매와 Google Play</h2>
+        <p>Go Ad-Free + Pro는 Google Play를 통한 1회 구매이며 결제는 Google Play가 처리합니다. 저희는 카드 정보를 보지 않습니다. 앱은 구매 여부와 구매 토큰만 받고 확인을 위해 Google Play로 다시 보냅니다. 업데이트 확인이나 평점 요청에 Google Play를 사용할 수 있으며, 다른 앱 메뉴는 Trowelday에서 왔음을 알리는 링크로 저희의 다른 앱을 엽니다. Google Play에는 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>이 적용됩니다.</p>
+
+        <h2>비정상 종료 보고와 사용 정보</h2>
+        <p>저희는 비정상 종료 보고나 분석 서버를 운영하지 않으며 앱은 사용 정보를 보내지 않습니다. 최근 앱 동작과 마지막 비정상 종료의 짧은 기록을 휴대전화에 보관하며, 지원 이메일에 포함할 때만 밖으로 나갑니다. 휴대전화에서 사용 및 기술 데이터 공유를 켜면 Google Play가 익명 비정상 종료·성능 보고서를 제공할 수 있습니다. 식물 이름, 메모, 사진은 포함되지 않습니다.</p>
+
+        <h2>권한</h2>
+        <ul>
+          <li>알림: 매일 알림용이며 켤 때 요청합니다.</li>
+          <li>진동: 식물을 표시할 때의 짧은 진동.</li>
+          <li>부팅 시 실행: 휴대전화를 다시 시작한 뒤 알림을 다시 설정합니다.</li>
+          <li>절전 해제 유지와 포그라운드 서비스: Android 백그라운드 작업 라이브러리가 위젯을 새로 고칠 때 사용합니다. Trowelday 자체의 상시 서비스는 없습니다.</li>
+          <li>인터넷과 네트워크 상태: 광고, 구매, 업데이트 확인용. 식물과 알림은 오프라인에서 작동합니다.</li>
+          <li>광고 ID와 광고 서비스: 광고 SDK가 사용합니다.</li>
+          <li>결제: Go Ad-Free + Pro용.</li>
+        </ul>
+        <p>위치, 연락처, 카메라, 마이크, 저장공간이나 미디어 파일, 전화 상태, 정확한 알람, 계정은 요청하지 않습니다.</p>
+
+        <h2>아동</h2>
+        <p>Trowelday는 13세 이상을 위한 앱이며 13세 미만 아동을 대상으로 하지 않습니다. 13세 미만 아동의 개인정보를 고의로 수집하지 않습니다. 13세 미만 아동이 이메일을 보냈다고 생각되면 연락해 주세요. 메시지를 삭제합니다.</p>
+
+        <h2>데이터 보관과 삭제</h2>
+        <ul>
+          <li>휴대전화의 데이터는 삭제할 때까지 남습니다. 앱에서 식물이나 사진을 삭제하거나, 설정에서 앱 저장공간을 지우거나, 앱을 삭제하세요. 저희는 사본이 없습니다.</li>
+          <li>백업 파일, 공유한 사진, 저장한 콜라주는 직접 삭제할 때까지 그 자리에 남습니다.</li>
+          <li>Google이 수집한 광고 데이터는 Google 정책에 따라 보관됩니다. <a href="https://myadcenter.google.com">myadcenter.google.com</a>에서 광고 설정을 관리할 수 있습니다.</li>
+          <li>지원 이메일은 문의가 해결되거나 요청하시면 삭제합니다.</li>
+        </ul>
+
+        <h2>보안</h2>
+        <p>휴대전화의 데이터는 Android 앱 샌드박스로 보호됩니다. 광고 SDK와 결제 라이브러리는 네트워크 통신을 암호화합니다(TLS).</p>
+
+        <h2>미국 거주자 안내</h2>
+        <p>캘리포니아, 콜로라도, 코네티컷, 버지니아, 유타, 텍사스, 오리건 등 소비자 개인정보 보호법이 있는 주의 거주자에게 적용됩니다.</p>
+        <ul>
+          <li>저희는 개인정보를 돈을 받고 판매하지 않으며 민감한 개인정보를 수집하지 않습니다.</li>
+          <li>Google AdMob을 통해 식별자(광고 ID, 앱 세트 ID, IP 주소), 광고 및 앱과의 상호작용, IP 주소에서 추정한 대략적인 위치가 광고, 측정, 분석, 사기 방지를 위해 Google에 제공됩니다. 일부 주법은 이를 '판매', '공유' 또는 '맞춤 광고'로 볼 수 있습니다.</li>
+          <li>거부하려면 설정 &gt; 개인정보 선택을 사용하거나 광고 ID를 삭제 또는 재설정하세요.</li>
+          <li>개인정보의 확인, 열람, 정정, 삭제, 판매·공유·맞춤 광고 이용 거부, 결정에 대한 이의 제기 권리가 있을 수 있습니다. 대리인을 이용할 수 있습니다. <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>(으)로 연락하시면 45일 이내에 답변합니다. 권리 행사를 이유로 차별하지 않습니다.</li>
+        </ul>
+
+        <h2>스위스 사용자 안내</h2>
+        <p>스위스 연방 데이터 보호법(FADP)에 따라:</p>
+        <ul>
+          <li>관리자: halumz(위 연락처).</li>
+          <li>맞춤 광고를 표시하기 전에 Google 메시지로 동의를 요청합니다. 설정 &gt; 개인정보 선택에서 언제든 철회할 수 있습니다.</li>
+          <li>Google은 스위스-미국 데이터 프라이버시 프레임워크와 표준 계약 조항에 따라 미국 등 다른 나라에서 광고 데이터를 처리할 수 있습니다.</li>
+          <li>정보 열람, 정정, 삭제를 요청하고, 이용에 반대하며, 연방 데이터 보호 및 정보 위원(FDPIC)에게 민원을 제기할 수 있습니다.</li>
+        </ul>
+
+        <h2>변경</h2>
+        <p>앱이나 이 정책이 바뀌면 이 페이지와 위 날짜를 업데이트합니다.</p>
+
+        <h2>문의</h2>
+        <p><a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a></p>
+      </article>
+
+      <article id="hi" lang="hi">
+        <p class="muted">आख़िरी अपडेट: 31 दिसंबर 2026</p>
+
+        <h2>सार</h2>
+        <p>Trowelday पौधों को पानी देने का रिमाइंडर है जो बिना इंटरनेट के काम करता है। कोई खाता नहीं है और हम कोई सर्वर नहीं चलाते। आपके पौधे, देखभाल का इतिहास, फ़ोटो और सेटिंग आपके फ़ोन पर रहते हैं; वे हमें कभी नहीं मिलते। मुफ़्त संस्करण में Google AdMob के विज्ञापन दिखते हैं, जो नीचे बताया गया कुछ डिवाइस डेटा इकट्ठा करता है। ख़रीदारी Google Play से होती है।</p>
+
+        <h2>हम कौन हैं</h2>
+        <p>Trowelday: Plant Watering (io.github.halumz.trowelday) स्वतंत्र डेवलपर halumz ("हम") ने बनाया है। संपर्क: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>. वेबसाइट: <a href="https://halumz.github.io">https://halumz.github.io</a>.</p>
+
+        <h2>आपके फ़ोन पर रहने वाला डेटा</h2>
+        <ul>
+          <li>पौधे: नाम, किस्म, जगह, गमले का आकार, पानी और खाद का अंतराल, और आपके नोट।</li>
+          <li>देखभाल का इतिहास: हर बार पानी और खाद देने की तारीख़, समय और समय क्षेत्र, और वह ऐप, विजेट या सूचना में से कहाँ दर्ज हुआ।</li>
+          <li>फ़ोटो: आप Android के फ़ोटो पिकर से चुनते हैं, इसलिए ऐप सिर्फ़ चुनी हुई फ़ोटो देखता है। वह मूल फ़ोटो की जगह और कैमरा जानकारी के बिना अपनी प्रति रखता है, आपकी दी हुई तारीख़ और कैप्शन के साथ।</li>
+          <li>सेटिंग और ऐप की स्थिति: गोलार्ध का चुनाव, मौसम के गुणक, रिमाइंडर का समय, इकाइयाँ, कंपन, थीम, क्या आपके पास Go Ad-Free + Pro है (Google Play के जवाब की सहेजी प्रति), विज्ञापन-मुक्त दिन या थीम अनलॉक कब ख़त्म होता है, और आपके निजता के चुनाव।</li>
+        </ul>
+        <p>मौसम के लिए ऐप आपके फ़ोन की क्षेत्र सेटिंग पढ़कर उत्तर और दक्षिण गोलार्ध पहचानता है। वह आपका स्थान कभी नहीं पढ़ता। यह डेटा हमें नहीं भेजा जाता। कोई क्लाउड प्रति या सिंक नहीं है।</p>
+
+        <h2>सूचनाएँ, विजेट, साझा की गई तस्वीरें, बैकअप और ईमेल</h2>
+        <ul>
+          <li>रोज़ का रिमाइंडर और होम स्क्रीन विजेट पौधों के नाम दिखाते हैं। लॉक स्क्रीन सहित आपकी स्क्रीन देख सकने वाला कोई भी उन्हें देख सकता है।</li>
+          <li>कोई तस्वीर ऐप से बाहर तभी जाती है जब आप उसे साझा या सेव करें: फ़ोटो, 'तब और अब' जोड़ी या कोलाज आपके चुने ऐप या फ़ोन की तस्वीरों में जाता है।</li>
+          <li>Trowelday के लिए Android क्लाउड बैकअप बंद है, इसलिए सिस्टम आपका डेटा आपके Google खाते में अपलोड नहीं करता। नया फ़ोन सेट करते समय Android ऐप का डेटा पुराने फ़ोन से सीधे कॉपी कर सकता है।</li>
+          <li>बैकअप और रीस्टोर में एक्सपोर्ट आपके पौधे, इतिहास, फ़ोटो और सेटिंग वाली एक फ़ाइल आपकी चुनी जगह पर लिखता है। इंपोर्ट आपकी चुनी फ़ाइल पढ़ता है। स्टोरेज अनुमति नहीं चाहिए और फ़ाइल हमें नहीं मिलती। जिसके पास फ़ाइल है वह उसे पढ़ सकता है।</li>
+          <li>सहायता को ईमेल करने पर हमें आपका पता और संदेश मिलता है। ड्राफ़्ट में ऐप संस्करण, फ़ोन मॉडल और Android संस्करण होता है और, सिर्फ़ आपके चालू करने पर, ऐप की हाल की गतिविधि की छोटी सूची। भेजने से पहले आप सब पढ़ सकते हैं। हम इसे सिर्फ़ जवाब देने में इस्तेमाल करते हैं और सवाल सुलझने पर या आपके कहने पर मिटा देते हैं।</li>
+        </ul>
+
+        <h2>विज्ञापन (मुफ़्त संस्करण)</h2>
+        <p>मुफ़्त संस्करण पौधे स्क्रीन के नीचे एक बैनर दिखाता है और नया पौधा जोड़ने के बाद कभी-कभी पूरी स्क्रीन का विज्ञापन (हर 3 मिनट में अधिकतम एक, इंस्टॉल के पहले 24 घंटों में कभी नहीं)। इनाम वाला वीडियो सिर्फ़ आपके माँगने पर चलता है: विज्ञापन-मुक्त दिन के लिए, या जहाँ Go Ad-Free + Pro नहीं बिकता वहाँ एक थीम 24 घंटे इस्तेमाल करने के लिए। विजेट, सूचनाओं या लॉक स्क्रीन पर कोई विज्ञापन नहीं होता, और जहाँ ज़रूरी हो वहाँ आपके निजता चुनाव से पहले कोई विज्ञापन लोड नहीं होता। विज्ञापन Google AdMob (Google Mobile Ads SDK) से आते हैं, जो यह इकट्ठा और संसाधित करता है:</p>
+        <ul>
+          <li>आपका IP पता, जिससे आपका अनुमानित स्थान पता चल सकता है;</li>
+          <li>आपका Android विज्ञापन ID और ऐप सेट ID;</li>
+          <li>विज्ञापनों और ऐप के साथ इंटरैक्शन, जैसे ऐप खोलना, टैप और वीडियो देखना;</li>
+          <li>ऐप और SDK के काम की तकनीकी जानकारी, क्रैश लॉग सहित।</li>
+        </ul>
+        <p>Google इस डेटा को स्वतंत्र नियंत्रक के रूप में संभालता है और यह भेजते समय एन्क्रिप्टेड रहता है। देखें <a href="https://policies.google.com/technologies/partner-sites">Google की सेवाओं वाले ऐप से मिली जानकारी का उपयोग</a> और <a href="https://policies.google.com/privacy">Google निजता नीति</a>। आपके पौधे, इतिहास, फ़ोटो और नोट विज्ञापन SDK को कभी नहीं दिए जाते। विज्ञापन ID आप फ़ोन की सेटिंग में रीसेट या मिटा सकते हैं। Go Ad-Free + Pro होने पर ऐप विज्ञापन लोड नहीं करता।</p>
+
+        <h2>निजता संदेश</h2>
+        <p>जहाँ क़ानून ज़रूरी करता है, ऐप विज्ञापन लोड होने से पहले Google का निजता संदेश दिखाता है: स्विट्ज़रलैंड में सहमति संदेश, और निजता क़ानून वाले अमेरिकी राज्यों में लक्षित विज्ञापन के लिए निजी जानकारी की बिक्री या साझेदारी से बाहर होने का संदेश। आप सेटिंग &gt; निजता के विकल्प में कभी भी अपना चुनाव बदल सकते हैं।</p>
+
+        <h2>ख़रीदारी और Google Play</h2>
+        <p>Go Ad-Free + Pro Google Play से एक बार की ख़रीद है; भुगतान वही संभालता है और हम आपके कार्ड का विवरण कभी नहीं देखते। ऐप को सिर्फ़ यह पता चलता है कि ख़रीद आपके पास है या नहीं, और एक ख़रीद टोकन, जिसे वह पुष्टि के लिए Google Play को वापस भेजता है। ऐप अपडेट जाँचने या रेटिंग माँगने के लिए भी Google Play का उपयोग कर सकता है, और हमारे अन्य ऐप ऐसे लिंक से खुलते हैं जिससे पता चलता है कि आप Trowelday से आए हैं। Google Play पर <a href="https://policies.google.com/privacy">Google की निजता नीति</a> लागू होती है।</p>
+
+        <h2>क्रैश रिपोर्ट और उपयोग</h2>
+        <p>हम कोई क्रैश रिपोर्ट या विश्लेषण सर्वर नहीं चलाते और ऐप आपके उपयोग के बारे में हमें कुछ नहीं भेजता। वह हाल की घटनाओं और आख़िरी क्रैश का छोटा नोट आपके फ़ोन पर रखता है; वे तभी बाहर जाते हैं जब आप उन्हें सहायता ईमेल में शामिल करें। यदि आपका फ़ोन उपयोग और तकनीकी डेटा साझा करता है, तो Google Play हमें गुमनाम क्रैश और प्रदर्शन रिपोर्ट दे सकता है। पौधों के नाम, नोट और फ़ोटो इनमें नहीं होते।</p>
+
+        <h2>अनुमतियाँ</h2>
+        <ul>
+          <li>सूचनाएँ: रोज़ के रिमाइंडर के लिए, उसे चालू करते समय पूछी जाती है।</li>
+          <li>कंपन: पौधा दर्ज करने पर छोटा कंपन।</li>
+          <li>फ़ोन चालू होने पर चलना: रीस्टार्ट के बाद रिमाइंडर फिर से लगाने के लिए।</li>
+          <li>फ़ोन को जगाए रखना और फ़ोरग्राउंड सेवा: Android की बैकग्राउंड लाइब्रेरी विजेट ताज़ा करने के लिए इस्तेमाल करती है। Trowelday अपनी कोई लगातार चलने वाली सेवा नहीं दिखाता।</li>
+          <li>इंटरनेट और नेटवर्क स्थिति: विज्ञापन, ख़रीद और अपडेट जाँच के लिए। आपके पौधे और रिमाइंडर बिना इंटरनेट के चलते हैं।</li>
+          <li>विज्ञापन ID और विज्ञापन सेवाएँ: विज्ञापन SDK इस्तेमाल करता है।</li>
+          <li>बिलिंग: Go Ad-Free + Pro के लिए।</li>
+        </ul>
+        <p>ऐप आपका स्थान, संपर्क, कैमरा, माइक्रोफ़ोन, स्टोरेज या मीडिया फ़ाइलें, फ़ोन की स्थिति, सटीक अलार्म या खाते नहीं माँगता।</p>
+
+        <h2>बच्चे</h2>
+        <p>Trowelday 13 साल और उससे बड़े लोगों के लिए है और 13 से कम उम्र के बच्चों के लिए नहीं है। हम जानबूझकर 13 से कम उम्र के बच्चों की निजी जानकारी इकट्ठा नहीं करते। अगर आपको लगता है कि 13 से कम उम्र के किसी बच्चे ने हमें ईमेल किया है, तो हमें बताएँ, हम वह संदेश मिटा देंगे।</p>
+
+        <h2>आपका डेटा रखना और मिटाना</h2>
+        <ul>
+          <li>फ़ोन का डेटा आपके मिटाने तक रहता है: ऐप में पौधे या फ़ोटो मिटाएँ, फ़ोन की सेटिंग में ऐप का स्टोरेज साफ़ करें, या ऐप हटाएँ। हमारे पास कोई प्रति नहीं है।</li>
+          <li>बैकअप फ़ाइलें, साझा की गई तस्वीरें और सेव किए कोलाज वहीं रहते हैं जब तक आप उन्हें न मिटाएँ।</li>
+          <li>Google का इकट्ठा विज्ञापन डेटा Google की नीतियों के अनुसार रखा जाता है। विज्ञापन सेटिंग <a href="https://myadcenter.google.com">myadcenter.google.com</a> पर संभाली जा सकती है।</li>
+          <li>सहायता ईमेल सवाल सुलझने पर या आपके कहने पर मिटा दिए जाते हैं।</li>
+        </ul>
+
+        <h2>सुरक्षा</h2>
+        <p>फ़ोन का डेटा Android के ऐप सैंडबॉक्स से सुरक्षित रहता है। विज्ञापन SDK और बिलिंग लाइब्रेरी अपना नेटवर्क ट्रैफ़िक एन्क्रिप्ट करती हैं (TLS)।</p>
+
+        <h2>अमेरिकी निवासियों के लिए सूचना</h2>
+        <p>यह कैलिफ़ोर्निया, कोलोराडो, कनेक्टिकट, वर्जीनिया, यूटा, टेक्सस और ओरेगन जैसे उपभोक्ता निजता क़ानून वाले राज्यों के निवासियों पर लागू है।</p>
+        <ul>
+          <li>हम पैसे के लिए निजी जानकारी नहीं बेचते और संवेदनशील निजी जानकारी इकट्ठा नहीं करते।</li>
+          <li>Google AdMob के ज़रिए ऐप पहचानकर्ता (विज्ञापन ID, ऐप सेट ID, IP पता), विज्ञापनों और ऐप के साथ इंटरैक्शन, और IP पते से निकला अनुमानित स्थान विज्ञापन, मापन, विश्लेषण और धोखाधड़ी रोकने के लिए Google को उपलब्ध कराता है। कुछ राज्य क़ानून इसे 'बिक्री', 'साझेदारी' या 'लक्षित विज्ञापन' कह सकते हैं।</li>
+          <li>बाहर होने के लिए सेटिंग &gt; निजता के विकल्प इस्तेमाल करें, या विज्ञापन ID मिटाएँ या रीसेट करें।</li>
+          <li>आपको निजी जानकारी जानने, देखने, सुधारने और मिटाने, उसकी बिक्री, साझेदारी और लक्षित विज्ञापन में उपयोग से बाहर होने, और हमारे निर्णय पर अपील करने का अधिकार हो सकता है। आप अधिकृत प्रतिनिधि रख सकते हैं। <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a> पर लिखें, हम 45 दिनों में जवाब देंगे। अधिकार इस्तेमाल करने पर हम भेदभाव नहीं करेंगे।</li>
+        </ul>
+
+        <h2>स्विट्ज़रलैंड के उपयोगकर्ताओं के लिए सूचना</h2>
+        <p>स्विस संघीय डेटा संरक्षण अधिनियम (FADP) के तहत:</p>
+        <ul>
+          <li>नियंत्रक: halumz (ऊपर संपर्क)।</li>
+          <li>निजीकृत विज्ञापन दिखाने से पहले ऐप Google के संदेश से आपकी सहमति माँगता है। आप उसे सेटिंग &gt; निजता के विकल्प में कभी भी वापस ले सकते हैं।</li>
+          <li>Google स्विस-अमेरिका डेटा प्राइवेसी फ़्रेमवर्क और मानक अनुबंध शर्तों के आधार पर अमेरिका सहित अन्य देशों में विज्ञापन डेटा संसाधित कर सकता है।</li>
+          <li>आप जानकारी, सुधार और मिटाने का अनुरोध कर सकते हैं, डेटा के उपयोग पर आपत्ति कर सकते हैं, और संघीय डेटा संरक्षण और सूचना आयुक्त (FDPIC) से शिकायत कर सकते हैं।</li>
+        </ul>
+
+        <h2>बदलाव</h2>
+        <p>ऐप या यह नीति बदलने पर हम यह पेज और ऊपर की तारीख़ अपडेट करेंगे।</p>
+
+        <h2>संपर्क</h2>
+        <p><a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a></p>
+      </article>
+
+      <article id="es" lang="es-419">
+        <p class="muted">Última actualización: 31 de diciembre de 2026</p>
+
+        <h2>Resumen</h2>
+        <p>Trowelday es un recordatorio de riego de plantas que funciona sin conexión. No hay cuenta y no tenemos servidores. Tus plantas, el historial de cuidados, las fotos y la configuración quedan en tu teléfono; nunca los recibimos. La versión gratuita muestra anuncios de Google AdMob, que recopila algunos datos del dispositivo como se describe abajo. Las compras se hacen a través de Google Play.</p>
+
+        <h2>Quiénes somos</h2>
+        <p>Trowelday: Plant Watering (io.github.halumz.trowelday) es obra de halumz, un desarrollador independiente ("nosotros"). Contacto: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>. Sitio web: <a href="https://halumz.github.io">https://halumz.github.io</a>.</p>
+
+        <h2>Datos que se quedan en tu teléfono</h2>
+        <ul>
+          <li>Plantas: nombre, tipo, lugar, tamaño de maceta, intervalos de riego y abono, y tus notas.</li>
+          <li>Historial de cuidados: fecha, hora y zona horaria de cada riego y abonado, y si se marcó en la app, el widget o la notificación.</li>
+          <li>Fotos: las eliges con el selector de fotos de Android, así que la app solo ve las que eliges. Guarda su propia copia, sin la ubicación ni los datos de cámara del original, con la fecha y el texto que le pongas.</li>
+          <li>Configuración y estado: hemisferio elegido, multiplicadores por estación, hora del recordatorio, unidades, vibración, tema, si tienes Go Ad-Free + Pro (copia guardada de la respuesta de Google Play), cuándo termina un día sin anuncios o un tema desbloqueado, y tus opciones de privacidad.</li>
+        </ul>
+        <p>Para las estaciones, la app lee la región configurada en tu teléfono y distingue norte de sur. Nunca lee tu ubicación. Ninguno de estos datos se nos envía. No hay copia en la nube ni sincronización.</p>
+
+        <h2>Notificaciones, widget, imágenes que compartes, copias y correo</h2>
+        <ul>
+          <li>El recordatorio diario y el widget muestran los nombres de las plantas. Quien pueda ver tu pantalla, incluida la de bloqueo, puede verlos.</li>
+          <li>Una imagen sale de la app solo cuando la compartes o la guardas: una foto, un par Antes y ahora o un collage va a la app que elijas o a las fotos del teléfono.</li>
+          <li>La copia en la nube de Android está desactivada para Trowelday, así que el sistema no sube tus datos a tu cuenta de Google. Al configurar un teléfono nuevo, Android puede copiar los datos directamente del anterior.</li>
+          <li>Exportar, en Copia y restauración, escribe un archivo con tus plantas, historial, fotos y configuración donde tú elijas. Importar lee un archivo que elijas. No se necesita permiso de almacenamiento y nunca recibimos el archivo. Quien tenga el archivo puede leerlo.</li>
+          <li>Si escribes a soporte, recibimos tu dirección y tu mensaje. El borrador indica la versión de la app, el modelo del teléfono y la versión de Android y, solo si lo activas, una lista corta de la actividad reciente. Puedes leerlo todo antes de enviarlo. Lo usamos solo para responderte y lo borramos al resolver tu consulta o cuando lo pidas.</li>
+        </ul>
+
+        <h2>Anuncios (versión gratuita)</h2>
+        <p>La versión gratuita muestra un banner al pie de la pantalla Plantas y, después de agregar una planta nueva, a veces un anuncio a pantalla completa (como máximo uno cada 3 minutos, nunca en las primeras 24 horas tras instalar). Un video con recompensa se reproduce solo cuando lo pides: para un día sin anuncios o, donde no se vende Go Ad-Free + Pro, para usar un tema durante 24 horas. Nunca hay anuncios en el widget, las notificaciones ni la pantalla de bloqueo, y donde se exige no se carga ninguno antes de tu elección de privacidad. Los anuncios vienen de Google AdMob (SDK de anuncios de Google para móviles), que recopila y procesa:</p>
+        <ul>
+          <li>tu dirección IP, que puede usarse para estimar tu ubicación general;</li>
+          <li>tu ID de publicidad de Android y el ID de conjunto de apps;</li>
+          <li>interacciones con anuncios y con la app, como aperturas, toques y vistas de video;</li>
+          <li>información técnica sobre el funcionamiento de la app y del SDK, incluidos registros de fallos.</li>
+        </ul>
+        <p>Google trata estos datos como responsable independiente y van cifrados en tránsito. Consulta <a href="https://policies.google.com/technologies/partner-sites">cómo usa Google la información de las apps que utilizan sus servicios</a> y la <a href="https://policies.google.com/privacy">Política de Privacidad de Google</a>. Tus plantas, historial, fotos y notas nunca se pasan al SDK de anuncios. Puedes restablecer o borrar tu ID de publicidad en la configuración del teléfono. Mientras tengas Go Ad-Free + Pro, la app no carga anuncios.</p>
+
+        <h2>Mensajes de privacidad</h2>
+        <p>Donde la ley lo exige, la app muestra el mensaje de privacidad de Google antes de cargar anuncios: un mensaje de consentimiento en Suiza y, en los estados de EE. UU. con leyes de privacidad, uno que te permite excluirte de la venta o el intercambio de datos personales para publicidad dirigida. Puedes cambiar tu elección en Configuración &gt; Opciones de privacidad.</p>
+
+        <h2>Compras y Google Play</h2>
+        <p>Go Ad-Free + Pro es una compra única a través de Google Play, que gestiona el pago; nunca vemos los datos de tu tarjeta. La app solo recibe si tienes la compra y un token, que devuelve a Google Play para confirmarla. La app también puede usar Google Play para buscar actualizaciones o pedir una calificación, y Más apps abre nuestras otras apps con un enlace que indica que vienes de Trowelday. A Google Play se aplica la <a href="https://policies.google.com/privacy">Política de Privacidad de Google</a>.</p>
+
+        <h2>Informes de fallos y uso</h2>
+        <p>No tenemos servidores de informes de fallos ni de análisis, y la app no nos envía nada sobre cómo la usas. Guarda en tu teléfono una nota corta de eventos recientes y del último fallo; solo salen si los incluyes en un correo a soporte. Si tu teléfono comparte datos de uso y diagnóstico, Google Play puede darnos informes anónimos de fallos y rendimiento. No incluyen nombres de plantas, notas ni fotos.</p>
+
+        <h2>Permisos</h2>
+        <ul>
+          <li>Notificaciones: el recordatorio diario; se piden cuando lo activas.</li>
+          <li>Vibración: un toque corto al marcar una planta.</li>
+          <li>Ejecutar al iniciar: para volver a programar el recordatorio tras reiniciar el teléfono.</li>
+          <li>Mantener activo y servicio en primer plano: los usa la biblioteca de tareas en segundo plano de Android para actualizar el widget. Trowelday no muestra ningún servicio permanente propio.</li>
+          <li>Internet y estado de la red: anuncios, compras y actualizaciones. Tus plantas y recordatorios funcionan sin conexión.</li>
+          <li>ID de publicidad y servicios de anuncios: los usa el SDK de anuncios.</li>
+          <li>Facturación: para Go Ad-Free + Pro.</li>
+        </ul>
+        <p>La app no pide tu ubicación, contactos, cámara, micrófono, almacenamiento ni archivos multimedia, estado del teléfono, alarmas exactas ni cuentas.</p>
+
+        <h2>Menores</h2>
+        <p>Trowelday es para personas de 13 años o más y no está dirigida a menores de 13. No recopilamos a sabiendas datos personales de menores de 13 años. Si crees que un menor de 13 nos escribió, avísanos y borraremos el mensaje.</p>
+
+        <h2>Conservar y borrar tus datos</h2>
+        <ul>
+          <li>Los datos del teléfono permanecen hasta que los borres: elimina plantas o fotos en la app, borra el almacenamiento de la app en la configuración o desinstálala. No tenemos copia.</li>
+          <li>Los archivos de copia, las imágenes compartidas y los collages guardados quedan donde están hasta que los borres.</li>
+          <li>Los datos de anuncios que recopila Google se conservan según sus políticas. Puedes administrar los anuncios en <a href="https://myadcenter.google.com">myadcenter.google.com</a>.</li>
+          <li>Los correos de soporte se borran al resolver tu consulta o cuando lo pidas.</li>
+        </ul>
+
+        <h2>Seguridad</h2>
+        <p>Los datos del teléfono están protegidos por la zona aislada de apps de Android. El SDK de anuncios y la biblioteca de facturación cifran su tráfico (TLS).</p>
+
+        <h2>Aviso para residentes de EE. UU.</h2>
+        <p>Se aplica a residentes de estados con leyes de privacidad del consumidor, como California, Colorado, Connecticut, Virginia, Utah, Texas y Oregón.</p>
+        <ul>
+          <li>No vendemos datos personales por dinero ni recopilamos datos personales sensibles.</li>
+          <li>A través de Google AdMob, la app pone a disposición de Google identificadores (ID de publicidad, ID de conjunto de apps, dirección IP), interacciones con anuncios y con la app y la ubicación aproximada derivada de la IP, para publicidad, medición, análisis y prevención de fraude. Algunas leyes estatales pueden llamarlo venta, intercambio o publicidad dirigida.</li>
+          <li>Para excluirte, usa Configuración &gt; Opciones de privacidad, o borra o restablece tu ID de publicidad.</li>
+          <li>Puedes tener derecho a conocer, acceder, corregir y borrar datos personales, a excluirte de su venta, intercambio y uso para publicidad dirigida, y a apelar nuestra decisión. Puedes usar un agente autorizado. Escribe a <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a> y responderemos en 45 días. No te discriminaremos por ejercer estos derechos.</li>
+        </ul>
+
+        <h2>Aviso para usuarios en Suiza</h2>
+        <p>Según la Ley Federal Suiza de Protección de Datos (FADP):</p>
+        <ul>
+          <li>Responsable: halumz (contacto arriba).</li>
+          <li>Antes de mostrar anuncios personalizados, la app pide tu consentimiento con el mensaje de Google. Puedes retirarlo en Configuración &gt; Opciones de privacidad.</li>
+          <li>Google puede procesar datos de anuncios en otros países, incluido Estados Unidos, con base en el Marco de Privacidad de Datos Suiza-EE. UU. y cláusulas contractuales tipo.</li>
+          <li>Puedes pedir información, corrección y borrado, oponerte al uso de tus datos y reclamar ante el Comisionado Federal de Protección de Datos e Información (FDPIC).</li>
+        </ul>
+
+        <h2>Cambios</h2>
+        <p>Si la app o esta política cambian, actualizaremos esta página y la fecha.</p>
+
+        <h2>Contacto</h2>
+        <p><a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a></p>
+      </article>
+
+      <article id="pt" lang="pt-BR">
+        <p class="muted">Última atualização: 31 de dezembro de 2026</p>
+
+        <h2>Resumo</h2>
+        <p>O Trowelday é um lembrete de rega de plantas que funciona offline. Não há conta e não temos servidores. Suas plantas, o histórico de cuidados, as fotos e as configurações ficam no seu celular; nós nunca os recebemos. A versão gratuita mostra anúncios do Google AdMob, que coleta alguns dados do aparelho conforme descrito abaixo. As compras são feitas pelo Google Play.</p>
+
+        <h2>Quem somos</h2>
+        <p>O Trowelday: Plant Watering (io.github.halumz.trowelday) é feito por halumz, um desenvolvedor independente ("nós"). Contato: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>. Site: <a href="https://halumz.github.io">https://halumz.github.io</a>.</p>
+
+        <h2>Dados que ficam no seu celular</h2>
+        <ul>
+          <li>Plantas: nome, tipo, lugar, tamanho do vaso, intervalos de rega e adubação e suas anotações.</li>
+          <li>Histórico de cuidados: data, hora e fuso de cada rega e adubação, e se foi marcada no app, no widget ou na notificação.</li>
+          <li>Fotos: você as escolhe no seletor de fotos do Android, então o app vê apenas as escolhidas. Ele guarda uma cópia própria, sem a localização e os dados da câmera do original, com a data e a legenda que você der.</li>
+          <li>Configurações e estado: hemisfério escolhido, multiplicadores das estações, horário do lembrete, unidades, vibração, tema, se você tem o Go Ad-Free + Pro (cópia da resposta do Google Play), quando termina um dia sem anúncios ou um tema liberado, e suas escolhas de privacidade.</li>
+        </ul>
+        <p>Para as estações, o app lê a região configurada no celular e distingue norte e sul. Ele nunca lê sua localização. Nada disso é enviado a nós. Não há cópia na nuvem nem sincronização.</p>
+
+        <h2>Notificações, widget, imagens compartilhadas, backups e e-mail</h2>
+        <ul>
+          <li>O lembrete diário e o widget mostram os nomes das plantas. Quem vir sua tela, inclusive a de bloqueio, pode vê-los.</li>
+          <li>Uma imagem sai do app somente quando você a compartilha ou salva: uma foto, um par Antes e agora ou uma colagem vai para o app escolhido ou para as fotos do celular.</li>
+          <li>O backup em nuvem do Android fica desativado no Trowelday, então o sistema não envia seus dados à sua conta Google. Ao configurar um celular novo, o Android pode copiar os dados direto do antigo.</li>
+          <li>Exportar, em Backup e restauração, grava um arquivo com plantas, histórico, fotos e configurações onde você escolher. Importar lê um arquivo que você escolhe. Não é preciso permissão de armazenamento e nunca recebemos o arquivo. Quem tiver o arquivo pode lê-lo.</li>
+          <li>Se você escrever ao suporte, recebemos seu endereço e sua mensagem. O rascunho traz a versão do app, o modelo do celular e a versão do Android e, só se você ativar, uma lista curta do que o app fez recentemente. Você pode ler tudo antes de enviar. Usamos apenas para responder e apagamos ao resolver sua dúvida ou quando você pedir.</li>
+        </ul>
+
+        <h2>Anúncios (versão gratuita)</h2>
+        <p>A versão gratuita mostra um banner no fim da tela Plantas e, depois que você adiciona uma planta nova, às vezes um anúncio em tela cheia (no máximo um a cada 3 minutos, nunca nas primeiras 24 horas após instalar). Um vídeo com recompensa só toca quando você pede: para um dia sem anúncios ou, onde o Go Ad-Free + Pro não é vendido, para usar um tema por 24 horas. Nunca há anúncios no widget, nas notificações ou na tela de bloqueio, e onde exigido nada carrega antes da sua escolha de privacidade. Os anúncios vêm do Google AdMob (SDK de anúncios para dispositivos móveis do Google), que coleta e processa:</p>
+        <ul>
+          <li>seu endereço IP, que pode indicar sua localização aproximada;</li>
+          <li>seu ID de publicidade do Android e o ID do conjunto de apps;</li>
+          <li>interações com anúncios e com o app, como aberturas, toques e visualizações de vídeo;</li>
+          <li>informações técnicas sobre o funcionamento do app e do SDK, incluindo registros de falhas.</li>
+        </ul>
+        <p>O Google trata esses dados como controlador independente, com criptografia em trânsito. Veja <a href="https://policies.google.com/technologies/partner-sites">como o Google usa informações de apps que usam seus serviços</a> e a <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>. Suas plantas, histórico, fotos e anotações nunca são passados ao SDK de anúncios. Você pode redefinir ou excluir o ID de publicidade nas configurações do celular. Enquanto você tiver o Go Ad-Free + Pro, o app não carrega anúncios.</p>
+
+        <h2>Mensagens de privacidade</h2>
+        <p>Onde a lei exige, o app mostra a mensagem de privacidade do Google antes de carregar anúncios: uma mensagem de consentimento na Suíça e, nos estados dos EUA com leis de privacidade, uma que permite recusar a venda ou o compartilhamento de dados pessoais para publicidade direcionada. Você pode mudar a escolha em Configurações &gt; Opções de privacidade.</p>
+
+        <h2>Compras e Google Play</h2>
+        <p>O Go Ad-Free + Pro é uma compra única pelo Google Play, que cuida do pagamento; nunca vemos os dados do cartão. O app recebe apenas se você tem a compra e um token, que devolve ao Google Play para confirmar. O app também pode usar o Google Play para buscar atualizações ou pedir avaliação, e Mais apps abre nossos outros apps com um link que mostra que você veio do Trowelday. Ao Google Play aplica-se a <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>.</p>
+
+        <h2>Relatórios de falhas e uso</h2>
+        <p>Não temos servidor de relatórios de falhas nem de análise, e o app não nos envia nada sobre o uso. Ele guarda no celular uma nota curta de eventos recentes e da última falha; eles só saem se você os incluir em um e-mail ao suporte. Se o celular compartilha dados de uso e diagnóstico, o Google Play pode nos dar relatórios anônimos de falhas e desempenho. Eles não incluem nomes de plantas, anotações nem fotos.</p>
+
+        <h2>Permissões</h2>
+        <ul>
+          <li>Notificações: o lembrete diário, pedidas quando você o ativa.</li>
+          <li>Vibração: um toque curto ao marcar uma planta.</li>
+          <li>Executar na inicialização: para reagendar o lembrete depois de reiniciar o celular.</li>
+          <li>Manter ativo e serviço em primeiro plano: usados pela biblioteca de tarefas em segundo plano do Android para atualizar o widget. O Trowelday não mostra serviço permanente próprio.</li>
+          <li>Internet e estado da rede: anúncios, compras e atualizações. Suas plantas e lembretes funcionam offline.</li>
+          <li>ID de publicidade e serviços de anúncios: usados pelo SDK de anúncios.</li>
+          <li>Faturamento: para o Go Ad-Free + Pro.</li>
+        </ul>
+        <p>O app não pede localização, contatos, câmera, microfone, armazenamento ou arquivos de mídia, estado do telefone, alarmes exatos nem contas.</p>
+
+        <h2>Crianças</h2>
+        <p>O Trowelday é para pessoas a partir de 13 anos e não é voltado a menores de 13. Não coletamos conscientemente dados pessoais de menores de 13 anos. Se você acha que uma criança menor de 13 nos escreveu, avise e apagaremos a mensagem.</p>
+
+        <h2>Guardar e apagar seus dados</h2>
+        <ul>
+          <li>Os dados do celular ficam até você apagá-los: exclua plantas ou fotos no app, limpe o armazenamento do app nas configurações ou desinstale-o. Não temos cópia.</li>
+          <li>Arquivos de backup, imagens compartilhadas e colagens salvas ficam onde estão até você apagá-los.</li>
+          <li>Os dados de anúncios coletados pelo Google são mantidos conforme as políticas dele. Gerencie os anúncios em <a href="https://myadcenter.google.com">myadcenter.google.com</a>.</li>
+          <li>E-mails de suporte são apagados ao resolver sua dúvida ou quando você pedir.</li>
+        </ul>
+
+        <h2>Segurança</h2>
+        <p>Os dados do celular são protegidos pelo isolamento de apps do Android. O SDK de anúncios e a biblioteca de faturamento criptografam o tráfego (TLS).</p>
+
+        <h2>Aviso para residentes dos EUA</h2>
+        <p>Vale para residentes de estados com leis de privacidade do consumidor, como Califórnia, Colorado, Connecticut, Virgínia, Utah, Texas e Oregon.</p>
+        <ul>
+          <li>Não vendemos dados pessoais por dinheiro nem coletamos dados pessoais sensíveis.</li>
+          <li>Por meio do Google AdMob, o app disponibiliza ao Google identificadores (ID de publicidade, ID do conjunto de apps, endereço IP), interações com anúncios e com o app e a localização aproximada derivada do IP, para publicidade, medição, análise e prevenção de fraudes. Algumas leis estaduais podem chamar isso de venda, compartilhamento ou publicidade direcionada.</li>
+          <li>Para recusar, use Configurações &gt; Opções de privacidade, ou exclua ou redefina o ID de publicidade.</li>
+          <li>Você pode ter o direito de saber, acessar, corrigir e excluir dados pessoais, recusar sua venda, compartilhamento e uso em publicidade direcionada e recorrer da nossa decisão. Pode usar um representante autorizado. Escreva para <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a> e responderemos em 45 dias. Não haverá discriminação por exercer esses direitos.</li>
+        </ul>
+
+        <h2>Aviso para usuários na Suíça</h2>
+        <p>Conforme a Lei Federal Suíça de Proteção de Dados (FADP):</p>
+        <ul>
+          <li>Controlador: halumz (contato acima).</li>
+          <li>Antes de mostrar anúncios personalizados, o app pede seu consentimento pela mensagem do Google. Você pode retirá-lo em Configurações &gt; Opções de privacidade.</li>
+          <li>O Google pode processar dados de anúncios em outros países, inclusive nos Estados Unidos, com base no Data Privacy Framework Suíça-EUA e em cláusulas contratuais padrão.</li>
+          <li>Você pode pedir informação, correção e exclusão, opor-se ao uso dos dados e reclamar ao Comissário Federal de Proteção de Dados e Informação (FDPIC).</li>
+        </ul>
+
+        <h2>Alterações</h2>
+        <p>Se o app ou esta política mudarem, atualizaremos esta página e a data acima.</p>
+
+        <h2>Contato</h2>
+        <p><a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a></p>
+      </article>
+
+      <article id="fr" lang="fr-CA">
+        <p class="muted">Dernière mise à jour : 31 décembre 2026</p>
+
+        <h2>Résumé</h2>
+        <p>Trowelday est un rappel d’arrosage des plantes qui fonctionne hors ligne. Il n’y a pas de compte et nous n’exploitons aucun serveur. Vos plantes, l’historique des soins, les photos et les réglages restent sur votre téléphone; nous ne les recevons jamais. La version gratuite affiche des publicités de Google AdMob, qui recueille certaines données de l’appareil comme décrit ci-dessous. Les achats passent par Google Play.</p>
+
+        <h2>Qui nous sommes</h2>
+        <p>Trowelday: Plant Watering (io.github.halumz.trowelday) est créé par halumz, un développeur indépendant (« nous »). Contact : <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>. Site Web : <a href="https://halumz.github.io">https://halumz.github.io</a>.</p>
+
+        <h2>Données qui restent sur votre téléphone</h2>
+        <ul>
+          <li>Plantes : nom, sorte, emplacement, taille du pot, intervalles d’arrosage et d’engrais, et vos notes.</li>
+          <li>Historique des soins : la date, l’heure et le fuseau de chaque arrosage et apport d’engrais, et l’endroit où il a été noté (application, widget ou notification).</li>
+          <li>Photos : vous les choisissez avec le sélecteur de photos d’Android; l’application ne voit que celles-là. Elle en garde une copie sans la position ni les données de l’appareil photo, avec la date et la légende que vous indiquez.</li>
+          <li>Réglages et état : hémisphère choisi, multiplicateurs par saison, heure du rappel, unités, vibration, thème, la possession de Go Ad-Free + Pro (copie de la réponse de Google Play), la fin d’une journée sans publicité ou d’un thème débloqué, et vos choix de confidentialité.</li>
+        </ul>
+        <p>Pour les saisons, l’application lit la région réglée sur le téléphone afin de distinguer le nord du sud. Elle ne lit jamais votre position. Aucune de ces données ne nous est envoyée. Il n’y a ni copie infonuagique ni synchronisation.</p>
+
+        <h2>Notifications, widget, images partagées, sauvegardes et courriel</h2>
+        <ul>
+          <li>Le rappel quotidien et le widget affichent le nom des plantes. Toute personne qui voit votre écran, y compris l’écran de verrouillage, peut les lire.</li>
+          <li>Une image ne sort de l’application que si vous la partagez ou l’enregistrez : une photo, une paire Avant et maintenant ou un collage va à l’application choisie ou dans les photos du téléphone.</li>
+          <li>La sauvegarde infonuagique d’Android est désactivée pour Trowelday : le système ne téléverse pas vos données dans votre compte Google. À la configuration d’un nouveau téléphone, Android peut copier les données directement de l’ancien.</li>
+          <li>L’exportation, dans Sauvegarde et restauration, écrit un fichier contenant plantes, historique, photos et réglages à l’endroit de votre choix. L’importation lit un fichier que vous choisissez. Aucune autorisation de stockage n’est requise et nous ne recevons jamais le fichier. Quiconque possède le fichier peut le lire.</li>
+          <li>Si vous écrivez au soutien, nous recevons votre adresse et votre message. Le brouillon indique la version de l’application, le modèle du téléphone et la version d’Android et, seulement si vous l’activez, une courte liste des actions récentes. Vous pouvez tout lire avant l’envoi. Nous l’utilisons uniquement pour vous répondre et le supprimons une fois la question réglée ou à votre demande.</li>
+        </ul>
+
+        <h2>Publicités (version gratuite)</h2>
+        <p>La version gratuite affiche une bannière au bas de l’écran Plantes et, après l’ajout d’une plante, parfois une publicité plein écran (au plus une toutes les 3 minutes, jamais dans les 24 premières heures). Une vidéo récompensée ne joue qu’à votre demande : pour une journée sans publicité ou, là où Go Ad-Free + Pro n’est pas vendu, pour utiliser un thème pendant 24 heures. Il n’y a jamais de publicité sur le widget, les notifications ou l’écran de verrouillage, et là où c’est exigé, rien ne se charge avant votre choix de confidentialité. Les publicités viennent de Google AdMob (SDK Google Mobile Ads), qui recueille et traite :</p>
+        <ul>
+          <li>votre adresse IP, qui peut servir à estimer votre position générale;</li>
+          <li>votre identifiant publicitaire Android et l’identifiant d’ensemble d’applications;</li>
+          <li>les interactions avec les publicités et l’application, comme les ouvertures, les touchers et les vues de vidéos;</li>
+          <li>des renseignements techniques sur le fonctionnement de l’application et du SDK, y compris les journaux de plantage.</li>
+        </ul>
+        <p>Google traite ces données à titre de responsable indépendant, chiffrées en transit. Voyez <a href="https://policies.google.com/technologies/partner-sites">comment Google utilise les renseignements des applications qui emploient ses services</a> et les <a href="https://policies.google.com/privacy">règles de confidentialité de Google</a>. Vos plantes, historique, photos et notes ne sont jamais transmis au SDK publicitaire. Vous pouvez réinitialiser ou supprimer l’identifiant publicitaire dans les réglages du téléphone. Tant que vous avez Go Ad-Free + Pro, l’application ne charge aucune publicité.</p>
+
+        <h2>Messages de confidentialité</h2>
+        <p>Là où la loi l’exige, l’application affiche le message de confidentialité de Google avant toute publicité : un message de consentement en Suisse et, dans les États américains dotés de lois sur la vie privée, un message permettant de refuser la vente ou le partage de renseignements personnels à des fins de publicité ciblée. Vous pouvez modifier votre choix dans Paramètres &gt; Choix de confidentialité.</p>
+
+        <h2>Achats et Google Play</h2>
+        <p>Go Ad-Free + Pro est un achat unique par Google Play, qui traite le paiement; nous ne voyons jamais votre carte. L’application reçoit seulement la confirmation de l’achat et un jeton, qu’elle renvoie à Google Play pour le valider. Elle peut aussi utiliser Google Play pour les mises à jour ou demander une évaluation, et Plus d’applications ouvre nos autres applications avec un lien indiquant que vous venez de Trowelday. Les <a href="https://policies.google.com/privacy">règles de confidentialité de Google</a> s’appliquent à Google Play.</p>
+
+        <h2>Rapports de plantage et utilisation</h2>
+        <p>Nous n’exploitons aucun serveur de rapports ou d’analyse, et l’application ne nous envoie rien sur votre utilisation. Elle garde sur le téléphone une courte note des événements récents et du dernier plantage; ils n’en sortent que si vous les joignez à un courriel au soutien. Si votre téléphone partage les données d’utilisation et de diagnostic, Google Play peut nous fournir des rapports anonymes. Ils ne contiennent ni nom de plante, ni note, ni photo.</p>
+
+        <h2>Autorisations</h2>
+        <ul>
+          <li>Notifications : le rappel quotidien, demandées quand vous l’activez.</li>
+          <li>Vibration : une brève vibration quand vous notez une plante.</li>
+          <li>Exécution au démarrage : pour reprogrammer le rappel après un redémarrage.</li>
+          <li>Maintien en éveil et service au premier plan : utilisés par la bibliothèque de tâches en arrière-plan d’Android pour actualiser le widget. Trowelday n’affiche aucun service permanent.</li>
+          <li>Internet et état du réseau : publicités, achats et mises à jour. Vos plantes et rappels fonctionnent hors ligne.</li>
+          <li>Identifiant publicitaire et services publicitaires : utilisés par le SDK publicitaire.</li>
+          <li>Facturation : pour Go Ad-Free + Pro.</li>
+        </ul>
+        <p>L’application ne demande ni position, ni contacts, ni appareil photo, ni micro, ni stockage ou fichiers multimédias, ni état du téléphone, ni alarmes exactes, ni comptes.</p>
+
+        <h2>Enfants</h2>
+        <p>Trowelday s’adresse aux personnes de 13 ans et plus et ne vise pas les enfants de moins de 13 ans. Nous ne recueillons pas sciemment leurs renseignements personnels. Si vous croyez qu’un enfant de moins de 13 ans nous a écrit, dites-le-nous et nous supprimerons le message.</p>
+
+        <h2>Conservation et suppression de vos données</h2>
+        <ul>
+          <li>Les données du téléphone restent jusqu’à ce que vous les supprimiez : supprimez des plantes ou des photos dans l’application, effacez son stockage dans les réglages ou désinstallez-la. Nous n’en avons aucune copie.</li>
+          <li>Les fichiers de sauvegarde, les images partagées et les collages enregistrés restent où ils sont jusqu’à leur suppression.</li>
+          <li>Les données publicitaires de Google sont conservées selon ses règles. Gérez vos publicités sur <a href="https://myadcenter.google.com">myadcenter.google.com</a>.</li>
+          <li>Les courriels de soutien sont supprimés une fois la question réglée ou à votre demande.</li>
+        </ul>
+
+        <h2>Sécurité</h2>
+        <p>Les données du téléphone sont protégées par le bac à sable d’Android. Le SDK publicitaire et la bibliothèque de facturation chiffrent leurs communications (TLS).</p>
+
+        <h2>Avis aux résidents des États-Unis</h2>
+        <p>S’applique aux résidents des États dotés de lois sur la protection des consommateurs, comme la Californie, le Colorado, le Connecticut, la Virginie, l’Utah, le Texas et l’Oregon.</p>
+        <ul>
+          <li>Nous ne vendons pas de renseignements personnels contre de l’argent et n’en recueillons pas de sensibles.</li>
+          <li>Par Google AdMob, l’application met à la disposition de Google des identifiants (identifiant publicitaire, identifiant d’ensemble d’applications, adresse IP), les interactions avec les publicités et l’application et la position approximative déduite de l’adresse IP, pour la publicité, la mesure, l’analyse et la prévention de la fraude. Certaines lois peuvent y voir une vente, un partage ou de la publicité ciblée.</li>
+          <li>Pour refuser, utilisez Paramètres &gt; Choix de confidentialité, ou supprimez ou réinitialisez l’identifiant publicitaire.</li>
+          <li>Vous pouvez avoir le droit de connaître, consulter, corriger et supprimer vos renseignements, de refuser leur vente, leur partage et leur usage publicitaire ciblé, et de contester notre décision. Un mandataire peut agir pour vous. Écrivez à <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>; nous répondrons dans les 45 jours. Aucune discrimination ne suivra l’exercice de ces droits.</li>
+        </ul>
+
+        <h2>Avis aux utilisateurs en Suisse</h2>
+        <p>Selon la loi fédérale suisse sur la protection des données (LPD) :</p>
+        <ul>
+          <li>Responsable : halumz (coordonnées ci-dessus).</li>
+          <li>Avant toute publicité personnalisée, l’application demande votre consentement par le message de Google. Vous pouvez le retirer dans Paramètres &gt; Choix de confidentialité.</li>
+          <li>Google peut traiter des données publicitaires dans d’autres pays, dont les États-Unis, selon le cadre de protection des données Suisse–États-Unis et des clauses contractuelles types.</li>
+          <li>Vous pouvez demander l’accès, la rectification et l’effacement, vous opposer à l’usage de vos données et porter plainte au Préposé fédéral à la protection des données et à la transparence (PFPDT).</li>
+        </ul>
+
+        <h2>Modifications</h2>
+        <p>Si l’application ou cette politique change, nous mettrons à jour cette page et la date ci-dessus.</p>
+
+        <h2>Contact</h2>
+        <p><a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a></p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="/apps/android/trowelday/privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Trowelday">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
