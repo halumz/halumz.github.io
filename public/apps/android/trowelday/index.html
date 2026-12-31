@@ -26,6 +26,16 @@
         --font-display: 'Domine', ui-serif, Georgia, 'Noto Serif', serif;
         --font-body: 'Sen', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
       }
+      /* Five cards fill their rows: 3 + 2 on a desktop, 2 + 2 + 1 wide between. */
+      @media (min-width: 600px) {
+        .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .feature:last-child { grid-column: 1 / -1; }
+      }
+      @media (min-width: 900px) {
+        .features { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        .feature { grid-column: span 2; }
+        .feature:nth-child(n + 4), .feature:last-child { grid-column: span 3; }
+      }
       @media (prefers-color-scheme: dark) {
         :root {
           --bg: #091613; --surface: #12221e; --surface-2: #1d302b; --ink: #e4f2ec; --muted: #adc6bc;
