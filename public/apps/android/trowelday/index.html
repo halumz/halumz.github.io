@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trowelday: Plant Watering for Android</title>
+    <meta name="description" content="Plant watering reminders with seasonal schedules you can see and change." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/trowelday/" />
+    <link rel="icon" type="image/png" href="/apps/android/trowelday/icon.png" />
+    <meta name="theme-color" content="#d0fee9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#091613" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://halumz.github.io/apps/android/trowelday/" />
+    <meta property="og:title" content="Trowelday: Plant Watering" />
+    <meta property="og:description" content="Plant watering reminders with seasonal schedules you can see and change." />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/trowelday/feature.png" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      /* Trowelday: Potting bench and Potting shed (apps/trowelday/design) */
+      @font-face { font-family: 'Domine'; font-weight: 400 700; font-display: swap; src: url('/apps/android/trowelday/fonts/domine.ttf') format('truetype'); }
+      @font-face { font-family: 'Sen'; font-weight: 400 800; font-display: swap; src: url('/apps/android/trowelday/fonts/sen.ttf') format('truetype'); }
+      :root {
+        --bg: #d0fee9; --surface: #ffffff; --surface-2: #c0eeda; --ink: #10201b; --muted: #37584d;
+        --line: #a9d6c3; --accent: #037b68; --on-accent: #ffffff; --accent-soft: #f4dfcd;
+        --on-accent-soft: #2e1c0e; --link: #026353; --glow: rgba(3, 123, 104, 0.18);
+        --font-display: 'Domine', ui-serif, Georgia, 'Noto Serif', serif;
+        --font-body: 'Sen', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #091613; --surface: #12221e; --surface-2: #1d302b; --ink: #e4f2ec; --muted: #adc6bc;
+          --line: #2b423b; --accent: #73c88d; --on-accent: #00391f; --accent-soft: #5c4030;
+          --on-accent-soft: #ffe3cd; --link: #8fdaa7; --glow: rgba(0, 0, 0, 0.5);
+        }
+      }
+      .bench { display: block; width: min(100%, 26rem); height: auto; margin: var(--s-6) auto 0; }
+      /* Long words wrap rather than widen a 360 px page. */
+      .doc, .feature, .about { overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><span aria-current="page">Trowelday</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <img class="icon rise" src="/apps/android/trowelday/icon.png" width="128" height="128" alt="Trowelday icon" />
+          <div>
+            <h1 class="rise rise-2">Trowelday</h1>
+            <p class="tagline rise rise-2">Plant watering reminders with seasonal schedules you can see and change.</p>
+            <div class="actions rise rise-3">
+              <span class="soon">Coming soon</span>
+              <a class="btn btn-quiet" href="/apps/android/trowelday/privacy/">Privacy policy</a>
+            </div>
+            <ul class="facts rise rise-3" aria-label="At a glance">
+              <li>Free, with ads</li>
+              <li>Works offline</li>
+              <li>No account</li>
+              <li>Android 8.0 and up</li>
+              <li>7 languages</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="about-title">
+        <div class="wrap">
+          <h2 id="about-title">Every plant on its own watering day</h2>
+          <div class="about">
+            <p>Trowelday tells you which plants to water today, on the schedule you set for each one: houseplants, indoor plants, balcony pots and garden containers.</p>
+            <p class="muted">Trowelday reminds you on the schedule you set for each plant. It does not identify plants or diagnose problems.</p>
+          </div>
+          <picture>
+            <source srcset="/apps/android/trowelday/art/bench-dark.svg" media="(prefers-color-scheme: dark)" />
+            <img class="bench" src="/apps/android/trowelday/art/bench-light.svg" alt="Potted plants and a watering can on a wooden potting bench" loading="lazy" />
+          </picture>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="shots-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="shots-title">A look inside</h2>
+        </div>
+        <div class="shots-frame">
+          <ul class="shots" tabindex="0" aria-label="Screenshots">
+            <li><img src="/apps/android/trowelday/screens/01-plants.jpg" width="540" height="960" alt="Every plant on its own watering day" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/trowelday/screens/02-seasons.jpg" width="540" height="960" alt="Seasons you can see and change" loading="eager" decoding="async" /></li>
+            <li><img src="/apps/android/trowelday/screens/03-page.jpg" width="540" height="960" alt="Notes and history for each plant" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/trowelday/screens/04-week.jpg" width="540" height="960" alt="See the week ahead" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/trowelday/screens/05-timeline.jpg" width="540" height="960" alt="A photo timeline of each plant" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/trowelday/screens/06-compare.jpg" width="540" height="960" alt="Then and now, side by side" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/trowelday/screens/07-widget.jpg" width="540" height="960" alt="Today’s plants on your home screen" loading="lazy" decoding="async" /></li>
+            <li><img src="/apps/android/trowelday/screens/08-dark.jpg" width="540" height="960" alt="Your plants stay on your phone" loading="lazy" decoding="async" /></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="features-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="features-title">What it does</h2>
+          <ul class="features">
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14l-2 11H7z"/><path d="M12 9V4"/></svg></span>
+              <h3>Your plants</h3>
+              <p>Add each plant with a photo, its place, pot size and care notes. Set how often you water it, and how often you feed it if you use plant food. Watered all marks today’s plants at once.</p>
+            </li>
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
+              <h3>Seasons you can see</h3>
+              <p>Intervals stretch in winter and shorten in summer by plain multipliers you can change. The hemisphere comes from your phone’s region setting, not your location.</p>
+            </li>
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span>
+              <h3>One reminder each morning</h3>
+              <p>A single notification at the time you choose lists the plants due today, with Watered all and Snooze a day. Nothing due, no notification. A home-screen widget shows the same list.</p>
+            </li>
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg></span>
+              <h3>A photo timeline</h3>
+              <p>Add dated photos and see each plant change over the months. Then and now puts the first photo beside the latest, to share in one tap.</p>
+            </li>
+            <li class="feature">
+              <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+              <h3>Private and offline</h3>
+              <p>No account and no cloud. Plants, history and photos stay on your phone. Back up to a file and move to a new phone, free. No location access and no storage permission.</p>
+            </li>
+          </ul>
+          <p class="note">Free with ads, for up to 12 plants. Where available, one payment of Go Ad-Free + Pro removes ads and adds unlimited plants, care charts, a timeline collage to save or share, and 2 more themes.</p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="help-title" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="help-title">Help and privacy</h2>
+          <ul class="links">
+            <li>
+              <a class="link-card" href="/apps/android/trowelday/privacy/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
+                <div><strong>Privacy policy</strong><span>What stays on your phone, ads and your choices. In 7 languages.</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="link-card" href="mailto:mashuksadman@gmail.com?subject=Trowelday">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+                <div><strong>Email support</strong><span>mashuksadman@gmail.com</span></div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="/apps/android/trowelday/privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Trowelday">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
