@@ -78,25 +78,25 @@ const workExperience: WorkItem[] = [
     organization: 'RedQ Inc.',
     workRole: 'Software Developer',
     details:
-      "I mainly develop React-based apps here. I worked with various modules, RESTful APIs, dashboard and WordPress plugins. I have to test and solve bugs in their functioning. I collaborated with designers to meet customers' expectations and optimized website usability. We have to maintain the team workflow to complete programming and development tasks of different difficulty levels.",
+      "Developed mainly React-based apps, working with various modules, RESTful APIs, dashboards and WordPress plugins. Tested them and fixed bugs. Collaborated with designers to meet customers' expectations and improve website usability. Helped maintain the team workflow across development tasks of varying difficulty.",
     period: 'July, 2016 - October, 2018',
     link: 'https://themeforest.net/user/redqteam',
     stack: ['JavaScript', 'jQuery', 'React'],
   },
   {
     organization: 'Zert Interactive',
-    workRole: 'Senior Android developer',
+    workRole: 'Senior Android Developer',
     details:
-      'Zert Interactive mainly deals with Android and iOS apps. Among Android apps I have worked on over 80 projects including live wallpapers, live score streaming, custom UI generator and so on.',
+      'Worked on over 80 Android projects, including live wallpapers, live score streaming and a custom UI generator, for a company focused on Android and iOS apps.',
     period: 'January, 2016 - June, 2016',
     link: 'https://play.google.com/store/apps/dev?id=7517071410630168868',
     stack: ['Java', 'Android Studio'],
   },
   {
     organization: 'TechCare Ltd.',
-    workRole: 'Android developer',
+    workRole: 'Android Developer',
     details:
-      'A start-up for UI/UX design, mobile app development and web app development. I worked as a UX developer and on Android app development.',
+      'Worked as a UX developer and on Android apps at a start-up for UI/UX design, mobile app development and web app development.',
     period: '2012 - 2015',
     link: 'https://techcare.co/',
     stack: ['Java', 'Android Studio'],
