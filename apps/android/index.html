@@ -19,7 +19,68 @@
       property="og:description"
       content="Ordinary apps for ordinary days. Each one does one thing, works without internet and never asks you to sign up."
     />
+    <meta property="og:image" content="https://halumz.github.io/apps/android/assets/brand-share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ordinary Apps Studio. For ordinary days." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/apps/android/assets/figtree.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      /* Studio banner: the art has no text in it; the name is real text on top. Light in both themes. */
+      @font-face {
+        font-family: 'Figtree';
+        src: url('/apps/android/assets/figtree.ttf') format('truetype');
+        font-weight: 300 900;
+        font-display: swap;
+      }
+
+      .intro {
+        padding-top: var(--s-6);
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: clamp(200px, 36vw, 400px);
+        padding: var(--s-6) var(--s-4);
+        border-radius: var(--r-lg);
+        background: #eef0fb url('/apps/android/assets/brand.jpg') center / cover no-repeat;
+        color: #1c1f4a;
+        font-family: 'Figtree', var(--font-body);
+        text-align: center;
+      }
+
+      .intro .brand h1 {
+        font-family: inherit;
+        font-weight: 800;
+        font-size: clamp(1.75rem, 5.8vw, 4rem);
+        line-height: 1;
+        letter-spacing: -0.025em;
+      }
+
+      .brand h1 span {
+        display: block;
+        margin: 0.45em 0 0 0.42em;
+        font-size: 0.375em;
+        font-weight: 600;
+        letter-spacing: 0.42em;
+        text-transform: uppercase;
+      }
+
+      .brand p {
+        margin: var(--s-3) 0 0;
+        color: #3b3f73;
+        font-size: clamp(0.9375rem, 2vw, 1.3125rem);
+        font-weight: 500;
+      }
+
+      .intro .lede {
+        margin-top: var(--s-6);
+      }
+    </style>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +99,10 @@
     <main id="main">
       <section class="intro">
         <div class="wrap">
-          <h1 class="rise rise-2">Ordinary Apps Studio</h1>
+          <div class="brand rise rise-2">
+            <h1>Ordinary Apps <span>Studio</span></h1>
+            <p>For ordinary days.</p>
+          </div>
           <p class="lede rise rise-3">
             Ordinary apps for ordinary days. Each one does one thing, works without internet and
             never asks you to sign up. Pick one and see if it helps.
