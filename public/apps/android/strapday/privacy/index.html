@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Strapday privacy policy</title>
+    <meta name="description" content="How Strapday: Packing Checklist handles your data: offline lists, ads, purchases and your choices." />
+    <link rel="canonical" href="https://halumz.github.io/apps/android/strapday/privacy/" />
+    <link rel="icon" type="image/png" href="/apps/android/strapday/icon.png" />
+    <meta name="theme-color" content="#e6d9c1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1b1811" media="(prefers-color-scheme: dark)" />
+    <link rel="stylesheet" href="/apps/android/assets/site.css" />
+    <style>
+      /* Strapday: raw and waxed canvas, Oswald and Questrial (apps/strapday/design) */
+      @font-face { font-family: 'Oswald'; src: url('/apps/android/strapday/fonts/oswald.ttf') format('truetype'); font-weight: 200 700; font-display: swap; }
+      @font-face { font-family: 'Questrial'; src: url('/apps/android/strapday/fonts/questrial.ttf') format('truetype'); font-display: swap; }
+      :root {
+        --bg: #e6d9c1; --surface: #f4eee3; --surface-2: #dfd2bb; --ink: #201e12; --muted: #4e4a36;
+        --line: #b9b193; --accent: #3f3702; --on-accent: #ffffff; --accent-soft: #e0dba8;
+        --on-accent-soft: #232000; --link: #3f3702; --glow: rgba(63, 55, 2, 0.16);
+        --font-display: 'Oswald', 'Hiragino Sans', 'Apple SD Gothic Neo', sans-serif;
+        --font-body: 'Questrial', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1b1811; --surface: #232019; --surface-2: #302d24; --ink: #ece7d3; --muted: #cbc5ac;
+          --line: #5a5647; --accent: #cbc782; --on-accent: #2b2800; --accent-soft: #48441c;
+          --on-accent-soft: #e9e4a8; --link: #cbc782; --glow: rgba(0, 0, 0, 0.5);
+        }
+      }
+      h1, h2, h3 { font-family: var(--font-display); font-weight: 500; }
+      /* A closed zip between the parts of the page, and a running stitch on every patch. */
+      .zip { height: 14px; margin: 0 auto var(--s-6); width: min(100% - 2 * var(--s-4), 68rem); border-radius: 4px;
+        background:
+          repeating-linear-gradient(90deg, var(--accent) 0 5px, transparent 5px 10px) 0 2px / 100% 4px no-repeat,
+          repeating-linear-gradient(90deg, var(--accent) 0 5px, transparent 5px 10px) 5px 8px / 100% 4px no-repeat,
+          var(--surface-2); }
+      .feature, .link-card { outline: 1.5px dashed var(--line); outline-offset: -7px; }
+      @media (min-width: 720px) {
+        .features { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        .features > .feature { grid-column: span 2; }
+        .features > .feature:nth-child(n + 4) { grid-column: span 3; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a class="home" href="/apps/android/">Apps</a></li>
+            <li><a href="/apps/android/strapday/">Strapday</a></li>
+            <li><span aria-current="page">Privacy policy</span></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="doc">
+      <h1>Strapday privacy policy</h1>
+      <p class="muted">Strapday: Packing Checklist (io.github.halumz.strapday)</p>
+      <nav class="lang" aria-label="Language">
+        <a href="#en" hreflang="en">English</a>
+        <a href="#ja" hreflang="ja" lang="ja">日本語</a>
+        <a href="#ko" hreflang="ko" lang="ko">한국어</a>
+        <a href="#hi" hreflang="hi" lang="hi">हिन्दी</a>
+        <a href="#es" hreflang="es-419" lang="es-419">Español (Latinoamérica)</a>
+        <a href="#pt" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+        <a href="#fr" hreflang="fr-CA" lang="fr-CA">Français (Canada)</a>
+      </nav>
+
+      <article id="en" lang="en">
+        <p class="muted">Last updated: 1 January 2027</p>
+
+        <h2>Summary</h2>
+        <p>Strapday is a packing checklist that works offline. There is no account, and we run no servers. Your lists, pockets, items, notes, templates, trip dates and settings stay on your phone; we never receive them. The free version shows ads from Google AdMob, which collects some device data as described below. Purchases go through Google Play.</p>
+
+        <h2>Who we are</h2>
+        <p>Strapday: Packing Checklist (io.github.halumz.strapday) is made by halumz, an independent developer ("we", "us"). Contact: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>.</p>
+
+        <h2>Data that stays on your phone</h2>
+        <ul>
+          <li>Lists, pockets, items, how many of each, notes, ticks and trip dates.</li>
+          <li>Your saved templates.</li>
+          <li>Settings and app state: reminder time and choices, paper size, whether you own Go Ad-Free + Pro (a saved copy of Google Play's answer), when an ad-free day or an extra list ends, and your privacy choices.</li>
+        </ul>
+        <p>None of this is sent to us. There is no cloud copy and no sync. The app does not record what you type in analytics or crash reports.</p>
+
+        <h2>Reminders, sharing, backups and email</h2>
+        <ul>
+          <li>The optional start-packing reminder is a notification that shows the trip's name and how much is packed. Anyone who can see your screen, including the lock screen, can see it. It uses an inexact alarm, so it may arrive a little late.</li>
+          <li>A list leaves the app only when you tap Share (Pro): as text or a PDF that goes to the app or place you pick. Saving a PDF writes it where you choose.</li>
+          <li>Android cloud backup is turned off for Strapday. When you set up a new phone, Android may copy the app's data directly from your old phone.</li>
+          <li>Export in Backup and restore writes one file to a place you pick. Import reads a file you choose. No storage permission is needed and we never receive the file. Anyone who has the file can read it.</li>
+          <li>If you email support, we receive your address and message. The draft lists the app version, phone model and Android version and, only if you turn it on, a short list of what the app did recently. You can read it all before you send it. We use it only to answer you, and delete it once your question is resolved or when you ask.</li>
+        </ul>
+
+        <h2>Ads (free version)</h2>
+        <p>The free version shows a banner at the bottom of the Lists screen and, when you come back to Lists after finishing a list, sometimes a full-screen ad (at most one every 3 minutes, never in the first 24 hours after install). A rewarded video plays only when you ask for one: for an ad-free day, or, where Go Ad-Free + Pro is not sold, for one more list for 24 hours. None load before you have made your privacy choice where one is required. Ads come from Google AdMob (the Google Mobile Ads SDK), which collects and processes:</p>
+        <ul>
+          <li>your IP address, which can be used to estimate your general location;</li>
+          <li>your Android advertising ID and app set ID;</li>
+          <li>interactions with ads and the app, such as app launches, taps and video views;</li>
+          <li>technical information about how the app and the SDK perform, including crash logs.</li>
+        </ul>
+        <p>Google handles this data as an independent controller, and it is encrypted in transit. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. Your lists are never passed to the ads SDK. You can reset or delete your advertising ID in your phone's settings. While you own Go Ad-Free + Pro, the app does not load ads.</p>
+
+        <h2>Privacy messages</h2>
+        <p>Where the law requires it, the app shows Google's privacy message before any ad loads: a consent message in Switzerland, and in US states with privacy laws a message that lets you opt out of the sale or sharing of personal information for targeted advertising. You can change your choice at any time in Settings &gt; Privacy choices.</p>
+
+        <h2>Purchases and Google Play</h2>
+        <p>Go Ad-Free + Pro is a one-time purchase through Google Play, which handles the payment; we never see your card details. The app receives only whether you own the purchase and a purchase token, which it sends back to Google Play to confirm it. The app may also use Google Play to check for updates or ask for a rating. <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> applies to Google Play.</p>
+
+        <h2>Crash reports and usage</h2>
+        <p>We run no crash-reporting or analytics server, and the app sends us nothing about how you use it. It keeps a short note of recent app events and of the last crash on your phone; they leave it only if you include them in a support email. If your phone is set to share usage and technical data, Google Play may give us anonymous crash and performance reports.</p>
+
+        <h2>Permissions</h2>
+        <ul>
+          <li>Notifications: the start-packing reminder, asked the first time you turn it on.</li>
+          <li>Run at startup: to restore the reminder after the phone restarts.</li>
+          <li>Vibration: a light tap when you tick something.</li>
+          <li>Internet and network state: for ads, purchases and update checks. Your lists work offline.</li>
+          <li>Advertising ID and ad services: used by the ads SDK.</li>
+          <li>Billing: for Go Ad-Free + Pro.</li>
+          <li>Keep awake and foreground service: added by an Android library that tidies up shared files. The app starts no service of its own.</li>
+        </ul>
+        <p>The app does not ask for your location, contacts, calendar, camera, microphone, photos, storage or accounts.</p>
+
+        <h2>Children</h2>
+        <p>Strapday is meant for people aged 13 and over and is not directed at children under 13. We do not knowingly collect personal information from children under 13. If you think a child under 13 has emailed us, contact us and we will delete the message.</p>
+
+        <h2>Keeping and deleting your data</h2>
+        <ul>
+          <li>Data on your phone stays until you delete it: delete lists or templates in the app, clear the app's storage in your phone's settings, or uninstall the app. We hold no copy.</li>
+          <li>Exported backup files and saved PDFs stay where you saved them until you delete them.</li>
+          <li>Ad data collected by Google is kept under Google's policies. You can manage ad settings at <a href="https://myadcenter.google.com">myadcenter.google.com</a>.</li>
+          <li>Support emails are deleted once your question is resolved, or when you ask.</li>
+        </ul>
+
+        <h2>Security</h2>
+        <p>Data on your phone is protected by Android's app sandbox. The ads SDK and the billing library encrypt their network traffic (TLS).</p>
+
+        <h2>Notice for US residents</h2>
+        <p>This applies to residents of US states with consumer privacy laws, such as California, Colorado, Connecticut, Virginia, Utah, Texas and Oregon.</p>
+        <ul>
+          <li>We do not sell personal information for money, and we do not collect sensitive personal information.</li>
+          <li>Through Google AdMob, the app makes identifiers (advertising ID, app set ID, IP address), interactions with ads and the app, and approximate location derived from the IP address available to Google for advertising, measurement, analytics and fraud prevention. Some state laws may call this a "sale", "sharing" or "targeted advertising".</li>
+          <li>To opt out, use Settings &gt; Privacy choices, or delete or reset your advertising ID.</li>
+          <li>You may have the right to know, access, correct and delete personal information, to opt out of its sale, sharing and use for targeted advertising, and to appeal our decision. Write to <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a> and we will reply within 45 days. We will not discriminate against you for using these rights.</li>
+        </ul>
+
+        <h2>Notice for users in Switzerland</h2>
+        <p>Under the Swiss Federal Act on Data Protection (FADP):</p>
+        <ul>
+          <li>Controller: halumz (contact above).</li>
+          <li>Before personalised ads are shown, the app asks for your consent through Google's message. You can withdraw it at any time in Settings &gt; Privacy choices.</li>
+          <li>Google may process ad data in other countries, including the United States, relying on the Swiss-US Data Privacy Framework and standard contractual clauses.</li>
+          <li>You may request information, correction and deletion, object to the use of your data, and complain to the Federal Data Protection and Information Commissioner (FDPIC).</li>
+        </ul>
+
+        <h2>Changes</h2>
+        <p>If this policy changes, we update this page and the date at the top.</p>
+
+        <h2>Contact</h2>
+        <p>Questions about privacy: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>.</p>
+      </article>
+
+      <article id="ja" lang="ja">
+        <p class="muted">最終更新日: 2027年1月1日</p>
+
+        <h2>概要</h2>
+        <p>Strapdayはオフラインで使える持ち物チェックリストです。アカウントはなく、当方はサーバーを運用していません。リスト、ポケット、持ち物、メモ、テンプレート、旅の日程、設定はスマートフォン内に残り、当方が受け取ることはありません。無料版ではGoogle AdMobの広告が表示され、下記のとおり端末の一部の情報が収集されます。購入はGoogle Playを通じて行われます。</p>
+
+        <h2>運営者</h2>
+        <p>Strapday: Packing Checklist (io.github.halumz.strapday) は個人開発者のhalumz(以下「当方」)が制作しています。連絡先: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a></p>
+
+        <h2>スマートフォンに保存されるデータ</h2>
+        <ul>
+          <li>リスト、ポケット、持ち物、それぞれの数、メモ、チェックの状態、旅の日程。</li>
+          <li>保存したテンプレート。</li>
+          <li>設定とアプリの状態: リマインダーの時刻と選択、用紙サイズ、Go Ad-Free + Proの購入状況(Google Playの回答の控え)、広告なしの1日や追加リストの終了時刻、プライバシーの選択。</li>
+        </ul>
+        <p>これらが当方に送信されることはありません。クラウドへの保存や同期もありません。入力した内容が分析やクラッシュ報告に記録されることもありません。</p>
+
+        <h2>リマインダー、共有、バックアップ、メール</h2>
+        <ul>
+          <li>任意の「荷造り開始」リマインダーは、旅の名前と荷造りの進み具合を表示する通知です。ロック画面を含め、画面を見られる人には内容が見えます。正確なアラームではないため、少し遅れて届くことがあります。</li>
+          <li>リストがアプリの外に出るのは、「共有」(Pro)を押したときだけです。テキストまたはPDFとして、選んだアプリや場所に送られます。PDFの保存は選んだ場所に書き込みます。</li>
+          <li>StrapdayではAndroidのクラウドバックアップを無効にしています。新しい端末の設定時に、Androidが古い端末からアプリのデータを直接コピーすることがあります。</li>
+          <li>「バックアップと復元」の書き出しは、選んだ場所にファイルを1つ作成します。読み込みは選んだファイルを読みます。ストレージの権限は不要で、当方がファイルを受け取ることはありません。ファイルを持つ人は内容を読めます。</li>
+          <li>サポートにメールを送ると、当方はアドレスと本文を受け取ります。下書きにはアプリのバージョン、機種名、Androidのバージョンが入り、有効にした場合のみ直近のアプリの動作の短い一覧が加わります。送信前にすべて確認できます。回答のためだけに使い、解決後またはご依頼があれば削除します。</li>
+        </ul>
+
+        <h2>広告(無料版)</h2>
+        <p>無料版では、リスト画面の下部にバナー広告が表示されます。また、リストを完了してリスト画面に戻ったときに全画面広告が表示されることがあります(3分に1回まで、インストール後24時間は表示しません)。リワード動画は、ご自身で選んだときだけ再生されます(広告なしの1日、またはGo Ad-Free + Proが販売されていない地域では24時間の追加リスト1件)。同意などの選択が必要な地域では、選択前に広告を読み込みません。広告はGoogle AdMob(Google Mobile Ads SDK)が配信し、次の情報を収集・処理します。</p>
+        <ul>
+          <li>IPアドレス(おおよその位置の推定に使われることがあります)</li>
+          <li>Androidの広告IDとアプリセットID</li>
+          <li>アプリの起動、タップ、動画の視聴など、広告やアプリの操作</li>
+          <li>クラッシュログを含む、アプリとSDKの動作に関する技術情報</li>
+        </ul>
+        <p>Googleは独立した管理者としてこのデータを扱い、通信は暗号化されます。<a href="https://policies.google.com/technologies/partner-sites">Googleのサービスを使うアプリからの情報の利用方法</a>と<a href="https://policies.google.com/privacy">Googleプライバシーポリシー</a>をご覧ください。リストの内容が広告SDKに渡ることはありません。広告IDは端末の設定でリセットまたは削除できます。Go Ad-Free + Proをお持ちの間は広告を読み込みません。</p>
+
+        <h2>プライバシーに関するメッセージ</h2>
+        <p>法律で必要な地域では、広告を読み込む前にGoogleのプライバシーメッセージを表示します。スイスでは同意のメッセージ、プライバシー法のある米国の州では、ターゲティング広告のための個人情報の販売や共有を拒否できるメッセージです。選択は「設定」&gt;「プライバシーの選択」でいつでも変更できます。</p>
+
+        <h2>購入とGoogle Play</h2>
+        <p>Go Ad-Free + ProはGoogle Playでの買い切りです。支払いはGoogle Playが処理し、当方がカード情報を見ることはありません。アプリが受け取るのは購入の有無と購入トークンだけで、確認のためGoogle Playに送り返します。更新の確認や評価のお願いにGoogle Playを使うことがあります。Google Playには<a href="https://policies.google.com/privacy">Googleのプライバシーポリシー</a>が適用されます。</p>
+
+        <h2>クラッシュと利用状況</h2>
+        <p>当方はクラッシュ報告や分析のサーバーを運用しておらず、アプリが利用状況を当方に送ることはありません。直近の動作と最後のクラッシュの短い記録を端末内に保持し、サポートメールに含めた場合にのみ外に出ます。端末が使用状況や診断データを共有する設定の場合、Google Playが匿名のクラッシュや性能の報告を当方に提供することがあります。</p>
+
+        <h2>権限</h2>
+        <ul>
+          <li>通知: 荷造り開始のリマインダー。初めてオンにするときに許可を求めます。</li>
+          <li>起動時の実行: 再起動後にリマインダーを設定し直すため。</li>
+          <li>バイブレーション: 項目にチェックを入れたときの軽い振動。</li>
+          <li>インターネットとネットワークの状態: 広告、購入、更新の確認。リストはオフラインで使えます。</li>
+          <li>広告IDと広告サービス: 広告SDKが使用します。</li>
+          <li>課金: Go Ad-Free + Pro。</li>
+          <li>スリープ防止とフォアグラウンドサービス: 共有ファイルを整理するAndroidのライブラリが追加するものです。アプリ独自のサービスは開始しません。</li>
+        </ul>
+        <p>位置情報、連絡先、カレンダー、カメラ、マイク、写真、ストレージ、アカウントの権限は求めません。</p>
+
+        <h2>お子様について</h2>
+        <p>Strapdayは13歳以上を対象とし、13歳未満の子ども向けではありません。13歳未満の子どもの個人情報を故意に収集することはありません。13歳未満の子どもがメールを送ったと思われる場合はご連絡ください。削除します。</p>
+
+        <h2>データの保管と削除</h2>
+        <ul>
+          <li>端末内のデータは削除するまで残ります。アプリでリストやテンプレートを削除するか、端末の設定でアプリのストレージを消去するか、アンインストールしてください。当方は控えを持ちません。</li>
+          <li>書き出したバックアップや保存したPDFは、削除するまで保存先に残ります。</li>
+          <li>Googleが収集した広告データはGoogleの方針に従って保管されます。広告の設定は<a href="https://myadcenter.google.com">myadcenter.google.com</a>で管理できます。</li>
+          <li>サポートメールは解決後またはご依頼があれば削除します。</li>
+        </ul>
+
+        <h2>セキュリティ</h2>
+        <p>端末内のデータはAndroidのアプリサンドボックスで保護されます。広告SDKと課金ライブラリは通信を暗号化(TLS)します。</p>
+
+        <h2>米国にお住まいの方へ</h2>
+        <p>カリフォルニア、コロラド、コネチカット、バージニア、ユタ、テキサス、オレゴンなど、消費者プライバシー法のある州の居住者が対象です。</p>
+        <ul>
+          <li>当方は個人情報を金銭と引き換えに販売せず、機微な個人情報を収集しません。</li>
+          <li>Google AdMobを通じて、識別子(広告ID、アプリセットID、IPアドレス)、広告やアプリの操作、IPアドレスから推定したおおよその位置が、広告、測定、分析、不正防止のためにGoogleに提供されます。州法によっては「販売」「共有」「ターゲティング広告」とされる場合があります。</li>
+          <li>拒否するには、「設定」&gt;「プライバシーの選択」を使うか、広告IDを削除またはリセットしてください。</li>
+          <li>個人情報の開示、訂正、削除、販売・共有・ターゲティング広告の拒否、当方の判断への不服申し立ての権利がある場合があります。<a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>にご連絡ください。45日以内に返答します。権利の行使を理由に不利益な扱いはしません。</li>
+        </ul>
+
+        <h2>スイスの利用者の方へ</h2>
+        <p>スイス連邦データ保護法(FADP)に基づきます。</p>
+        <ul>
+          <li>管理者: halumz(上記の連絡先)。</li>
+          <li>パーソナライズ広告の表示前に、Googleのメッセージで同意を求めます。「設定」&gt;「プライバシーの選択」でいつでも撤回できます。</li>
+          <li>Googleは、スイス・米国データプライバシー枠組みと標準契約条項に基づき、米国を含む他国で広告データを処理することがあります。</li>
+          <li>情報の開示、訂正、削除の請求、利用への異議、連邦データ保護・情報コミッショナー(FDPIC)への申し立てができます。</li>
+        </ul>
+
+        <h2>変更</h2>
+        <p>本ポリシーを変更する場合は、このページと冒頭の日付を更新します。</p>
+
+        <h2>お問い合わせ</h2>
+        <p>プライバシーに関するご質問: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a></p>
+      </article>
+
+      <article id="ko" lang="ko">
+        <p class="muted">최종 업데이트: 2027년 1월 1일</p>
+
+        <h2>요약</h2>
+        <p>Strapday는 오프라인에서 작동하는 짐 싸기 체크리스트입니다. 계정이 없고 저희는 서버를 운영하지 않습니다. 목록, 주머니, 물건, 메모, 템플릿, 여행 날짜, 설정은 휴대폰에만 남으며 저희에게 전달되지 않습니다. 무료 버전은 Google AdMob 광고를 표시하며, 아래 설명처럼 일부 기기 데이터가 수집됩니다. 구매는 Google Play를 통해 이루어집니다.</p>
+
+        <h2>운영자</h2>
+        <p>Strapday: Packing Checklist (io.github.halumz.strapday)는 개인 개발자 halumz(이하 '저희')가 만듭니다. 연락처: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a></p>
+
+        <h2>휴대폰에 저장되는 데이터</h2>
+        <ul>
+          <li>목록, 주머니, 물건, 각 수량, 메모, 체크 상태, 여행 날짜.</li>
+          <li>저장한 템플릿.</li>
+          <li>설정과 앱 상태: 알림 시간과 선택, 용지 크기, Go Ad-Free + Pro 보유 여부(Google Play 응답의 사본), 광고 없는 하루나 추가 목록이 끝나는 시각, 개인정보 선택.</li>
+        </ul>
+        <p>이 데이터는 저희에게 전송되지 않습니다. 클라우드 사본이나 동기화가 없습니다. 입력한 내용은 분석이나 비정상 종료 보고에 기록되지 않습니다.</p>
+
+        <h2>알림, 공유, 백업, 이메일</h2>
+        <ul>
+          <li>선택 사항인 '짐 싸기 시작' 알림은 여행 이름과 챙긴 정도를 보여 줍니다. 잠금 화면을 포함해 화면을 보는 사람은 내용을 볼 수 있습니다. 정확한 알람이 아니어서 조금 늦게 올 수 있습니다.</li>
+          <li>목록은 '공유'(Pro)를 누를 때만 앱 밖으로 나갑니다. 텍스트나 PDF로 선택한 앱이나 위치에 전달됩니다. PDF 저장은 선택한 위치에 씁니다.</li>
+          <li>Strapday는 Android 클라우드 백업을 끕니다. 새 휴대폰을 설정할 때 Android가 이전 휴대폰에서 앱 데이터를 직접 복사할 수 있습니다.</li>
+          <li>'백업 및 복원'의 내보내기는 선택한 위치에 파일 하나를 만듭니다. 가져오기는 선택한 파일을 읽습니다. 저장공간 권한이 필요 없으며 저희는 파일을 받지 않습니다. 파일을 가진 사람은 읽을 수 있습니다.</li>
+          <li>지원 메일을 보내면 저희는 주소와 내용을 받습니다. 초안에는 앱 버전, 휴대폰 모델, Android 버전이 담기며, 켠 경우에만 최근 앱 동작의 짧은 목록이 추가됩니다. 보내기 전에 모두 확인할 수 있습니다. 답변에만 사용하고 해결되거나 요청하시면 삭제합니다.</li>
+        </ul>
+
+        <h2>광고(무료 버전)</h2>
+        <p>무료 버전은 목록 화면 하단에 배너를 표시하고, 목록을 끝낸 뒤 목록 화면으로 돌아올 때 가끔 전면 광고를 표시합니다(3분에 최대 1회, 설치 후 24시간 동안은 없음). 보상형 동영상은 직접 요청할 때만 재생됩니다(광고 없는 하루, 또는 Go Ad-Free + Pro를 판매하지 않는 지역에서 24시간 동안 목록 1개 추가). 선택이 필요한 지역에서는 선택하기 전에 광고를 불러오지 않습니다. 광고는 Google AdMob(Google Mobile Ads SDK)이 제공하며 다음을 수집하고 처리합니다.</p>
+        <ul>
+          <li>IP 주소(대략적인 위치 추정에 사용될 수 있음)</li>
+          <li>Android 광고 ID와 앱 세트 ID</li>
+          <li>앱 실행, 탭, 동영상 시청 등 광고 및 앱 상호작용</li>
+          <li>비정상 종료 로그를 포함한 앱과 SDK의 작동 기술 정보</li>
+        </ul>
+        <p>Google은 독립 관리자로서 이 데이터를 처리하며 전송 중 암호화됩니다. <a href="https://policies.google.com/technologies/partner-sites">Google 서비스를 사용하는 앱의 정보 활용 방식</a>과 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>을 참고하세요. 목록 내용은 광고 SDK에 전달되지 않습니다. 광고 ID는 휴대폰 설정에서 재설정하거나 삭제할 수 있습니다. Go Ad-Free + Pro를 보유하는 동안에는 광고를 불러오지 않습니다.</p>
+
+        <h2>개인정보 메시지</h2>
+        <p>법에서 요구하는 지역에서는 광고를 불러오기 전에 Google의 개인정보 메시지를 표시합니다. 스위스에서는 동의 메시지, 개인정보보호법이 있는 미국 주에서는 맞춤 광고를 위한 개인정보의 판매나 공유를 거부할 수 있는 메시지입니다. '설정' &gt; '개인정보 선택'에서 언제든 바꿀 수 있습니다.</p>
+
+        <h2>구매와 Google Play</h2>
+        <p>Go Ad-Free + Pro는 Google Play의 일회성 구매이며 결제는 Google Play가 처리합니다. 저희는 카드 정보를 보지 않습니다. 앱은 구매 여부와 구매 토큰만 받아 확인을 위해 Google Play에 다시 보냅니다. 업데이트 확인이나 평가 요청에 Google Play를 사용할 수 있습니다. Google Play에는 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>이 적용됩니다.</p>
+
+        <h2>비정상 종료와 사용 정보</h2>
+        <p>저희는 비정상 종료 보고나 분석 서버를 운영하지 않으며, 앱은 사용 방식에 대해 아무것도 보내지 않습니다. 최근 동작과 마지막 비정상 종료의 짧은 기록을 휴대폰에 보관하며, 지원 메일에 포함할 때만 밖으로 나갑니다. 휴대폰이 사용 및 진단 데이터를 공유하도록 설정되어 있으면 Google Play가 익명의 비정상 종료 및 성능 보고를 제공할 수 있습니다.</p>
+
+        <h2>권한</h2>
+        <ul>
+          <li>알림: 짐 싸기 시작 알림. 처음 켤 때 요청합니다.</li>
+          <li>시작 시 실행: 휴대폰 재시작 후 알림을 다시 설정합니다.</li>
+          <li>진동: 항목을 체크할 때의 가벼운 진동.</li>
+          <li>인터넷과 네트워크 상태: 광고, 구매, 업데이트 확인. 목록은 오프라인에서 작동합니다.</li>
+          <li>광고 ID와 광고 서비스: 광고 SDK가 사용합니다.</li>
+          <li>결제: Go Ad-Free + Pro.</li>
+          <li>절전 방지와 포그라운드 서비스: 공유 파일을 정리하는 Android 라이브러리가 추가한 것입니다. 앱 자체 서비스는 시작하지 않습니다.</li>
+        </ul>
+        <p>위치, 연락처, 캘린더, 카메라, 마이크, 사진, 저장공간, 계정 권한은 요청하지 않습니다.</p>
+
+        <h2>아동</h2>
+        <p>Strapday는 만 13세 이상을 위한 앱이며 13세 미만 아동을 대상으로 하지 않습니다. 13세 미만 아동의 개인정보를 알면서 수집하지 않습니다. 13세 미만 아동이 메일을 보냈다고 생각되면 연락해 주세요. 삭제하겠습니다.</p>
+
+        <h2>데이터 보관과 삭제</h2>
+        <ul>
+          <li>휴대폰의 데이터는 삭제할 때까지 남습니다. 앱에서 목록이나 템플릿을 지우거나, 휴대폰 설정에서 앱 저장공간을 지우거나, 앱을 삭제하세요. 저희는 사본을 갖고 있지 않습니다.</li>
+          <li>내보낸 백업 파일과 저장한 PDF는 삭제할 때까지 저장한 곳에 남습니다.</li>
+          <li>Google이 수집한 광고 데이터는 Google의 정책에 따라 보관됩니다. <a href="https://myadcenter.google.com">myadcenter.google.com</a>에서 광고 설정을 관리할 수 있습니다.</li>
+          <li>지원 메일은 해결되거나 요청하시면 삭제합니다.</li>
+        </ul>
+
+        <h2>보안</h2>
+        <p>휴대폰의 데이터는 Android 앱 샌드박스로 보호됩니다. 광고 SDK와 결제 라이브러리는 통신을 암호화(TLS)합니다.</p>
+
+        <h2>미국 거주자 안내</h2>
+        <p>캘리포니아, 콜로라도, 코네티컷, 버지니아, 유타, 텍사스, 오리건 등 소비자 개인정보보호법이 있는 주의 거주자에게 적용됩니다.</p>
+        <ul>
+          <li>저희는 개인정보를 금전을 받고 판매하지 않으며 민감한 개인정보를 수집하지 않습니다.</li>
+          <li>Google AdMob을 통해 식별자(광고 ID, 앱 세트 ID, IP 주소), 광고 및 앱 상호작용, IP 주소에서 추정한 대략적 위치가 광고, 측정, 분석, 부정 방지를 위해 Google에 제공됩니다. 일부 주법은 이를 '판매', '공유' 또는 '맞춤 광고'로 봅니다.</li>
+          <li>거부하려면 '설정' &gt; '개인정보 선택'을 사용하거나 광고 ID를 삭제 또는 재설정하세요.</li>
+          <li>개인정보의 확인, 열람, 정정, 삭제, 판매·공유·맞춤 광고 거부, 결정에 대한 이의 제기 권리가 있을 수 있습니다. <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>(으)로 보내 주시면 45일 안에 답합니다. 권리 행사를 이유로 차별하지 않습니다.</li>
+        </ul>
+
+        <h2>스위스 사용자 안내</h2>
+        <p>스위스 연방 데이터보호법(FADP)에 따라:</p>
+        <ul>
+          <li>관리자: halumz(위 연락처).</li>
+          <li>맞춤 광고를 표시하기 전에 Google의 메시지로 동의를 요청합니다. '설정' &gt; '개인정보 선택'에서 언제든 철회할 수 있습니다.</li>
+          <li>Google은 스위스-미국 데이터 프라이버시 프레임워크와 표준계약조항에 근거해 미국을 포함한 다른 나라에서 광고 데이터를 처리할 수 있습니다.</li>
+          <li>정보 열람, 정정, 삭제를 요청하고, 사용에 이의를 제기하고, 연방 데이터보호정보위원(FDPIC)에게 민원을 낼 수 있습니다.</li>
+        </ul>
+
+        <h2>변경</h2>
+        <p>이 방침이 바뀌면 이 페이지와 상단의 날짜를 갱신합니다.</p>
+
+        <h2>문의</h2>
+        <p>개인정보 관련 질문: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a></p>
+      </article>
+
+      <article id="hi" lang="hi">
+        <p class="muted">अंतिम अपडेट: 1 जनवरी 2027</p>
+
+        <h2>सारांश</h2>
+        <p>Strapday सामान पैक करने की चेकलिस्ट है जो ऑफ़लाइन चलती है। कोई खाता नहीं है और हम कोई सर्वर नहीं चलाते। आपकी सूचियाँ, पॉकेट, चीज़ें, नोट, टेम्पलेट, सफ़र की तारीखें और सेटिंग आपके फ़ोन में रहती हैं; वे हमें कभी नहीं मिलतीं। मुफ़्त संस्करण Google AdMob के विज्ञापन दिखाता है, जो नीचे बताए अनुसार डिवाइस का कुछ डेटा लेता है। खरीदारी Google Play से होती है।</p>
+
+        <h2>हम कौन हैं</h2>
+        <p>Strapday: Packing Checklist (io.github.halumz.strapday) स्वतंत्र डेवलपर halumz ("हम") बनाता है। संपर्क: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a></p>
+
+        <h2>आपके फ़ोन में रहने वाला डेटा</h2>
+        <ul>
+          <li>सूचियाँ, पॉकेट, चीज़ें, हर चीज़ की संख्या, नोट, टिक और सफ़र की तारीखें।</li>
+          <li>आपके सहेजे टेम्पलेट।</li>
+          <li>सेटिंग और ऐप की स्थिति: रिमाइंडर का समय और विकल्प, काग़ज़ का आकार, आपके पास Go Ad-Free + Pro है या नहीं (Google Play के जवाब की सहेजी प्रति), बिना विज्ञापन वाला दिन या अतिरिक्त सूची कब ख़त्म होगी, और आपके निजता विकल्प।</li>
+        </ul>
+        <p>इनमें से कुछ भी हमें नहीं भेजा जाता। कोई क्लाउड प्रति या सिंक नहीं है। आप जो लिखते हैं वह एनालिटिक्स या क्रैश रिपोर्ट में दर्ज नहीं होता।</p>
+
+        <h2>रिमाइंडर, साझा करना, बैकअप और ईमेल</h2>
+        <ul>
+          <li>वैकल्पिक "पैकिंग शुरू करें" रिमाइंडर एक सूचना है जो सफ़र का नाम और कितना पैक हुआ दिखाती है। लॉक स्क्रीन सहित आपकी स्क्रीन देखने वाला इसे देख सकता है। यह सटीक अलार्म नहीं है, इसलिए थोड़ा देर से आ सकता है।</li>
+          <li>कोई सूची ऐप से तभी बाहर जाती है जब आप "शेयर" (Pro) दबाते हैं: टेक्स्ट या PDF के रूप में, आपके चुने ऐप या जगह पर। PDF सहेजने पर वह आपकी चुनी जगह पर लिखी जाती है।</li>
+          <li>Strapday के लिए Android क्लाउड बैकअप बंद है। नया फ़ोन सेट करते समय Android पुराने फ़ोन से ऐप का डेटा सीधे कॉपी कर सकता है।</li>
+          <li>"बैकअप और रीस्टोर" में एक्सपोर्ट आपकी चुनी जगह पर एक फ़ाइल बनाता है। इम्पोर्ट आपकी चुनी फ़ाइल पढ़ता है। स्टोरेज अनुमति नहीं चाहिए और फ़ाइल हमें नहीं मिलती। जिसके पास फ़ाइल है वह उसे पढ़ सकता है।</li>
+          <li>सहायता को ईमेल करने पर हमें आपका पता और संदेश मिलता है। मसौदे में ऐप का संस्करण, फ़ोन मॉडल और Android संस्करण होता है, और आपके चालू करने पर ही हाल की ऐप गतिविधि की छोटी सूची। भेजने से पहले आप सब पढ़ सकते हैं। हम इसे केवल जवाब देने के लिए इस्तेमाल करते हैं और सवाल हल होने पर या आपके कहने पर मिटा देते हैं।</li>
+        </ul>
+
+        <h2>विज्ञापन (मुफ़्त संस्करण)</h2>
+        <p>मुफ़्त संस्करण सूचियाँ स्क्रीन के नीचे बैनर दिखाता है और कोई सूची पूरी करके सूचियों पर लौटने पर कभी-कभी पूरी स्क्रीन का विज्ञापन (हर 3 मिनट में ज़्यादा से ज़्यादा एक, इंस्टॉल के पहले 24 घंटों में नहीं)। इनाम वाला वीडियो तभी चलता है जब आप माँगें: बिना विज्ञापन वाले एक दिन के लिए, या जहाँ Go Ad-Free + Pro नहीं बिकता वहाँ 24 घंटे के लिए एक और सूची के लिए। जहाँ निजता विकल्प ज़रूरी है, वहाँ उससे पहले कोई विज्ञापन लोड नहीं होता। विज्ञापन Google AdMob (Google Mobile Ads SDK) से आते हैं, जो यह लेता और संसाधित करता है:</p>
+        <ul>
+          <li>आपका IP पता, जिससे मोटा-मोटा स्थान आँका जा सकता है;</li>
+          <li>आपकी Android विज्ञापन ID और ऐप सेट ID;</li>
+          <li>विज्ञापनों और ऐप के साथ गतिविधि, जैसे ऐप खोलना, टैप और वीडियो देखना;</li>
+          <li>ऐप और SDK कैसे चलते हैं इसकी तकनीकी जानकारी, क्रैश लॉग सहित।</li>
+        </ul>
+        <p>Google इस डेटा को स्वतंत्र नियंत्रक के रूप में संभालता है और यह रास्ते में एन्क्रिप्ट रहता है। देखें <a href="https://policies.google.com/technologies/partner-sites">Google अपनी सेवाएँ इस्तेमाल करने वाले ऐप्स की जानकारी कैसे बरतता है</a> और <a href="https://policies.google.com/privacy">Google निजता नीति</a>। आपकी सूचियाँ विज्ञापन SDK को कभी नहीं दी जातीं। विज्ञापन ID को फ़ोन की सेटिंग में रीसेट या मिटा सकते हैं। Go Ad-Free + Pro होने पर ऐप विज्ञापन लोड नहीं करता।</p>
+
+        <h2>निजता संदेश</h2>
+        <p>जहाँ क़ानून माँगता है, वहाँ विज्ञापन लोड होने से पहले ऐप Google का निजता संदेश दिखाता है: स्विट्ज़रलैंड में सहमति का संदेश, और निजता क़ानून वाले अमेरिकी राज्यों में लक्षित विज्ञापन के लिए निजी जानकारी की बिक्री या साझेदारी से बाहर रहने का संदेश। आप "सेटिंग" &gt; "निजता विकल्प" में कभी भी बदल सकते हैं।</p>
+
+        <h2>खरीदारी और Google Play</h2>
+        <p>Go Ad-Free + Pro Google Play से एक बार की खरीदारी है; भुगतान Google Play संभालता है और हम आपके कार्ड का ब्योरा नहीं देखते। ऐप को केवल यह मिलता है कि खरीदारी आपकी है या नहीं और एक खरीद टोकन, जिसे पुष्टि के लिए Google Play को वापस भेजा जाता है। अपडेट जाँचने या रेटिंग माँगने के लिए भी Google Play इस्तेमाल हो सकता है। Google Play पर <a href="https://policies.google.com/privacy">Google की निजता नीति</a> लागू है।</p>
+
+        <h2>क्रैश रिपोर्ट और उपयोग</h2>
+        <p>हम कोई क्रैश या एनालिटिक्स सर्वर नहीं चलाते और ऐप आपके उपयोग के बारे में हमें कुछ नहीं भेजता। वह हाल की घटनाओं और पिछले क्रैश का छोटा ब्योरा फ़ोन में रखता है; वह तभी बाहर जाता है जब आप उसे सहायता ईमेल में जोड़ें। अगर फ़ोन उपयोग और निदान डेटा साझा करने पर सेट है, तो Google Play हमें गुमनाम क्रैश और प्रदर्शन रिपोर्ट दे सकता है।</p>
+
+        <h2>अनुमतियाँ</h2>
+        <ul>
+          <li>सूचनाएँ: पैकिंग रिमाइंडर, पहली बार चालू करने पर माँगी जाती है।</li>
+          <li>स्टार्टअप पर चलना: फ़ोन दोबारा चालू होने पर रिमाइंडर फिर लगाने के लिए।</li>
+          <li>कंपन: कोई चीज़ टिक करने पर हल्का कंपन।</li>
+          <li>इंटरनेट और नेटवर्क स्थिति: विज्ञापन, खरीदारी और अपडेट जाँच। सूचियाँ ऑफ़लाइन चलती हैं।</li>
+          <li>विज्ञापन ID और विज्ञापन सेवाएँ: विज्ञापन SDK के लिए।</li>
+          <li>बिलिंग: Go Ad-Free + Pro के लिए।</li>
+          <li>जगाए रखना और फ़ोरग्राउंड सेवा: साझा फ़ाइलें साफ़ करने वाली एक Android लाइब्रेरी जोड़ती है। ऐप अपनी कोई सेवा शुरू नहीं करता।</li>
+        </ul>
+        <p>ऐप आपका स्थान, संपर्क, कैलेंडर, कैमरा, माइक्रोफ़ोन, फ़ोटो, स्टोरेज या खाते नहीं माँगता।</p>
+
+        <h2>बच्चे</h2>
+        <p>Strapday 13 साल या उससे बड़े लोगों के लिए है और 13 से कम उम्र के बच्चों के लिए नहीं है। हम जानबूझकर 13 से कम उम्र के बच्चों की निजी जानकारी नहीं लेते। अगर आपको लगे कि ऐसे किसी बच्चे ने हमें ईमेल किया है, तो बताएँ; हम संदेश मिटा देंगे।</p>
+
+        <h2>डेटा रखना और मिटाना</h2>
+        <ul>
+          <li>फ़ोन का डेटा तब तक रहता है जब तक आप मिटाएँ नहीं: ऐप में सूची या टेम्पलेट हटाएँ, फ़ोन की सेटिंग में ऐप का स्टोरेज साफ़ करें, या ऐप अनइंस्टॉल करें। हमारे पास कोई प्रति नहीं।</li>
+          <li>एक्सपोर्ट की गई बैकअप फ़ाइलें और सहेजी PDF तब तक वहीं रहती हैं जब तक आप मिटाएँ।</li>
+          <li>Google का लिया विज्ञापन डेटा Google की नीतियों के अनुसार रहता है। <a href="https://myadcenter.google.com">myadcenter.google.com</a> पर विज्ञापन सेटिंग संभालें।</li>
+          <li>सहायता ईमेल सवाल हल होने पर या आपके कहने पर मिटाई जाती हैं।</li>
+        </ul>
+
+        <h2>सुरक्षा</h2>
+        <p>फ़ोन का डेटा Android के ऐप सैंडबॉक्स से सुरक्षित है। विज्ञापन SDK और बिलिंग लाइब्रेरी अपना नेटवर्क ट्रैफ़िक एन्क्रिप्ट (TLS) करती हैं।</p>
+
+        <h2>अमेरिकी निवासियों के लिए सूचना</h2>
+        <p>यह कैलिफ़ोर्निया, कोलोराडो, कनेक्टिकट, वर्जीनिया, यूटा, टेक्सस और ओरेगन जैसे उपभोक्ता निजता क़ानून वाले राज्यों के निवासियों पर लागू है।</p>
+        <ul>
+          <li>हम पैसे के बदले निजी जानकारी नहीं बेचते और संवेदनशील निजी जानकारी नहीं लेते।</li>
+          <li>Google AdMob के ज़रिए ऐप पहचानकर्ता (विज्ञापन ID, ऐप सेट ID, IP पता), विज्ञापन और ऐप गतिविधि, और IP पते से आँका मोटा स्थान विज्ञापन, मापन, एनालिटिक्स और धोखाधड़ी रोकथाम के लिए Google को उपलब्ध कराता है। कुछ राज्य क़ानून इसे "बिक्री", "साझेदारी" या "लक्षित विज्ञापन" कहते हैं।</li>
+          <li>बाहर रहने के लिए "सेटिंग" &gt; "निजता विकल्प" इस्तेमाल करें, या विज्ञापन ID मिटाएँ या रीसेट करें।</li>
+          <li>आपको जानने, देखने, सुधारने, मिटाने, बिक्री, साझेदारी और लक्षित विज्ञापन से बाहर रहने, और हमारे निर्णय पर अपील का अधिकार हो सकता है। <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a> पर लिखें; हम 45 दिनों में जवाब देंगे। इन अधिकारों के इस्तेमाल पर हम भेदभाव नहीं करेंगे।</li>
+        </ul>
+
+        <h2>स्विट्ज़रलैंड के उपयोगकर्ताओं के लिए सूचना</h2>
+        <p>स्विस फ़ेडरल डेटा संरक्षण अधिनियम (FADP) के तहत:</p>
+        <ul>
+          <li>नियंत्रक: halumz (संपर्क ऊपर)।</li>
+          <li>व्यक्तिगत विज्ञापन दिखाने से पहले ऐप Google के संदेश से सहमति माँगता है। "सेटिंग" &gt; "निजता विकल्प" में कभी भी वापस लें।</li>
+          <li>Google स्विस-अमेरिका डेटा प्राइवेसी फ़्रेमवर्क और मानक संविदा शर्तों के आधार पर अमेरिका सहित अन्य देशों में विज्ञापन डेटा संसाधित कर सकता है।</li>
+          <li>आप जानकारी, सुधार और मिटाने का अनुरोध, डेटा के उपयोग पर आपत्ति, और फ़ेडरल डेटा संरक्षण और सूचना आयुक्त (FDPIC) से शिकायत कर सकते हैं।</li>
+        </ul>
+
+        <h2>बदलाव</h2>
+        <p>नीति बदलने पर हम यह पेज और ऊपर की तारीख अपडेट करते हैं।</p>
+
+        <h2>संपर्क</h2>
+        <p>निजता से जुड़े सवाल: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a></p>
+      </article>
+
+      <article id="es" lang="es-419">
+        <p class="muted">Última actualización: 1 de enero de 2027</p>
+
+        <h2>Resumen</h2>
+        <p>Strapday es una lista de equipaje que funciona sin conexión. No hay cuenta y no tenemos servidores. Tus listas, bolsillos, cosas, notas, plantillas, fechas de viaje y ajustes se quedan en tu teléfono; nunca los recibimos. La versión gratis muestra anuncios de Google AdMob, que recopila algunos datos del dispositivo como se describe abajo. Las compras se hacen por Google Play.</p>
+
+        <h2>Quiénes somos</h2>
+        <p>Strapday: Packing Checklist (io.github.halumz.strapday) es obra de halumz, un desarrollador independiente («nosotros»). Contacto: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>.</p>
+
+        <h2>Datos que se quedan en tu teléfono</h2>
+        <ul>
+          <li>Listas, bolsillos, cosas, cuántas de cada una, notas, marcas y fechas de viaje.</li>
+          <li>Tus plantillas guardadas.</li>
+          <li>Ajustes y estado de la app: hora y opciones del recordatorio, tamaño de papel, si tienes Go Ad-Free + Pro (copia guardada de la respuesta de Google Play), cuándo termina un día sin anuncios o una lista extra, y tus opciones de privacidad.</li>
+        </ul>
+        <p>Nada de esto se nos envía. No hay copia en la nube ni sincronización. Lo que escribes no queda en análisis ni en informes de fallos.</p>
+
+        <h2>Recordatorios, compartir, copias y correo</h2>
+        <ul>
+          <li>El recordatorio opcional para empezar a empacar es una notificación con el nombre del viaje y cuánto llevas empacado. Cualquiera que vea tu pantalla, incluida la de bloqueo, puede verlo. Usa una alarma inexacta, así que puede llegar un poco tarde.</li>
+          <li>Una lista sale de la app solo cuando tocas Compartir (Pro): como texto o PDF hacia la app o el lugar que elijas. Guardar un PDF lo escribe donde tú indiques.</li>
+          <li>La copia en la nube de Android está desactivada para Strapday. Al configurar un teléfono nuevo, Android puede copiar los datos de la app directamente desde el anterior.</li>
+          <li>Exportar en Copia y restauración crea un archivo donde elijas. Importar lee el archivo que elijas. No se necesita permiso de almacenamiento y nunca recibimos el archivo. Quien lo tenga puede leerlo.</li>
+          <li>Si escribes a soporte, recibimos tu dirección y mensaje. El borrador incluye la versión de la app, el modelo del teléfono y la versión de Android y, solo si lo activas, una lista corta de lo que hizo la app. Puedes leer todo antes de enviarlo. Lo usamos solo para responderte y lo borramos al resolver tu consulta o cuando lo pidas.</li>
+        </ul>
+
+        <h2>Anuncios (versión gratis)</h2>
+        <p>La versión gratis muestra un banner al pie de la pantalla Listas y, al volver a Listas después de terminar una lista, a veces un anuncio a pantalla completa (como máximo uno cada 3 minutos, nunca en las primeras 24 horas). Un video con recompensa se reproduce solo cuando lo pides: para un día sin anuncios o, donde no se vende Go Ad-Free + Pro, para una lista más durante 24 horas. Donde se requiere elegir, no se carga ningún anuncio antes de tu elección. Los anuncios vienen de Google AdMob (SDK de Google Mobile Ads), que recopila y trata:</p>
+        <ul>
+          <li>tu dirección IP, que puede servir para estimar tu ubicación general;</li>
+          <li>tu ID de publicidad de Android y el ID de conjunto de apps;</li>
+          <li>interacciones con anuncios y con la app, como aperturas, toques y videos vistos;</li>
+          <li>información técnica sobre el funcionamiento de la app y el SDK, incluidos registros de fallos.</li>
+        </ul>
+        <p>Google trata estos datos como responsable independiente y viajan cifrados. Consulta <a href="https://policies.google.com/technologies/partner-sites">cómo usa Google la información de las apps que usan sus servicios</a> y la <a href="https://policies.google.com/privacy">Política de Privacidad de Google</a>. Tus listas nunca se entregan al SDK de anuncios. Puedes restablecer o borrar tu ID de publicidad en los ajustes del teléfono. Mientras tengas Go Ad-Free + Pro, la app no carga anuncios.</p>
+
+        <h2>Mensajes de privacidad</h2>
+        <p>Donde la ley lo exige, la app muestra el mensaje de privacidad de Google antes de cargar anuncios: de consentimiento en Suiza y, en los estados de EE. UU. con leyes de privacidad, uno que permite rechazar la venta o el intercambio de datos personales para publicidad dirigida. Puedes cambiar tu elección en Ajustes &gt; Opciones de privacidad.</p>
+
+        <h2>Compras y Google Play</h2>
+        <p>Go Ad-Free + Pro es una compra única por Google Play, que gestiona el pago; nunca vemos tu tarjeta. La app solo recibe si tienes la compra y un token, que devuelve a Google Play para confirmarla. También puede usar Google Play para buscar actualizaciones o pedir una calificación. A Google Play se aplica la <a href="https://policies.google.com/privacy">Política de Privacidad de Google</a>.</p>
+
+        <h2>Fallos y uso</h2>
+        <p>No tenemos servidor de informes ni de análisis, y la app no nos envía nada sobre tu uso. Guarda en tu teléfono una nota breve de eventos recientes y del último fallo; solo salen si los incluyes en un correo a soporte. Si tu teléfono comparte datos de uso y diagnóstico, Google Play puede darnos informes anónimos de fallos y rendimiento.</p>
+
+        <h2>Permisos</h2>
+        <ul>
+          <li>Notificaciones: el recordatorio para empacar; se pide la primera vez que lo activas.</li>
+          <li>Ejecutar al inicio: para reponer el recordatorio tras reiniciar el teléfono.</li>
+          <li>Vibración: un toque suave al marcar algo.</li>
+          <li>Internet y estado de red: anuncios, compras y actualizaciones. Las listas funcionan sin conexión.</li>
+          <li>ID de publicidad y servicios de anuncios: los usa el SDK de anuncios.</li>
+          <li>Facturación: para Go Ad-Free + Pro.</li>
+          <li>Mantener activo y servicio en primer plano: los añade una biblioteca de Android que limpia archivos compartidos. La app no inicia ningún servicio propio.</li>
+        </ul>
+        <p>La app no pide ubicación, contactos, calendario, cámara, micrófono, fotos, almacenamiento ni cuentas.</p>
+
+        <h2>Niños</h2>
+        <p>Strapday es para personas de 13 años o más y no está dirigida a menores de 13. No recopilamos a sabiendas datos personales de menores de 13. Si crees que un menor de 13 nos escribió, avísanos y borraremos el mensaje.</p>
+
+        <h2>Conservar y borrar tus datos</h2>
+        <ul>
+          <li>Los datos del teléfono permanecen hasta que los borres: elimina listas o plantillas en la app, borra el almacenamiento de la app en los ajustes o desinstálala. No tenemos copia.</li>
+          <li>Las copias exportadas y los PDF guardados siguen donde los dejaste hasta que los borres.</li>
+          <li>Los datos de anuncios que recopila Google se conservan según sus políticas. Gestiona los anuncios en <a href="https://myadcenter.google.com">myadcenter.google.com</a>.</li>
+          <li>Los correos de soporte se borran al resolver tu consulta o cuando lo pidas.</li>
+        </ul>
+
+        <h2>Seguridad</h2>
+        <p>Los datos del teléfono están protegidos por el aislamiento de apps de Android. El SDK de anuncios y la biblioteca de facturación cifran su tráfico (TLS).</p>
+
+        <h2>Aviso para residentes de EE. UU.</h2>
+        <p>Se aplica a residentes de estados con leyes de privacidad del consumidor, como California, Colorado, Connecticut, Virginia, Utah, Texas y Oregón.</p>
+        <ul>
+          <li>No vendemos datos personales por dinero ni recopilamos datos sensibles.</li>
+          <li>Mediante Google AdMob, la app pone a disposición de Google identificadores (ID de publicidad, ID de conjunto de apps, dirección IP), interacciones con anuncios y la app, y la ubicación aproximada derivada de la IP, para publicidad, medición, análisis y prevención de fraude. Algunas leyes estatales lo llaman «venta», «intercambio» o «publicidad dirigida».</li>
+          <li>Para rechazarlo, usa Ajustes &gt; Opciones de privacidad o borra o restablece tu ID de publicidad.</li>
+          <li>Puedes tener derecho a saber, acceder, corregir y borrar datos personales, a rechazar su venta, intercambio y uso para publicidad dirigida, y a apelar nuestra decisión. Escribe a <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a> y responderemos en 45 días. No te discriminaremos por ejercerlos.</li>
+        </ul>
+
+        <h2>Aviso para usuarios en Suiza</h2>
+        <p>Según la Ley Federal Suiza de Protección de Datos (FADP):</p>
+        <ul>
+          <li>Responsable: halumz (contacto arriba).</li>
+          <li>Antes de mostrar anuncios personalizados, la app pide tu consentimiento con el mensaje de Google. Puedes retirarlo en Ajustes &gt; Opciones de privacidad.</li>
+          <li>Google puede tratar datos de anuncios en otros países, incluido EE. UU., según el Marco de Privacidad de Datos Suiza-EE. UU. y cláusulas contractuales tipo.</li>
+          <li>Puedes pedir información, corrección y borrado, oponerte al uso de tus datos y reclamar ante el Comisionado Federal de Protección de Datos (FDPIC).</li>
+        </ul>
+
+        <h2>Cambios</h2>
+        <p>Si esta política cambia, actualizaremos esta página y la fecha.</p>
+
+        <h2>Contacto</h2>
+        <p>Preguntas sobre privacidad: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>.</p>
+      </article>
+
+      <article id="pt" lang="pt-BR">
+        <p class="muted">Última atualização: 1º de janeiro de 2027</p>
+
+        <h2>Resumo</h2>
+        <p>O Strapday é uma lista de bagagem que funciona sem internet. Não há conta e não temos servidores. Suas listas, bolsos, itens, notas, modelos, datas de viagem e ajustes ficam no seu celular; nunca os recebemos. A versão grátis mostra anúncios do Google AdMob, que coleta alguns dados do aparelho como descrito abaixo. As compras são feitas pelo Google Play.</p>
+
+        <h2>Quem somos</h2>
+        <p>Strapday: Packing Checklist (io.github.halumz.strapday) é feito por halumz, um desenvolvedor independente ("nós"). Contato: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>.</p>
+
+        <h2>Dados que ficam no seu celular</h2>
+        <ul>
+          <li>Listas, bolsos, itens, quantidade de cada um, notas, marcações e datas de viagem.</li>
+          <li>Seus modelos salvos.</li>
+          <li>Ajustes e estado do app: horário e opções do lembrete, tamanho do papel, se você tem o Go Ad-Free + Pro (cópia salva da resposta do Google Play), quando termina um dia sem anúncios ou uma lista extra, e suas opções de privacidade.</li>
+        </ul>
+        <p>Nada disso é enviado a nós. Não há cópia na nuvem nem sincronização. O que você digita não vai para análises nem relatórios de falha.</p>
+
+        <h2>Lembretes, compartilhamento, backup e e-mail</h2>
+        <ul>
+          <li>O lembrete opcional para começar a arrumar a mala é uma notificação com o nome da viagem e quanto já foi arrumado. Quem vê sua tela, inclusive a de bloqueio, pode vê-lo. Ele usa um alarme inexato e pode chegar um pouco depois.</li>
+          <li>Uma lista sai do app somente quando você toca em Compartilhar (Pro): como texto ou PDF para o app ou local que escolher. Salvar um PDF grava onde você indicar.</li>
+          <li>O backup em nuvem do Android está desativado para o Strapday. Ao configurar um celular novo, o Android pode copiar os dados do app direto do antigo.</li>
+          <li>Exportar em Backup e restauração grava um arquivo onde você escolher. Importar lê o arquivo escolhido. Não é preciso permissão de armazenamento e nunca recebemos o arquivo. Quem o tiver pode lê-lo.</li>
+          <li>Se você escrever ao suporte, recebemos seu endereço e mensagem. O rascunho traz a versão do app, o modelo do celular e a versão do Android e, só se você ativar, uma lista curta do que o app fez. Você lê tudo antes de enviar. Usamos apenas para responder e apagamos quando a questão for resolvida ou quando você pedir.</li>
+        </ul>
+
+        <h2>Anúncios (versão grátis)</h2>
+        <p>A versão grátis mostra um banner no rodapé da tela Listas e, ao voltar para Listas depois de concluir uma lista, às vezes um anúncio em tela cheia (no máximo um a cada 3 minutos, nunca nas primeiras 24 horas). Um vídeo premiado toca só quando você pede: para um dia sem anúncios ou, onde o Go Ad-Free + Pro não é vendido, para mais uma lista por 24 horas. Onde é preciso escolher, nenhum anúncio carrega antes da sua escolha. Os anúncios vêm do Google AdMob (SDK Google Mobile Ads), que coleta e trata:</p>
+        <ul>
+          <li>seu endereço IP, que pode servir para estimar sua localização geral;</li>
+          <li>seu ID de publicidade do Android e o ID do conjunto de apps;</li>
+          <li>interações com anúncios e com o app, como aberturas, toques e vídeos vistos;</li>
+          <li>informações técnicas sobre o desempenho do app e do SDK, incluindo registros de falhas.</li>
+        </ul>
+        <p>O Google trata esses dados como controlador independente, e eles trafegam criptografados. Veja <a href="https://policies.google.com/technologies/partner-sites">como o Google usa informações de apps que usam seus serviços</a> e a <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>. Suas listas nunca são passadas ao SDK de anúncios. Você pode redefinir ou excluir o ID de publicidade nos ajustes do celular. Enquanto tiver o Go Ad-Free + Pro, o app não carrega anúncios.</p>
+
+        <h2>Mensagens de privacidade</h2>
+        <p>Onde a lei exige, o app mostra a mensagem de privacidade do Google antes de qualquer anúncio: de consentimento na Suíça e, nos estados dos EUA com leis de privacidade, uma que permite recusar a venda ou o compartilhamento de dados pessoais para publicidade direcionada. Mude quando quiser em Configurações &gt; Opções de privacidade.</p>
+
+        <h2>Compras e Google Play</h2>
+        <p>O Go Ad-Free + Pro é uma compra única pelo Google Play, que processa o pagamento; nunca vemos seu cartão. O app recebe apenas se você tem a compra e um token, que devolve ao Google Play para confirmar. Ele também pode usar o Google Play para buscar atualizações ou pedir avaliação. Ao Google Play aplica-se a <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>.</p>
+
+        <h2>Falhas e uso</h2>
+        <p>Não temos servidor de relatórios nem de análise, e o app não nos envia nada sobre o seu uso. Ele guarda no celular uma nota curta de eventos recentes e da última falha; isso só sai se você incluir em um e-mail ao suporte. Se o celular compartilha dados de uso e diagnóstico, o Google Play pode nos dar relatórios anônimos de falhas e desempenho.</p>
+
+        <h2>Permissões</h2>
+        <ul>
+          <li>Notificações: o lembrete de arrumar a mala, pedido na primeira vez que você o ativa.</li>
+          <li>Executar na inicialização: para repor o lembrete depois de reiniciar o celular.</li>
+          <li>Vibração: um toque leve ao marcar um item.</li>
+          <li>Internet e estado da rede: anúncios, compras e atualizações. As listas funcionam sem internet.</li>
+          <li>ID de publicidade e serviços de anúncios: usados pelo SDK de anúncios.</li>
+          <li>Faturamento: para o Go Ad-Free + Pro.</li>
+          <li>Manter ativo e serviço em primeiro plano: adicionados por uma biblioteca do Android que limpa arquivos compartilhados. O app não inicia serviço próprio.</li>
+        </ul>
+        <p>O app não pede localização, contatos, agenda, câmera, microfone, fotos, armazenamento nem contas.</p>
+
+        <h2>Crianças</h2>
+        <p>O Strapday é para pessoas com 13 anos ou mais e não se destina a menores de 13. Não coletamos conscientemente dados pessoais de menores de 13. Se você acha que um menor de 13 nos escreveu, avise e apagaremos a mensagem.</p>
+
+        <h2>Guarda e exclusão dos dados</h2>
+        <ul>
+          <li>Os dados no celular ficam até você apagá-los: exclua listas ou modelos no app, limpe o armazenamento do app nos ajustes ou desinstale-o. Não temos cópia.</li>
+          <li>Backups exportados e PDFs salvos ficam onde você os guardou até apagá-los.</li>
+          <li>Os dados de anúncios coletados pelo Google são mantidos conforme as políticas dele. Gerencie anúncios em <a href="https://myadcenter.google.com">myadcenter.google.com</a>.</li>
+          <li>E-mails de suporte são apagados quando a questão é resolvida ou quando você pede.</li>
+        </ul>
+
+        <h2>Segurança</h2>
+        <p>Os dados no celular são protegidos pelo isolamento de apps do Android. O SDK de anúncios e a biblioteca de cobrança criptografam o tráfego (TLS).</p>
+
+        <h2>Aviso para residentes nos EUA</h2>
+        <p>Vale para residentes de estados com leis de privacidade do consumidor, como Califórnia, Colorado, Connecticut, Virgínia, Utah, Texas e Oregon.</p>
+        <ul>
+          <li>Não vendemos dados pessoais por dinheiro nem coletamos dados sensíveis.</li>
+          <li>Por meio do Google AdMob, o app disponibiliza ao Google identificadores (ID de publicidade, ID do conjunto de apps, endereço IP), interações com anúncios e com o app e a localização aproximada derivada do IP, para publicidade, medição, análise e prevenção de fraude. Algumas leis estaduais chamam isso de "venda", "compartilhamento" ou "publicidade direcionada".</li>
+          <li>Para recusar, use Configurações &gt; Opções de privacidade ou exclua ou redefina o ID de publicidade.</li>
+          <li>Você pode ter direito de saber, acessar, corrigir e excluir dados pessoais, de recusar venda, compartilhamento e uso para publicidade direcionada, e de recorrer da nossa decisão. Escreva para <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a> e responderemos em 45 dias. Não haverá discriminação por exercer esses direitos.</li>
+        </ul>
+
+        <h2>Aviso para usuários na Suíça</h2>
+        <p>Nos termos da Lei Federal Suíça de Proteção de Dados (FADP):</p>
+        <ul>
+          <li>Controlador: halumz (contato acima).</li>
+          <li>Antes de anúncios personalizados, o app pede seu consentimento pela mensagem do Google. Retire-o em Configurações &gt; Opções de privacidade.</li>
+          <li>O Google pode tratar dados de anúncios em outros países, inclusive nos EUA, com base no Quadro de Privacidade de Dados Suíça-EUA e em cláusulas contratuais padrão.</li>
+          <li>Você pode pedir informação, correção e exclusão, opor-se ao uso dos seus dados e reclamar ao Comissário Federal de Proteção de Dados (FDPIC).</li>
+        </ul>
+
+        <h2>Alterações</h2>
+        <p>Se esta política mudar, atualizaremos esta página e a data.</p>
+
+        <h2>Contato</h2>
+        <p>Dúvidas sobre privacidade: <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>.</p>
+      </article>
+
+      <article id="fr" lang="fr-CA">
+        <p class="muted">Dernière mise à jour : 1er janvier 2027</p>
+
+        <h2>Résumé</h2>
+        <p>Strapday est une liste de bagages qui fonctionne hors ligne. Il n’y a pas de compte et nous n’exploitons aucun serveur. Vos listes, poches, articles, notes, modèles, dates de voyage et réglages restent sur votre téléphone ; nous ne les recevons jamais. La version gratuite affiche des publicités Google AdMob, qui recueille certaines données de l’appareil comme décrit ci-dessous. Les achats passent par Google Play.</p>
+
+        <h2>Qui nous sommes</h2>
+        <p>Strapday: Packing Checklist (io.github.halumz.strapday) est créé par halumz, un développeur indépendant (« nous »). Contact : <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>.</p>
+
+        <h2>Données qui restent sur votre téléphone</h2>
+        <ul>
+          <li>Listes, poches, articles, quantités, notes, cases cochées et dates de voyage.</li>
+          <li>Vos modèles enregistrés.</li>
+          <li>Réglages et état de l’appli : heure et options du rappel, format du papier, si vous possédez Go Ad-Free + Pro (copie de la réponse de Google Play), la fin d’une journée sans publicité ou d’une liste supplémentaire, et vos choix de confidentialité.</li>
+        </ul>
+        <p>Rien de cela ne nous est envoyé. Il n’y a ni copie infonuagique ni synchronisation. Ce que vous tapez n’est pas consigné dans des analyses ou des rapports de plantage.</p>
+
+        <h2>Rappels, partage, sauvegardes et courriel</h2>
+        <ul>
+          <li>Le rappel facultatif pour commencer à faire ses bagages est une notification indiquant le nom du voyage et l’avancement. Toute personne voyant votre écran, y compris l’écran de verrouillage, peut le voir. Il utilise une alarme inexacte et peut arriver un peu en retard.</li>
+          <li>Une liste ne quitte l’appli que lorsque vous touchez Partager (Pro) : en texte ou en PDF vers l’appli ou l’endroit choisi. L’enregistrement d’un PDF l’écrit à l’emplacement que vous indiquez.</li>
+          <li>La sauvegarde infonuagique d’Android est désactivée pour Strapday. Lors de la configuration d’un nouveau téléphone, Android peut copier les données de l’appli depuis l’ancien.</li>
+          <li>L’exportation dans Sauvegarde et restauration crée un fichier à l’endroit choisi. L’importation lit le fichier choisi. Aucune autorisation de stockage n’est requise et nous ne recevons jamais le fichier. Quiconque le possède peut le lire.</li>
+          <li>Si vous écrivez à l’assistance, nous recevons votre adresse et votre message. Le brouillon indique la version de l’appli, le modèle du téléphone et la version d’Android et, seulement si vous l’activez, une courte liste des actions récentes de l’appli. Vous pouvez tout lire avant l’envoi. Nous l’utilisons uniquement pour répondre et le supprimons une fois la question réglée ou à votre demande.</li>
+        </ul>
+
+        <h2>Publicités (version gratuite)</h2>
+        <p>La version gratuite affiche une bannière au bas de l’écran Listes et, au retour aux Listes après avoir terminé une liste, parfois une publicité plein écran (au plus une toutes les 3 minutes, jamais pendant les 24 premières heures). Une vidéo avec récompense ne joue que sur demande : pour une journée sans publicité ou, là où Go Ad-Free + Pro n’est pas vendu, pour une liste de plus pendant 24 heures. Là où un choix est requis, aucune publicité ne se charge avant celui-ci. Les publicités proviennent de Google AdMob (SDK Google Mobile Ads), qui recueille et traite :</p>
+        <ul>
+          <li>votre adresse IP, qui peut servir à estimer votre position générale ;</li>
+          <li>votre identifiant publicitaire Android et l’identifiant d’ensemble d’applis ;</li>
+          <li>les interactions avec les publicités et l’appli, comme les lancements, les touchers et les vidéos vues ;</li>
+          <li>des renseignements techniques sur le fonctionnement de l’appli et du SDK, dont les journaux de plantage.</li>
+        </ul>
+        <p>Google traite ces données en tant que responsable indépendant et elles sont chiffrées en transit. Consultez <a href="https://policies.google.com/technologies/partner-sites">la façon dont Google utilise les renseignements des applis qui utilisent ses services</a> et les <a href="https://policies.google.com/privacy">règles de confidentialité de Google</a>. Vos listes ne sont jamais transmises au SDK publicitaire. Vous pouvez réinitialiser ou supprimer l’identifiant publicitaire dans les réglages. Tant que vous possédez Go Ad-Free + Pro, l’appli ne charge pas de publicités.</p>
+
+        <h2>Messages de confidentialité</h2>
+        <p>Là où la loi l’exige, l’appli affiche le message de confidentialité de Google avant toute publicité : un message de consentement en Suisse et, dans les États américains dotés de lois sur la vie privée, un message permettant de refuser la vente ou le partage de renseignements personnels pour la publicité ciblée. Vous pouvez changer votre choix dans Paramètres &gt; Choix de confidentialité.</p>
+
+        <h2>Achats et Google Play</h2>
+        <p>Go Ad-Free + Pro est un achat unique dans Google Play, qui gère le paiement ; nous ne voyons jamais votre carte. L’appli reçoit seulement l’état de l’achat et un jeton, qu’elle renvoie à Google Play pour le confirmer. Elle peut aussi utiliser Google Play pour chercher les mises à jour ou demander une évaluation. Les <a href="https://policies.google.com/privacy">règles de confidentialité de Google</a> s’appliquent à Google Play.</p>
+
+        <h2>Plantages et utilisation</h2>
+        <p>Nous n’exploitons aucun serveur de rapports ou d’analyse, et l’appli ne nous envoie rien sur votre utilisation. Elle garde sur le téléphone une courte note des événements récents et du dernier plantage ; elle n’en sort que si vous la joignez à un courriel à l’assistance. Si votre téléphone partage les données d’utilisation et de diagnostic, Google Play peut nous fournir des rapports anonymes de plantage et de performance.</p>
+
+        <h2>Autorisations</h2>
+        <ul>
+          <li>Notifications : le rappel de bagages, demandé la première fois que vous l’activez.</li>
+          <li>Exécution au démarrage : pour rétablir le rappel après un redémarrage.</li>
+          <li>Vibration : une légère vibration quand vous cochez un article.</li>
+          <li>Internet et état du réseau : publicités, achats et mises à jour. Les listes fonctionnent hors ligne.</li>
+          <li>Identifiant publicitaire et services publicitaires : utilisés par le SDK publicitaire.</li>
+          <li>Facturation : pour Go Ad-Free + Pro.</li>
+          <li>Maintien en éveil et service de premier plan : ajoutés par une bibliothèque Android qui nettoie les fichiers partagés. L’appli ne démarre aucun service à elle.</li>
+        </ul>
+        <p>L’appli ne demande ni position, ni contacts, ni agenda, ni appareil photo, ni micro, ni photos, ni stockage, ni comptes.</p>
+
+        <h2>Enfants</h2>
+        <p>Strapday s’adresse aux 13 ans et plus et ne vise pas les enfants de moins de 13 ans. Nous ne recueillons pas sciemment de renseignements personnels d’enfants de moins de 13 ans. Si vous pensez qu’un tel enfant nous a écrit, contactez-nous et nous supprimerons le message.</p>
+
+        <h2>Conservation et suppression des données</h2>
+        <ul>
+          <li>Les données du téléphone restent jusqu’à ce que vous les supprimiez : effacez des listes ou des modèles, videz le stockage de l’appli dans les réglages ou désinstallez-la. Nous n’en avons aucune copie.</li>
+          <li>Les sauvegardes exportées et les PDF enregistrés restent à leur emplacement jusqu’à leur suppression.</li>
+          <li>Les données publicitaires recueillies par Google sont conservées selon ses règles. Gérez les annonces sur <a href="https://myadcenter.google.com">myadcenter.google.com</a>.</li>
+          <li>Les courriels d’assistance sont supprimés une fois la question réglée ou à votre demande.</li>
+        </ul>
+
+        <h2>Sécurité</h2>
+        <p>Les données du téléphone sont protégées par le bac à sable d’Android. Le SDK publicitaire et la bibliothèque de facturation chiffrent leurs échanges (TLS).</p>
+
+        <h2>Avis aux résidents des États-Unis</h2>
+        <p>Il vise les résidents des États dotés de lois sur la protection des consommateurs, comme la Californie, le Colorado, le Connecticut, la Virginie, l’Utah, le Texas et l’Oregon.</p>
+        <ul>
+          <li>Nous ne vendons pas de renseignements personnels contre de l’argent et n’en recueillons pas de sensibles.</li>
+          <li>Par Google AdMob, l’appli met à la disposition de Google des identifiants (identifiant publicitaire, identifiant d’ensemble d’applis, adresse IP), les interactions avec les publicités et l’appli et la position approximative tirée de l’IP, à des fins de publicité, de mesure, d’analyse et de prévention de la fraude. Certaines lois y voient une « vente », un « partage » ou de la « publicité ciblée ».</li>
+          <li>Pour refuser, utilisez Paramètres &gt; Choix de confidentialité, ou supprimez ou réinitialisez l’identifiant publicitaire.</li>
+          <li>Vous pouvez avoir le droit de connaître, consulter, corriger et supprimer vos renseignements, de refuser leur vente, leur partage et la publicité ciblée, et de contester notre décision. Écrivez à <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a> ; nous répondrons dans les 45 jours. Aucune discrimination ne suivra.</li>
+        </ul>
+
+        <h2>Avis aux utilisateurs en Suisse</h2>
+        <p>En vertu de la loi fédérale suisse sur la protection des données (LPD) :</p>
+        <ul>
+          <li>Responsable : halumz (contact ci-dessus).</li>
+          <li>Avant toute publicité personnalisée, l’appli demande votre consentement par le message de Google. Retirez-le dans Paramètres &gt; Choix de confidentialité.</li>
+          <li>Google peut traiter des données publicitaires dans d’autres pays, dont les États-Unis, selon le cadre de protection des données Suisse-États-Unis et des clauses contractuelles types.</li>
+          <li>Vous pouvez demander l’accès, la correction et la suppression, vous opposer à l’usage de vos données et saisir le Préposé fédéral à la protection des données (PFPDT).</li>
+        </ul>
+
+        <h2>Modifications</h2>
+        <p>Si cette politique change, nous mettrons à jour cette page et la date.</p>
+
+        <h2>Contact</h2>
+        <p>Questions sur la confidentialité : <a href="mailto:mashuksadman@gmail.com">mashuksadman@gmail.com</a>.</p>
+      </article>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 halumz</span>
+        <nav aria-label="Footer">
+          <a href="/apps/android/">All apps</a>
+          <a href="/apps/android/strapday/privacy/">Privacy</a>
+          <a href="mailto:mashuksadman@gmail.com?subject=Strapday">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
