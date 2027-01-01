@@ -5,15 +5,15 @@ const portfolio: ProjectItem[] = [
     title: 'Isomorphic - React Redux Admin Dashboard',
     organization: 'RedQ Inc.',
     details:
-      'A react-redux powered single page admin dashboard. Used progressive web application pattern, highly optimized for react application.',
+      'A single-page admin dashboard powered by React and Redux. Built as a progressive web app and highly optimized for React applications.',
     link: 'https://themeforest.net/item/isomorphic-react-redux-admin-dashboard/20262330',
     language: 'React',
   },
   {
-    title: 'Reactive Pro - RedQ Inc.',
+    title: 'Reactive Pro - WordPress Search, Filter & Grid',
     organization: 'RedQ Inc.',
     details:
-      'Make searching easy for your customers. Advanced search, filter & grid plugin, powered by react-redux. It can search through post, product, all kind of custom post types, taxonomies, metadata and term metas. It has built in geo box and location searching facility.',
+      'An advanced search, filter and grid plugin for WordPress, powered by React and Redux. It searches posts, products, all kinds of custom post types, taxonomies, metadata and term meta, with built-in geo box and location search.',
     link: 'https://codecanyon.net/item/reactive-pro-advanced-wordpress-search-filtering-grid/17425763',
     language: 'React',
   },
@@ -21,7 +21,7 @@ const portfolio: ProjectItem[] = [
     title: 'Mate - React Redux Material Admin Dashboard',
     organization: 'RedQ Inc.',
     details:
-      'A react-redux powered single page material admin dashboard. Used progressive web application pattern, highly optimized for react application.',
+      'A single-page Material Design admin dashboard powered by React and Redux. Built as a progressive web app and highly optimized for React applications.',
     link: 'https://themeforest.net/item/mate-react-redux-material-admin-dashboard/21234776',
     language: 'React',
   },
@@ -29,30 +29,30 @@ const portfolio: ProjectItem[] = [
     title: 'Prohoree',
     organization: 'TechCareBD',
     details:
-      'Current condition & information of Vehicles instantly featuring Real time tracking, Pin point location, Latitude & Longitude, Start Stop Report, Travel History Tracking, Speed Report, Travel Do, Velocity of vehicle, Current status of vehicle like move, stop etc., Fuel monitoring, Odometer reading, Vehicle Battery voltage monitoring, A/C On/Off Status and Many more',
+      'A vehicle tracking app that shows the current condition of a vehicle: real-time location, speed, moving or stopped status, fuel, odometer, battery voltage and A/C status. It also has travel history, speed and start/stop reports.',
     link: 'https://play.google.com/store/apps/details?id=com.onnorokom.prohoree',
     language: 'Android',
   },
   {
-    title: 'Pathashala',
+    title: 'Pathshala',
     organization: 'TechCareBD',
     details:
-      'A video tube for students where everyone can watch video tutorials. OnnoRokom Pathshala offers you a different approach of learning. It will help you to think "Out of Box".',
+      'A video app where students can watch tutorials. OnnoRokom Pathshala offers a different approach to learning and encourages thinking outside the box.',
     link: 'https://play.google.com/store/apps/details?id=com.pathshala.onnorokom',
     language: 'Android',
   },
   {
-    title: 'Maa o shishu',
-    organization: 'EATL Prothom-Alo app contest 2013',
+    title: 'Maa o Shishu',
+    organization: 'EATL Prothom Alo App Contest 2013',
     details:
-      'Maa o shishu has the motto to help pregnant mothers and their newborn children. It keeps almost all the technological help that a smart phone can provide',
+      'An app to help pregnant mothers and their newborn children, using the tools a smartphone can offer.',
     link: 'http://eatlapps.com/apps/app_details/334',
     language: 'Android',
   },
   {
     title: 'MMHS-88',
     organization: 'SRL',
-    details: 'A community app for batch 88 of Motijheel Model High School',
+    details: 'A community app for batch 88 of Motijheel Model High School.',
     link: 'https://play.google.com/store/apps/details?id=com.bs.srl.mmhs88&hl=en',
     language: 'Android',
   },
@@ -60,7 +60,7 @@ const portfolio: ProjectItem[] = [
     title: '4K Wallpaper',
     organization: 'Zert Interactive',
     details:
-      'Wallpaper collection installed over 100k. This app is packed with some awesome backgrounds. All the wallpapers are handpicked and top in quality',
+      'A collection of handpicked, high-quality wallpapers with over 100,000 installs.',
     link: 'https://play.google.com/store/apps/details?id=com.zertinteractive.wallpaper4k',
     language: 'Android',
   },
@@ -68,14 +68,14 @@ const portfolio: ProjectItem[] = [
     title: 'CricScore',
     organization: 'Zert Interactive',
     details:
-      'Cricket score related live wallpaper. You can set the match score as live wallpaper on your home screen. Now you can also set uniquely designed wallpapers of your favorite team as well.',
+      'A live wallpaper that shows the cricket match score on the home screen. It also has specially designed wallpapers for favorite teams.',
     link: 'https://play.google.com/store/apps/details?id=com.zertinteractive.cricscores',
     language: 'Android',
   },
   {
     title: 'Hepatitis',
     organization: 'Zert Interactive',
-    details: 'Hepatitis awareness app in Bangla.',
+    details: 'A hepatitis awareness app in Bangla.',
     link: 'https://play.google.com/store/apps/details?id=com.zertinteractive.hepatitis',
     language: 'Android',
   },
@@ -83,14 +83,14 @@ const portfolio: ProjectItem[] = [
     title: 'Mustache Booth',
     organization: 'Zert Interactive',
     details:
-      'This app is a simple entertainment app that allows you to put a mustache, beard and funny comments on anyone or anything',
+      'A simple entertainment app for adding mustaches, beards and funny comments to anyone or anything.',
     link: 'https://play.google.com/store/apps/details?id=com.deskbird.mustacheboothpro',
     language: 'Android',
   },
   {
-    title: 'UVA Solution',
+    title: 'UVA Solutions',
     details:
-      'Over 650 problems solved in different categories mostly related to math and algorithm',
+      'Over 650 problems solved in different categories, mostly math and algorithms.',
     link: 'http://uhunt.felix-halim.net/id/71527',
     language: 'UVA',
   },

@@ -29,7 +29,7 @@ const externalLinks: ExternalLinkItem[] = [
   },
   {
     link: 'https://halumz.github.io/apps/android/',
-    title: 'Google Play',
+    title: 'Android apps',
     icon: googlePlayImg,
   },
 ];
